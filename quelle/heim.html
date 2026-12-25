@@ -1,0 +1,12 @@
+<section id="heim" aria-label="Startseite">
+  <div class="kopf"><h1>Klavierzimmer</h1><button id="midi2"><span>Klavier verbinden</span></button></div>
+  <div id="auftrag" hidden><div><span id="auftragtext" role="status"></span><div class="balken"><i></i></div></div><button id="abbruch">Abbrechen</button></div>
+  <div class="held" id="held"></div>
+  <div class="zwei">
+    <div class="lesen"><h2>Neues Stück einlesen</h2><p>Wähle ein PDF oder Fotos deiner Noten. Die App liest sie selbst, und alles bleibt auf diesem Gerät.</p><button id="einlesen">PDF oder Foto wählen</button></div>
+    <div class="woche"><h2 id="wochentitel"></h2><p id="wochentext"></p><div id="tage"></div></div>
+  </div>
+  <div class="reihe"><h2>Deine Stücke</h2><div class="seg" id="filter" role="group" aria-label="Stücke filtern"><button data-v="alle">Alle</button><button data-v="uebe">Übe ich</button><button data-v="kann">Kann ich</button></div></div>
+  <div id="karten"></div>
+  <input type="file" id="datei" multiple hidden>
+</section>
