@@ -283,7 +283,7 @@ function stille(){toene.forEach(g=>{g.gain.cancelScheduledValues(0);g.gain.value
 
 /* ---------- MIDI ---------- */
 let midi=null;
-const echte=m=>[...m.values()].filter(p=>p.state!=='disconnected'&&!/through/i.test(p.name||''));
+const echte=m=>[...m.values()].filter(p=>p.state!=='disconnected'&&!/through|midiweb/i.test(p.name||''));
 const ausgang=()=>midi?echte(midi.outputs)[0]:null;
 async function midiAn(leise){
   if(!navigator.requestMIDIAccess){if(!leise)zeigeMidi();return}
@@ -292,7 +292,7 @@ async function midiAn(leise){
 }
 function midiStand(){
   const e=midi?echte(midi.inputs):[];
-  e.forEach(p=>p.onmidimessage=ev=>{const[s,n,v]=ev.data,a=s&0xf0;if(a===0x90&&v>0)druck(n,v/127);else if(a===0x80||a===0x90)los(n)});
+  if(midi)[...midi.inputs.values()].forEach(p=>p.onmidimessage=ev=>{const[s,n,v]=ev.data,a=s&0xf0;if(a===0x90&&v>0)druck(n,v/127);else if(a===0x80||a===0x90)los(n)});
   for(const b of['midi','midi2'])$(b).classList.toggle('an',!!e.length);$('midi2').firstChild.textContent=e.length?(e[0].name||'Klavier'):'Klavier verbinden';$('miditext').textContent=e.length?(e[0].name||'Klavier'):'Klavier verbinden';
   $('midistand').textContent=e.length?'Verbunden: '+e.map(p=>p.name).join(', '):'Schalte das Klavier ein und verbinde es per USB-Kabel oder Bluetooth-MIDI. Dann tippe auf Verbinden.';
 }
@@ -651,58 +651,65 @@ async function entpacke(buf){ // .mxl ist ein ZIP mit einer Notendatei darin
   return buf;
 }
 const blobVon=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-async function seitenVon(dateien,weiter){ // jede Seite als Bild, 1920 Punkte breit
-  const aus=[];
+async function seitenVon(dateien){ // zählt die Seiten und zeichnet jede erst, wenn sie dran ist
+  const holer=[],auf=[];
   const mal=async(b,h,f)=>{const c=document.createElement('canvas');c.width=b;c.height=h;const x=c.getContext('2d',{alpha:false});x.fillStyle='#fff';x.fillRect(0,0,b,h);await f(x);
-    const p=await(await blobVon(c,'image/png')).arrayBuffer(),k=document.createElement('canvas');k.width=1200;k.height=Math.round(h*1200/b);k.getContext('2d').drawImage(c,0,0,k.width,k.height);
-    aus.push({png:p,b,h,klein:await(await blobVon(k,'image/jpeg',.8)).arrayBuffer()});c.width=k.width=1;weiter(aus.length)};
+    const png=await(await blobVon(c,'image/png')).arrayBuffer(),k=document.createElement('canvas');k.width=1200;k.height=Math.round(h*1200/b);k.getContext('2d').drawImage(c,0,0,k.width,k.height);
+    const klein=await(await blobVon(k,'image/jpeg',.8)).arrayBuffer();c.width=c.height=k.width=k.height=1;return{png,b,h,klein}};
   for(const d of dateien){const buf=await d.arrayBuffer();
     if(istPdf(new Uint8Array(buf))){
       const pdf=await import('./lesen/pdf.js');pdf.GlobalWorkerOptions.workerSrc=new URL('lesen/pdf.worker.js',location.href).href;
-      const doc=await pdf.getDocument({data:buf,wasmUrl:new URL('lesen/',location.href).href}).promise;
-      for(let i=1;i<=doc.numPages;i++){const s=await doc.getPage(i),v0=s.getViewport({scale:1}),v=s.getViewport({scale:1920/v0.width});
-        await mal(Math.round(v.width),Math.round(v.height),x=>s.render({canvasContext:x,canvas:x.canvas,viewport:v}).promise);s.cleanup()}
-      await doc.loadingTask.destroy();
-    }else{let bm;try{bm=await createImageBitmap(new Blob([buf],{type:d.type}),{imageOrientation:'from-image'})}catch{throw Error(`„${d.name}“ ist weder ein PDF noch ein lesbares Bild.`)}
-      const f=Math.min(1,2600/Math.max(bm.width,bm.height)*(bm.height>bm.width?1.3:1));await mal(Math.round(bm.width*f),Math.round(bm.height*f),async x=>x.drawImage(bm,0,0,x.canvas.width,x.canvas.height));bm.close()}
+      const doc=await pdf.getDocument({data:buf,wasmUrl:new URL('lesen/',location.href).href}).promise;auf.push(()=>doc.loadingTask.destroy());
+      for(let i=1;i<=doc.numPages;i++)holer.push(async()=>{const s=await doc.getPage(i),v0=s.getViewport({scale:1}),v=s.getViewport({scale:1920/v0.width});
+        const r=await mal(Math.round(v.width),Math.round(v.height),x=>s.render({canvasContext:x,canvas:x.canvas,viewport:v}).promise);s.cleanup();return r});
+    }else holer.push(async()=>{let bm;try{bm=await createImageBitmap(new Blob([buf],{type:d.type}),{imageOrientation:'from-image'})}catch{throw Error(`„${d.name}“ ist weder ein PDF noch ein lesbares Bild.`)}
+      const f=Math.min(1,2600/Math.max(bm.width,bm.height)*(bm.height>bm.width?1.3:1)),r=await mal(Math.round(bm.width*f),Math.round(bm.height*f),async x=>x.drawImage(bm,0,0,x.canvas.width,x.canvas.height));bm.close();return r});
   }
-  return aus;
+  return{n:holer.length,hole:i=>holer[i](),zu:()=>auf.forEach(f=>f())};
 }
 function auftragStand(t,anteil){$('auftrag').hidden=!t;if(t){$('auftragtext').textContent=t;$('auftrag').querySelector('i').style.width=Math.round(anteil*100)+'%'}}
 function starteArbeiter(){
-  const w=new Worker(new URL('lesen/arbeiter.js',location.href),{type:'module'}),warten=[];
+  const w=new Worker(new URL('lesen/arbeiter.js?3',location.href),{type:'module'}),warten=[];
   const a={w,melde:()=>{},ende(){w.terminate();warten.splice(0).forEach(x=>x.nein(Error('ABBRUCH')))},
     frage:(m,bis,t)=>new Promise((ja,nein)=>{warten.push({bis,ja,nein});if(m)w.postMessage(m,t||[])})};
-  w.onmessage=e=>{const m=e.data;if(m.art==='fehler'){warten.splice(0).forEach(x=>x.nein(Error(m.text)));return}const i=warten.findIndex(x=>x.bis===m.art);if(i>=0)warten.splice(i,1)[0].ja(m);else a.melde(m)};
+  w.onmessage=e=>{const m=e.data;if(m.art==='fehler'){warten.splice(0).forEach(x=>x.nein(Object.assign(Error(m.text),{bei:m.bei,speicher:m.speicher})));return}const i=warten.findIndex(x=>x.bis===m.art);if(i>=0)warten.splice(i,1)[0].ja(m);else a.melde(m)};
   w.onerror=e=>warten.splice(0).forEach(x=>x.nein(Error('LADEN '+(e.message||''))));
   return a;
 }
-async function liesEin(titel,dateien){
+async function liesEin(titel,dateien,rechner){
   if(window.top!==window)return meldung('Das hier ist nur die Vorschau. Noten einlesen und Klavier verbinden gehen erst, wenn die App auf deiner eigenen Adresse liegt.',9000);
-  let schloss;auftrag={ab:false};const a0=auftrag;
+  let schloss,seiten,nochmal=false;auftrag={ab:false};const a0=auftrag;
+  rechner||=S.rechner||((navigator.hardwareConcurrency||4)>=4?3:2); // so viele Seitenteile gleichzeitig
+  try{localStorage.setItem('kz-liest',rechner)}catch{}
   try{
     auftragStand(`„${titel}“ wird vorbereitet …`,.01);
-    const seiten=await seitenVon(dateien,n=>auftragStand(`„${titel}“: Seite ${n} vorbereitet`,.02));
+    seiten=await seitenVon(dateien);const bilder=[];
     if(a0.ab)return;
     navigator.wakeLock?.request('screen').then(w=>{if(auftrag===a0)schloss=w;else w.release()}).catch(()=>{});try{navigator.storage?.persist?.()}catch{}
-    const a=a0.a=starteArbeiter();let nr=0;const n=seiten.length;
+    const a=a0.a=starteArbeiter();let nr=0;const n=seiten.n;
     const stand=x=>auftragStand(`„${titel}“ wird gelesen, Seite ${nr+1} von ${n}. Lass die App dabei offen.`,.06+.94*(nr+x)/n);
     a.melde=m=>{if(m.art==='laden')auftragStand(`Notenerkennung wird geladen: ${Math.round(m.geladen/1e6)} von ${Math.round(m.gesamt/1e6)} MB. Das ist nur beim ersten Mal nötig.`,m.geladen/m.gesamt);
       if(m.art==='suche')stand(m.teil*.3);if(m.art==='zeile')stand(.3+.7*Math.min(1,(m.zeile+m.teil)/(m.soll||1)))};
-    await a.frage(null,'da');await a.frage({art:'neu'},'neu');
+    await a.frage(null,'da');await a.frage({art:'neu',rechner},'neu');
     let gefunden=0;
-    for(;nr<n;nr++){stand(0);const s=seiten[nr],r=await a.frage({art:'seite',nr,bild:s.png,b:s.b,h:s.h},'seite',[s.png]);s.stimmen=r.stimmen;gefunden+=r.stimmen}
+    for(;nr<n;nr++){stand(0);const s=await seiten.hole(nr),r=await a.frage({art:'seite',nr,bild:s.png,b:s.b,h:s.h},'seite',[s.png]);if(r.stimmen)bilder.push(s.klein);gefunden+=r.stimmen;console.info('Seite',nr+1,r.speicher,r.zeiten)}
     if(!gefunden)throw Error('KEINE');
     const {xml}=await a.frage({art:'fertig',titel},'fertig');a.ende();
     const {text,zweifel}=ordneXml(xml),daten=new TextEncoder().encode(text).buffer,warHeim=imHeim;
     const o={id:'s'+Date.now(),titel,daten,neu:Date.now(),zweifel,gelesen:true};
-    await sichere({id:'bilder-'+o.id,seiten:seiten.filter(s=>s.stimmen).map(s=>s.klein)});
+    await sichere({id:'bilder-'+o.id,seiten:bilder});
     if(warHeim&&!document.querySelector('dialog[open]')){await ladeStueck(o);await sichere(stueck);await oeffne(stueck);await pruefen()}
     else{await sichere(o);meldung(`„${titel}“ ist eingelesen. Du findest es bei deinen Stücken.`,8000);if(imHeim)zeigeHeim()}
   }catch(e){
-    if(!a0.ab){console.warn(e);const t=String(e.message);
-      meldung(t==='KEINE'?'Auf den Seiten habe ich keine Notenzeilen gefunden. Fotografiere das Blatt gerade, hell und ganz im Bild.':/LADEN|fetch|import/i.test(t)?'Die Notenerkennung ließ sich nicht laden. Prüfe die Internetverbindung und versuche es noch einmal.':/memory|alloc/i.test(t)?'Der Speicher des Geräts reicht gerade nicht. Schließe andere Apps und lies weniger Seiten auf einmal ein.':/weder ein PDF/.test(t)?t:'Das Einlesen hat nicht geklappt. Versuche es mit weniger Seiten oder einem schärferen Bild.',12000)}
-  }finally{a0.a?.ende();if(auftrag===a0){auftrag=null;auftragStand('')}try{schloss?.release()}catch{}}
+    if(!a0.ab){console.warn(e);const t=String(e.message),eng=/memory|alloc|speicher/i.test(t);
+      if(eng&&rechner>1)nochmal=true; // sparsamer noch einmal versuchen
+      else meldung((t==='KEINE'?'Auf den Seiten habe ich keine Notenzeilen gefunden. Fotografiere das Blatt gerade, hell und ganz im Bild.':/weder ein PDF/.test(t)?t:(/LADEN|fetch|import/i.test(t)?'Die Notenerkennung ließ sich nicht laden. Prüfe die Internetverbindung und versuche es noch einmal.':'Das Einlesen hat nicht geklappt.')+` Technischer Hinweis für Claude: ${t.trim().split('\n').at(-1).slice(0,160)} (${e.bei||'Vorbereitung'}${e.speicher?', '+e.speicher:''})`),45000)}
+  }finally{a0.a?.ende();try{seiten?.zu()}catch{}try{localStorage.removeItem('kz-liest')}catch{}if(auftrag===a0){auftrag=null;auftragStand('')}try{schloss?.release()}catch{}}
+  if(nochmal&&!a0.ab)return liesEin(titel,dateien,1);
+}
+function nachAbsturz(){ // Seite wurde beim Einlesen vom System beendet: ab jetzt sparsamer
+  let n;try{n=+localStorage.getItem('kz-liest');localStorage.removeItem('kz-liest')}catch{}
+  if(!n)return;S.rechner=1;merke();meldung('Das letzte Einlesen wurde unterbrochen. Starte es bitte noch einmal, die App arbeitet jetzt sparsamer und dafür langsamer.',15000);
 }
 $('abbruch').onclick=()=>{if(auftrag){auftrag.ab=true;auftrag.a?.ende();auftrag=null;auftragStand('')}};
 
@@ -805,7 +812,7 @@ async function los_gehts(){
   for(const o of await alle())if(!o.anzahl||!o.bild){try{await ladeStueck(o);await sichere(o)}catch(e){console.warn(o.titel,e)}}
   const l=await alle(),w=l.find(o=>o.id===letztes)||l.find(o=>o.id==='beispiel-menuett')||l[0];
   try{await ladeStueck(w)}catch{await ladeStueck(l.find(o=>o.id==='beispiel-menuett'))}
-  ansicht();await zeigeHeim();malFall();
+  ansicht();await zeigeHeim();malFall();nachAbsturz();
   midiAn(true);window.bereit=true;
 }
 if(!window.verovio)$('heim').hidden=true,$('lade').textContent='Die Datei verovio.js fehlt. Sie muss im selben Ordner wie index.html liegen.';

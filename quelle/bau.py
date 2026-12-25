@@ -44,6 +44,8 @@ r("[...fluechtig.values()];","[...fluechtig.values()].filter(o=>!istBild(o.id));
 r("s=>s.put(o));return","s=>s.put(o),wo(o.id));return");r("s=>s.delete(id)):","s=>s.delete(id),wo(id)):")
 r("function merkeStueck(){if(stueck){const{id,titel,daten,einst,neu}=stueck;sichere({id,titel,daten,einst,neu})}}","function merkeStueck(){if(stueck&&!pr)return sichere(stueck)}")
 # MIDI
+r("!/through/i.test(p.name||'')","!/through|midiweb/i.test(p.name||'')")
+r("  e.forEach(p=>p.onmidimessage=","  if(midi)[...midi.inputs.values()].forEach(p=>p.onmidimessage=")
 r("if(a===0x90&&v>0)druck(n)","if(a===0x90&&v>0)druck(n,v/127)")
 r("$('midi').classList.toggle('an',!!e.length);","for(const b of['midi','midi2'])$(b).classList.toggle('an',!!e.length);$('midi2').firstChild.textContent=e.length?(e[0].name||'Klavier'):'Klavier verbinden';")
 r("$('midi').onclick=","$('midi2').onclick=()=>$('midi').click();\n$('midi').onclick=")
@@ -81,7 +83,7 @@ s=s[:a]+'''  let letztes;try{letztes=localStorage.getItem('kz-letztes')}catch{}
   for(const o of await alle())if(!o.anzahl||!o.bild){try{await ladeStueck(o);await sichere(o)}catch(e){console.warn(o.titel,e)}}
   const l=await alle(),w=l.find(o=>o.id===letztes)||l.find(o=>o.id==='beispiel-menuett')||l[0];
   try{await ladeStueck(w)}catch{await ladeStueck(l.find(o=>o.id==='beispiel-menuett'))}
-  ansicht();await zeigeHeim();malFall();
+  ansicht();await zeigeHeim();malFall();nachAbsturz();
 '''+s[b:]
 r("$('lade').textContent='Die Datei verovio.js fehlt.","$('heim').hidden=true,$('lade').textContent='Die Datei verovio.js fehlt.")
 open('/root/omr/site/index.html','w').write(s)

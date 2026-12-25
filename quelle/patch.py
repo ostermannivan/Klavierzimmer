@@ -40,3 +40,39 @@ s=s[:s.index('        self.fp16 = fp16')].replace('self.io_binding = self.net.io
 '''+s[s.index('def detokenize'):]
 open(R+'transformer/decoder_inference.py','w').write(s)
 sub('staff_parsing.py',[(r'    regions = StaffRegions\(staffs\)\n','    regions = StaffRegions(staffs)\n    js.zeilenZahl(sum(len(row.staffs) for row in staffs))\n'),(r'\nimport math\n','\nimport math\n\nimport js\n')])
+# Mehrere Rechner gleichzeitig: Bildstuecke und Notenzeilen verteilen
+sub('segmentation/inference_segnet.py',[(r'(?s)            if len\(batch\) == batch_size:.*?        data\.extend\(batch_out\)\n\n    eprint\(f"Segnet',
+'''
+    leer = [bool(hop.min() > 250) for hop in batch]  # weisse Stuecke enthalten nichts
+    js.felderZahl(leer.count(False))
+
+    async def rechne(hop, ist_leer):
+        if ist_leer:
+            return np.zeros((win_size, win_size), dtype=np.uint8)
+        return (await _segnet_inference.run(hop[None]))[0]
+
+    data = list(await asyncio.gather(*[rechne(h, w) for h, w in zip(batch, leer)]))
+
+    eprint(f"Segnet''')])
+s=open(R+'segmentation/inference_segnet.py').read();s=s.replace('import numpy as np\n','import js\nimport numpy as np\n',1);s='import asyncio\n'+s if 'import asyncio' not in s else s;open(R+'segmentation/inference_segnet.py','w').write(s)
+s=open(R+'staff_parsing.py').read()
+a=s.index('            result_staff = await parse_staff_image(');b=s.index('    voices = []\n',a)
+s=s[:a]+'''            auftraege.append(lies(i, staff, (staff_index, voice)))
+            i += 1
+    await asyncio.gather(*auftraege)
+
+'''+s[b:]
+s=s.replace('    regions = StaffRegions(staffs)\n','''    regions = StaffRegions(staffs)
+    auftraege = []
+
+    async def lies(nr, staff, key):
+        result_staff = await parse_staff_image(
+            debug, nr, staff, image, regions, config, page_to_input_image
+        )
+        if len(result_staff) == 0:
+            eprint("Skipping empty staff", nr)
+        else:
+            results[key] = result_staff
+
+''',1).replace('import js\n','import asyncio\nimport js\n',1)
+open(R+'staff_parsing.py','w').write(s)

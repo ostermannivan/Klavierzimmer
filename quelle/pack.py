@@ -1,4 +1,4 @@
-import json,os,zipfile,glob,shutil
+import hashlib,json,os,zipfile,glob,shutil
 T=24*1000*1000
 P='/root/py/dist/pyodide/';X='w/x/';O='site/lesen/'
 g=lambda p:glob.glob(p)[0]
@@ -25,7 +25,11 @@ for n,p in D.items():
     b=open(p,'rb').read();tot+=len(b);out[n]=[]
     s=n.split('-')[0].replace('.','_');en='.json' if n.endswith('.json') else '.wasm' if b[:4]==b'\0asm' else '.zip' if b[:2]==b'PK' else '.bin'
     for i in range(0,len(b),T):
-        q=f'{s}{i//T}{en}';open(O+q,'wb').write(b[i:i+T]);out[n].append([q,len(b[i:i+T])])
+        q=f'{s}{i//T}{en}';open(O+q,'wb').write(b[i:i+T]);out[n].append([q,len(b[i:i+T]),hashlib.sha256(b[i:i+T]).hexdigest()[:10]])
 json.dump({'gesamt':tot,'dateien':out},open(O+'paket.json','w'))
 for a,b in((P+'pyodide.mjs','pyodide.mjs'),(P+'pyodide.asm.js','pyodide.asm.js'),('/root/py/ort/package/dist/ort.wasm.bundle.min.mjs','ort.js')):shutil.copy(a,O+b)
 print(tot/1e6,sorted(os.listdir(O)))
+# iPadOS lehnt 4 GB gemeinsamen Speicher ab: hoechste Groesse selbst waehlen (siehe arbeiter.js)
+p=O+'ort.js';t=open(p).read();a='new WebAssembly.Memory({initial:256,maximum:65536,shared:!0})';assert t.count(a)==1
+open(p,'w').write(t.replace(a,'self.ortSpeicher()'))
+p=O+'pyodide.asm.js';t=open(p).read();a='maximum:65536';assert t.count(a)==1;open(p,'w').write(t.replace(a,'maximum:16384'))
