@@ -123,7 +123,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .karte{display:grid;gap:9px;align-content:start}
 .karte .deckel{height:140px;border-radius:18px;padding:18px 0 18px 14px;overflow:hidden;display:block;width:100%;text-align:left;background:#fff;color:#111;box-shadow:var(--schatten)}
 :root[data-dunkel] .karte .deckel,:root[data-dunkel] .held .bild{background:var(--papier);box-shadow:inset 0 0 0 1px var(--line)}:root[data-dunkel] .deckel img,:root[data-dunkel] .held .bild img{filter:invert(.92)}
-.karte img{height:100%;max-width:none;pointer-events:none}
+.niv{display:flex;align-items:center;gap:10px}.niv .seg{max-width:100%;overflow-x:auto}.niv .seg button{min-height:36px;min-width:42px;padding:0 12px}.karte img{height:100%;max-width:none;pointer-events:none}
 .karte .titel{display:flex;align-items:flex-start;gap:4px}
 .karte .titel div{flex:1}
 .karte .titel b{font-size:17px;line-height:1.25;font-weight:620;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -178,7 +178,7 @@ body.spielt.voll header{display:none}
 #mdeck{position:fixed;inset:0;z-index:40}
 .menue{position:fixed;z-index:41;width:min(360px,calc(100vw - 16px));overflow:auto;border-radius:18px;background:color-mix(in srgb,var(--fl) 92%,transparent);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);box-shadow:0 0 0 1px #00000012,0 18px 60px #00000038;animation:klapp .18s cubic-bezier(.2,.9,.3,1)}@keyframes klapp{from{opacity:0;transform:scale(.9)}}
 :root[data-dunkel] .menue{background:color-mix(in srgb,#2a2a2d 94%,transparent);box-shadow:0 0 0 1px #ffffff1f,0 18px 60px #000c}
-.mg{padding:6px 0}.mg+.mg{border-top:7px solid color-mix(in srgb,var(--ink) 6%,transparent)}.mg h3{margin:6px 18px 2px;font-size:14px;font-weight:600;color:var(--mut)}
+.mg{padding:6px 0}.mg+.mg{border-top:7px solid color-mix(in srgb,var(--ink) 6%,transparent)}#mnivs{margin:6px 16px 8px}#mnivs button{flex:1;padding:0 6px}.mg h3{margin:6px 18px 2px;font-size:14px;font-weight:600;color:var(--mut)}
 .mz{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:4px 16px;border-radius:0;background:transparent;font-weight:450;text-align:left;white-space:normal;cursor:pointer}.mz:active{background:var(--ton);transform:none!important}
 .mz>span{flex:1}#mmehr .ic{color:var(--mut);transition:transform .2s}#mmehr[aria-expanded=true] .ic{transform:rotate(180deg)}.mz>.ic:first-child{color:var(--prix)}.mz small{color:var(--mut);font-size:15px}.mz small+.ic{width:16px;height:16px;color:var(--mut);margin-left:-6px}.mz select{min-height:42px;background-color:transparent;color:var(--mut);padding-left:0;text-align:right;text-align-last:right}
 
@@ -290,7 +290,7 @@ dialog p{margin:8px 0}
 #eigenz{justify-content:space-around;padding:10px 0}
 #vbild{display:block;width:100%;border-radius:14px;background:#000}#vhand label{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px}
 #dstueck .gruppe>input[type=text]{width:100%;height:56px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}#dstueck .seg{margin:0 0 6px}#dstueck .seg button{flex:1;padding:0 6px}
-#dstueck .zeile input[type=text]{width:min(240px,50vw);margin:0}
+#dstueck .zeile input[type=text],#dniveau .zeile input{width:min(240px,50vw);margin:0}#dstueck #sniv,#dniveau .zeile input{width:110px;text-align:center}#dniveau h3{margin:20px 0 8px;font-size:17px}#nfehl{color:var(--bad);margin:10px 0 0}#nda{max-height:38vh;overflow:auto}
 #mstatus{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--ton);font-weight:650;font-size:18px}
 #mstatus::before{content:"";width:14px;height:14px;border-radius:50%;background:#94a2a8;flex:none}#mstatus.an::before{background:var(--ok)}
 #dmidi ol{padding-left:22px;margin:14px 0}#dmidi li{margin:8px 0;padding-left:4px}
@@ -324,7 +324,7 @@ dialog p{margin:8px 0}
 #sptempo{justify-self:end}#spnoten{grid-column:1;grid-row:1;justify-self:start;padding:0 6px}#sptempo button{padding:0 8px;font-size:14px}
 @media(max-width:640px){#spknopf{grid-template-columns:1fr;justify-items:center}#spmitte,#spnoten{grid-column:1;grid-row:auto;justify-self:center}#sptempo{justify-self:center}#erkopf{gap:14px}#ering{width:88px;height:88px;font-size:20px}}
 #bliste button.stueck{flex:1;background:transparent;text-align:left;padding:8px 10px;margin-left:-10px;white-space:normal;font-weight:500;line-height:1.35}
-#dband h3{margin:18px 0 6px;font-size:17px}#tonteil h3{margin-top:0}#tonplatz p{margin:0 0 10px}#tonplatz .breit{text-align:center}#tonplatz audio{width:100%;display:block}.tonreihe{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}#bliste .zeile{min-height:66px}#bliste .aktiv{background:var(--ton)!important;font-weight:650!important}
+#bliste .zeile{min-height:66px}#bliste .aktiv{background:var(--ton)!important;font-weight:650!important}
 
 /* ---------- Startbild in Safari: leitet zum MIDIWeb Browser weiter ---------- */
 #tor{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:16px;padding:30px;text-align:center;overflow:auto}
@@ -402,10 +402,10 @@ dialog p{margin:8px 0}
   <button id="bueben" class="symb" aria-haspopup="dialog" aria-label="Üben"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-regler"/></svg></button>
 </header>
 <div id="mdeck" hidden></div>
-<div class="menue" id="mtitel" role="dialog" aria-label="Stück" hidden><div class="mg"><button class="mz" id="minfo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Titel, Ordner und Tempo</span></button><button class="mz" id="mpruefen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pruefen"/></svg><span>Noten prüfen und korrigieren</span></button><button class="mz" id="mbaender"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-welle"/></svg><span>Aufnahmen</span></button><button class="mz" id="mfrueh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heute"/></svg><span>Früher und heute</span></button></div></div>
+<div class="menue" id="mtitel" role="dialog" aria-label="Stück" hidden><div class="mg" id="mniv" hidden><h3>Niveau</h3><div class="seg teile" id="mnivs" role="group" aria-label="Niveau"></div></div><div class="mg"><button class="mz" id="minfo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Titel, Ordner und Tempo</span></button><button class="mz" id="mpruefen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pruefen"/></svg><span>Noten prüfen und korrigieren</span></button><button class="mz" id="mbaender"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-welle"/></svg><span>Meine Aufnahmen</span></button><button class="mz" id="mfrueh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heute"/></svg><span>Früher und heute</span></button></div></div>
 <div class="menue" id="mansicht" role="dialog" aria-label="Ansicht" hidden><div class="mg"><h3>In den Noten</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-name"/></svg><span>Notennamen</span><input type="checkbox" id="namen"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-akkord"/></svg><span>Akkordsymbole</span><input type="checkbox" id="akkorde"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-balken"/></svg><span>Lernstand unter den Takten</span><input type="checkbox" id="punkte"></label><p class="legstand"><span><i class="takt-gut"></i>ab 90 % richtig</span><span><i class="takt-halb"></i>ab 60 %</span><span><i class="takt-schwach"></i>darunter</span></p></div><div class="mg"><h3>Beim Spielen</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-licht"/></svg><span>Tasten zeigen, die dran sind</span><input type="checkbox" id="hilfe"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voll"/></svg><span>Obere Leiste ausblenden</span><input type="checkbox" id="voll"></label></div></div>
 <div class="menue" id="mueben" role="dialog" aria-label="Üben" hidden><div class="mg"><button class="mz" id="mweg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-weg"/></svg><span>Lernweg</span><small id="mwegt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mausw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-auswendig"/></svg><span>Auswendig lernen</span><small id="mauswt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mgriff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><span>Leichtere Griffe</span><small id="mgrifft"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mfinger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-finger"/></svg><span>Fingersatz</span><small id="mfingert"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button></div>
-  <div class="mg"><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-metronom"/></svg><span>Metronom</span><input type="checkbox" id="metro"></label><label class="mz" id="mwdhz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wdh"/></svg><span>Wiederholungen mitspielen</span><input type="checkbox" id="mwdh"></label></div>
+  <div class="mg"><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-metronom"/></svg><span>Metronom</span><input type="checkbox" id="metro"></label><div class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahl"/></svg><span>Takte einzählen</span><div class="seg" id="einz" role="group" aria-label="Takte einzählen"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button></div></div><label class="mz" id="mwdhz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wdh"/></svg><span>Wiederholungen mitspielen</span><input type="checkbox" id="mwdh"></label></div>
   <div class="mg"><button class="mz" id="mmehr" aria-expanded="false" aria-controls="mmehrg"><span>Mehr</span><small id="mmehrt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-runter"/></svg></button><div id="mmehrg" hidden><button class="mz" id="mpedal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pedal"/></svg><span>Pedal</span><small id="mpedalt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mton"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tonart"/></svg><span>Andere Tonart</span><small id="mtont"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mstelle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ziel"/></svg><span>Als schwere Stelle merken</span></button></div></div></div>
 <div id="original" hidden></div>
 <div id="buehne"><main id="blatt"><div id="noten"><div id="lagen"></div><div id="svg"><p id="lade">Der Notensatz wird geladen …</p></div><svg id="ebene" aria-hidden="true"></svg></div></main><canvas id="fall" aria-hidden="true"></canvas></div>
@@ -470,7 +470,8 @@ dialog p{margin:8px 0}
 
 <dialog id="dstueck"><div class="dk"><h2>Stück</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div class="gruppe"><input type="text" id="sname" aria-label="Titel" placeholder="Titel"><input type="text" id="skomp" aria-label="Komponist" placeholder="Komponist"></div>
   <div class="seg" id="sstatus" role="group" aria-label="Status"><button data-v="uebe">Übe ich</button><button data-v="kann">Kann ich</button><button data-v="spaeter">Später</button></div>
-  <div class="gruppe" style="margin-top:14px"><label class="zeile">Ordner<select id="sordner"></select></label>
+  <div class="gruppe" style="margin-top:14px"><label class="zeile" id="snivz">Niveau<input type="text" id="sniv" maxlength="12"></label><button class="breit" id="snivneu">Weiteres Niveau hinzufügen</button></div>
+  <div class="gruppe"><label class="zeile">Ordner<select id="sordner"></select></label>
   <label class="zeile" id="sneuz" hidden>Name des neuen Ordners<input type="text" id="sneu"></label>
   <label class="zeile">Originaltempo (Viertel pro Minute)<input type="number" id="stempo" min="20" max="300" style="width:96px"></label></div>
   <div class="gruppe"><button class="breit" id="staktung" hidden>Taktart und Taktstriche ändern</button><button class="breit" id="spruefen">Noten prüfen, korrigieren, Fingersatz eintragen</button><button class="breit" id="ssichern">Notendatei sichern (MusicXML)</button><button class="breit weg" id="sloeschen">Stück löschen</button></div>
@@ -478,11 +479,14 @@ dialog p{margin:8px 0}
 <dialog id="dneu"><div class="dk"><h2>Stück hinzufügen</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>
   <div class="gruppe liste">
     <button data-w="frei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM13.500 5l4-1 3.500 15-4 1z"/></svg><span><b>Klassiker</b><small>Freie Noten, zum Beispiel Mondscheinsonate und Für Elise.</small></span></button>
-    <button data-w="noten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span><b>PDF oder Foto</b><small>Die App liest gedruckte Noten. Eine Tondatei dazu kannst du gleich mit auswählen.</small></span></button>
+    <button data-w="noten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span><b>PDF oder Foto</b><small>Die App liest gedruckte Noten.</small></span></button>
+    <button data-w="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span><b>MIDI-Datei</b><small>Wird direkt zu Noten. MusicXML geht auch.</small></span></button>
     <button data-w="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-3.500v9L15 13z"/></svg><span><b>Video mit farbigen Balken oder Tasten</b><small>Zum Beispiel eine Bildschirmaufnahme. Ton ist nicht nötig, die Klaviatur muss ganz zu sehen sein.</small></span></button>
-    <button data-w="musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg><span><b>Musikaufnahme</b><small>Nur Klavier, ohne Gesang und andere Instrumente. Das Ergebnis ist ein Entwurf.</small></span></button>
-    <button data-w="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span><b>MIDI- oder MusicXML-Datei</b><small>Wird ohne Umweg zu Noten.</small></span></button></div>
+    <button data-w="musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg><span><b>Musikaufnahme</b><small>Nur Klavier, ohne Gesang und andere Instrumente. Das Ergebnis ist ein Entwurf.</small></span></button></div>
   <p class="leise">Alles wird auf diesem Gerät ausgewertet und nirgendwohin geschickt. YouTube-Links kann die App nicht selbst laden.</p></dialog>
+<dialog id="dniveau"><div class="dk"><h2>Weiteres Niveau</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="nivtext"></p>
+  <div class="gruppe"><label class="zeile" id="naltz">Die Noten, die du schon hast<input type="text" id="nalt" maxlength="12"></label><label class="zeile">Die neuen Noten<input type="text" id="nneu" maxlength="12"></label></div><p id="nfehl" role="alert" hidden></p>
+  <h3>Neue Noten aus</h3><div class="gruppe"><button class="breit" data-w="noten">PDF oder Foto</button><button class="breit" data-w="datei">MIDI-Datei</button><button class="breit" data-w="da">Stück, das schon in der App ist</button></div><div class="gruppe" id="nda" hidden></div></dialog>
 <dialog id="dfrei"><div class="dk"><h2>Klassiker</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div id="freil"></div>
   <p class="leise">Diese Werke sind nicht mehr geschützt, die Notendateien sind frei. <a href="https://github.com/ostermannivan/Klavierzimmer/tree/main/noten" target="_blank" rel="noopener">Herkunft und Korrekturen</a></p></dialog>
 <dialog id="dvideo"><div class="dk"><h2>Klaviatur im Video</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><canvas id="vbild"></canvas><p id="vtext"></p>
@@ -517,15 +521,15 @@ dialog p{margin:8px 0}
     <button class="symb" id="spvor" aria-label="5 Sekunden vor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-8-8h5M14 1l3 3-3 3"/><path d="M13.700 9.500h-3l-.3 2.700c2-.8 3.600 0 3.600 1.600s-2 2.200-3.700 1.200"/></svg></button>
     <button class="symb" id="spstopp" aria-label="Stopp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="voll" x="6" y="6" width="12" height="12" rx="2"/></svg></button></div>
     <button id="spnoten" class="rein">In den Noten zeigen</button><div class="seg" id="sptempo" role="group" aria-label="Geschwindigkeit"><button data-v="0.5">50 %</button><button data-v="0.75">75 %</button><button data-v="1">100 %</button></div></div></div></div>
-<dialog id="dband"><div class="dk"><h2>Aufnahmen</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><section id="tonteil"><h3>Zum Anhören</h3><div id="tonplatz"></div><input type="file" id="tondatei" accept="audio/*" hidden></section><h3 id="btit">Von dir gespielt</h3><div class="seg teile" id="bteile" role="group" aria-label="Auswertung"><button data-v="ton">Anhören</button><button data-v="rhythmus">Rhythmus</button><button data-v="laut">Lautstärke</button></div><div id="bplatz"></div><div id="bausw" hidden></div><div id="bliste"></div></dialog>
+<dialog id="dband"><div class="dk"><h2>Meine Aufnahmen</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div class="seg teile" id="bteile" role="group" aria-label="Auswertung"><button data-v="ton">Anhören</button><button data-v="rhythmus">Rhythmus</button><button data-v="laut">Lautstärke</button></div><div id="bplatz"></div><div id="bausw" hidden></div><div id="bliste"></div></dialog>
 <dialog id="dtext"><div class="dk"><h2>Notiz in den Noten</h2></div><input type="text" id="ntext" aria-label="Notiz" maxlength="80" style="width:100%"><div class="fuss"><button id="nweg" class="weg">Löschen</button><button id="nab">Abbrechen</button><button class="haupt" id="nok">Speichern</button></div></dialog>
 <dialog id="dmehr"><div class="dk"><h2>Einstellungen</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>
   <div id="einstell"><nav id="enav" aria-label="Bereiche"><button data-v="klavier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tasten"/></svg><span>Klavier und Klang</span></button><button data-v="ueben"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heute"/></svg><span>Üben</span></button><button data-v="farben"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-farbe"/></svg><span>Aussehen</span></button><button data-v="sichern"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sichern"/></svg><span>Sicherung</span></button><button data-v="ueber"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Über die App</span></button></nav><div>
   <section data-e="klavier"><h3>Klavier und Klang</h3><div class="gruppe"><button class="breit" id="emidi">Klavier verbinden</button>
     <div class="zeile">Klang kommt aus dem<div class="seg" id="klang" role="group" aria-label="Klang kommt aus dem"><button data-v="ipad">iPad</button><button data-v="klavier">Klavier</button></div></div></div></section>
   <section data-e="ueben"><h3>Üben</h3><div class="gruppe"><div class="zeile umbruch">Übeplan, Minuten am Tag<div class="seg" id="ziel" role="group" aria-label="Minuten am Tag"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="45">45</button></div></div>
-    <div class="zeile umbruch">Takte einzählen<div class="seg" id="einz" role="group" aria-label="Takte einzählen"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button></div></div><div class="zeile umbruch"><span>Töne auf demselben Schlag</span><div class="seg" id="zusam" role="group" aria-label="Wie genau Töne im Warten-Modus zusammen kommen müssen"><button data-v="egal">Egal</button><button data-v="locker">Locker</button><button data-v="genau">Genau</button></div></div><label class="zeile">Schleife schneller, wenn 90&nbsp;% stimmen<input type="checkbox" id="steigern"></label></div>
-    <p class="leise">„Egal“, „Locker“ und „Genau“ gelten beim Warten: So dicht müssen Akkordtöne zusammen kommen. Metronom, Notennamen und Akkordsymbole stellst du direkt im Stück ein.</p></section>
+    <div class="zeile umbruch"><span>Töne auf demselben Schlag</span><div class="seg" id="zusam" role="group" aria-label="Wie genau Töne im Warten-Modus zusammen kommen müssen"><button data-v="egal">Egal</button><button data-v="locker">Locker</button><button data-v="genau">Genau</button></div></div><label class="zeile">Schleife schneller, wenn 90&nbsp;% stimmen<input type="checkbox" id="steigern"></label></div>
+    <p class="leise">„Egal“, „Locker“ und „Genau“ gelten beim Warten: So dicht müssen Akkordtöne zusammen kommen. Metronom, Einzählen, Notennamen und Akkordsymbole stellst du direkt im Stück ein.</p></section>
   <section data-e="farben"><h3>Aussehen</h3><div class="gruppe"><div class="schau" id="dunkel" role="group" aria-label="Helligkeit"><button data-v="aus"><i aria-hidden="true"><u></u><u></u><u></u></i>Hell</button><button data-v="an" class="dk1"><i aria-hidden="true"><u></u><u></u><u></u></i>Dunkel</button><button data-v="auto" class="au1"><i aria-hidden="true"><u></u><u></u><u></u></i>Automatisch</button></div>
   <div class="zeile"><span id="weltname"></span><div class="farben" id="farbwelt" role="group" aria-label="Farben der App"><button data-v="apfel" style="--f:#0070e0" aria-label="Blau"></button><button data-v="petrol" style="--f:linear-gradient(135deg,#0f4f5c 50%,#ffbd80 50%)" aria-label="Petrol und Apricot"></button><button data-v="fluegel" style="--f:linear-gradient(135deg,#1f1e1d 50%,#dcb76f 50%)" aria-label="Schwarz und Messing"></button><button data-v="nacht" style="--f:linear-gradient(135deg,#243a63 50%,#a8d4ff 50%)" aria-label="Nachtblau und Hellblau"></button><button data-v="eigen" style="--f:conic-gradient(#ff5e57,#ffbd2e,#38c759,#2f9bff,#a55eea,#ff5e57)" aria-label="Eigene Farben"></button></div></div>
   <div class="zeile" id="eigenz"><label class="farbwahl"><input type="color" data-k="pri">Knöpfe</label><label class="farbwahl"><input type="color" data-k="akz">Schleife</label><label class="farbwahl"><input type="color" data-k="r">Rechte Hand</label><label class="farbwahl"><input type="color" data-k="l">Linke Hand</label></div></div></section>
@@ -831,7 +835,7 @@ async function ladeStueck(o){
   if(!zweiHaende)o.einst.hand='b';
   if(o.einst.schleife&&o.einst.schleife[1]>=takte.length)o.einst.schleife=null;
   o.anzahl=takte.length;o.nummern=takte.map(t=>t.n);stueck=o;try{localStorage.setItem('kz-letztes',o.id)}catch{}
-  $('bibt').textContent=schild(o).titel;baueTasten();messen();setze();zeichne();if(!pr)o.bild=machBild();stelleAuf(startQ());zeigeStand();
+  $('bibt').textContent=vTitel(o);baueTasten();messen();setze();zeichne();if(!pr)o.bild=machBild();stelleAuf(startQ());zeigeStand();
 }
 function machBild(){ // erste Notenzeile als kleines Bild
   try{const v=$('svg').querySelector('svg'),k=v.cloneNode(true),z=k.querySelectorAll('g.system'),e=v.querySelector('g.system'),b=v.getBoundingClientRect(),st=[...e.querySelectorAll('g.staff>path')].map(p=>p.getBoundingClientRect());
@@ -1193,7 +1197,7 @@ function zeigeStellen(l){
   const a=alleStellen(l).sort((x,y)=>x.faellig<y.faellig?-1:x.faellig>y.faellig?1:0),f=a.filter(s=>s.faellig<=heute());$('nstellen').hidden=!f.length;$('nstellen').textContent=f.length;
   $('stkopf').hidden=!a.length;$('sttext').textContent=f.length?`${f.length===1?'Eine Stelle ist':f.length+' Stellen sind'} heute dran.`:'Für heute ist alles geübt.';$('stlos').textContent=f.length?'Jetzt üben':'Trotzdem üben';
   $('stleer').hidden=!!a.length;$('stliste').innerHTML='';$('stliste').hidden=!a.length;
-  for(const s of a){const z=document.createElement('div');z.className='stelle';z.innerHTML=`<button class="auf">${ic('play')}<span><b>${esc(schild(s.o).titel)}</b><small>${taktVon(s.o,s)}, ${HAND[s.h]}</small></span></button><span class="fach" aria-label="${s.fach} von 4 geschafft">${PAUSE.map((_,i)=>`<i class="${i<s.fach?'da':''}"></i>`).join('')}</span><small class="wann${s.faellig<=heute()?' jetzt':''}">${wann(s.faellig)}</small><button class="symb leer" aria-label="Stelle entfernen">${ic('kreuz')}</button>`;
+  for(const s of a){const z=document.createElement('div');z.className='stelle';z.innerHTML=`<button class="auf">${ic('play')}<span><b>${esc(vTitel(s.o))}</b><small>${taktVon(s.o,s)}, ${HAND[s.h]}</small></span></button><span class="fach" aria-label="${s.fach} von 4 geschafft">${PAUSE.map((_,i)=>`<i class="${i<s.fach?'da':''}"></i>`).join('')}</span><small class="wann${s.faellig<=heute()?' jetzt':''}">${wann(s.faellig)}</small><button class="symb leer" aria-label="Stelle entfernen">${ic('kreuz')}</button>`;
     const[auf,weg]=z.querySelectorAll('button');auf.onclick=()=>stellenLos([s]);weg.onclick=async()=>{const o=stueck?.id===s.id?stueck:await tx1(s.id);o.stellen=(o.stellen||[]).filter(x=>!(x.a===s.a&&x.b===s.b&&x.h===s.h));await sichere(o);zeigeHeim()};$('stliste').append(z)}
   $('stlos').onclick=()=>stellenLos(f.length?f:a.slice(0,3));
 }
@@ -1389,7 +1393,7 @@ function menueZu(){if(!menueWo)return;$(menueWo).hidden=true;$('mdeck').hidden=t
 function mehrZeig(an){$('mmehrg').hidden=!an;$('mmehr').setAttribute('aria-expanded',an)}
 $('mmehr').onclick=()=>mehrZeig($('mmehrg').hidden);
 $('mdeck').onpointerdown=e=>{e.preventDefault();menueZu()};addEventListener('keydown',e=>{if(e.key==='Escape')menueZu()});
-$('bib').onclick=()=>{$('minfo').hidden=$('mpruefen').hidden=$('mfrueh').hidden=istTechnik(stueck.id);menueAuf('mtitel',$('bib'))};$('bansicht').onclick=()=>menueAuf('mansicht',$('bansicht'));
+$('bib').onclick=async()=>{const gr=gleicheGruppe(await alle(),stueck);$('mniv').hidden=gr.length<2;$('mnivs').innerHTML=gr.length<2?'':gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===stueck.id}">${esc(x.niveau)}</button>`).join('');$('mnivs').onclick=async e=>{const id=e.target.dataset.id;if(!id)return;menueZu();if(id===stueck.id)return;maleAus();stopp();await merkeStueck();await oeffne(await tx1(id))};$('minfo').hidden=$('mpruefen').hidden=$('mfrueh').hidden=istTechnik(stueck.id);menueAuf('mtitel',$('bib'))};$('bansicht').onclick=()=>menueAuf('mansicht',$('bansicht'));
 $('bueben').onclick=()=>{$('mwdhz').hidden=folge.length===takte.length;$('mwdh').checked=E().wdh!==false;$('mstelle').hidden=$('mweg').hidden=istTechnik(stueck.id);$('mwegt').textContent=stueck.weg?.von?`${stueck.weg.n} von ${stueck.weg.von}`:'';$('mauswt').textContent=E().ausw?'An':'';$('mgrifft').textContent=E().griff?'An':'';$('mpedalt').textContent=E().pedal?'An':'';$('mfingert').textContent=E().finger?'An':'';$('mtont').textContent=E().transp?tonName(stueck.tonP):'';mehrZeig(false);$('mmehrt').textContent=[E().pedal&&'Pedal',E().transp&&tonName(stueck.tonP)].filter(Boolean).join(', ');menueAuf('mueben',$('bueben'))};
 $('minfo').onclick=()=>{menueZu();stueckMenue(stueck,true)};$('smerken').onclick=()=>stelleMerken();
 /* Einstellungen: links die Bereiche, rechts der Inhalt. Auf dem Handy steht alles untereinander. */
@@ -1434,6 +1438,11 @@ function uebeSchwierige(){
 const schild=o=>{const m=!o.komponist&&!istTechnik(o.id)&&/^(.{3,40}?) [-–] (.+)$/.exec(o.titel);return m?{titel:m[2],komponist:m[1]}:{titel:o.titel,komponist:o.komponist||''}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let filter='alle',imHeim=true,suche='',tab='heute';
+// Niveaus: Jedes Niveau ist ein eigenes Stück mit eigenen Noten und eigenem Lernstand. Gleiche gruppe gehört zusammen, niveau gibt der Spieler vor.
+const vTitel=o=>schild(o).titel+(o.niveau?` · Niveau ${o.niveau}`:''),nachNiveau=(a,b)=>String(a.niveau).localeCompare(String(b.niveau),'de',{numeric:true}),gleicheGruppe=(l,o)=>o.gruppe?l.filter(x=>x.gruppe===o.gruppe).sort(nachNiveau):[o];
+async function insNiveau(o,z){ // o wird zum Niveau z.neu des Stücks z.von
+  if(!z)return;const b=stueck?.id===z.von?stueck:await tx1(z.von);if(!b)return;b.gruppe||=b.id;b.niveau||=z.alt;await sichere(b);const s=schild(b);Object.assign(o,{gruppe:b.gruppe,niveau:z.neu,titel:s.titel,komponist:s.komponist,ordner:b.ordner||''});
+}
 const istTechnik=id=>/^(technik|blatt)-/.test(id),istBlattId=id=>id.startsWith('blatt-'),istBlatt=()=>!!stueck&&istBlattId(stueck.id),lieder=async()=>(await alle()).filter(o=>!istTechnik(o.id));
 /* Streak: Tage und Wochen hintereinander. Ein Tag zählt ab einer Minute, eine Woche ab der gewählten Zahl von Übetagen */
 const ETAPPEN=[3,7,14,21,30,50,75,100,150,200,250,300,365];
@@ -1476,7 +1485,7 @@ async function zeigeHeim(){
   const n=sitzen(w),z=w.anzahl||0,schwer=w.stand&&Object.values(w.stand).some(h=>Object.values(h).some(x=>x<.9));
   document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
   const wegAn=w.weg?.von&&w.weg.n<w.weg.von&&w.weg.n>0;$('datum').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-  $('held').innerHTML=`<div><h2>${esc(schild(w).titel)}</h2>${streifen(w)}<p>${schild(w).komponist?esc(schild(w).komponist)+'<br>':''}${w.stand?.b?`${n} von ${z} Takten sitzen mit beiden Händen.`:'Noch nicht mit beiden Händen gespielt.'}</p>${wegAn?`<p>Lernweg: ${w.weg.n} von ${w.weg.von} Schritten</p>`:''}<div class="knoepfe">${wegAn?'<button id="lernweg" class="haupt">Lernweg fortsetzen</button><button id="weiterueben">Frei üben</button>':`<button id="weiterueben" class="haupt">${w.zuletzt?'Weiter üben':'Loslegen'}</button><button id="lernweg">Lernweg</button>`}${schwer?'<button id="schwer">Schwierige Stelle</button>':''}</div></div><div class="bild">${w.bild?`<img alt="" src="${w.bild}">`:''}</div>`;
+  $('held').innerHTML=`<div><h2>${esc(vTitel(w))}</h2>${streifen(w)}<p>${schild(w).komponist?esc(schild(w).komponist)+'<br>':''}${w.stand?.b?`${n} von ${z} Takten sitzen mit beiden Händen.`:'Noch nicht mit beiden Händen gespielt.'}</p>${wegAn?`<p>Lernweg: ${w.weg.n} von ${w.weg.von} Schritten</p>`:''}<div class="knoepfe">${wegAn?'<button id="lernweg" class="haupt">Lernweg fortsetzen</button><button id="weiterueben">Frei üben</button>':`<button id="weiterueben" class="haupt">${w.zuletzt?'Weiter üben':'Loslegen'}</button><button id="lernweg">Lernweg</button>`}${schwer?'<button id="schwer">Schwierige Stelle</button>':''}</div></div><div class="bild">${w.bild?`<img alt="" src="${w.bild}">`:''}</div>`;
   blattText();daumenText();hoerText();zeigeStellen(l);zeigePlan(l,w);const eigene=l.filter(o=>!o.id.startsWith('beispiel')).length,seit=S.sicher?Math.floor((Date.now()-S.sicher)/864e5):null;
   $('sihinweis').hidden=!eigene||(seit!=null&&seit<14);$('sialt').textContent=seit==null?'Es gibt noch keine Sicherung.':`Die letzte Sicherung ist ${seit} Tage alt.`;
   $('weiterueben').onclick=()=>oeffne(w);$('lernweg').onclick=async()=>{if(await oeffne(w)){if(wegAn){const x=wegStand().offen;if(x)return wegLos(x)}wegAuf()}};if(schwer)$('schwer').onclick=async()=>{if(await oeffne(w))uebeSchwierige()};
@@ -1488,11 +1497,12 @@ async function zeigeHeim(){
   const namen=[...new Set(l.map(o=>o.ordner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));if(S.ordner&&!namen.includes(S.ordner))S.ordner='';
   $('ordner').hidden=!namen.length;$('ordner').innerHTML=['',...namen].map(n=>`<button data-v="${esc(n)}" aria-pressed="${S.ordner===n}">${n?`${esc(n)} (${l.filter(o=>o.ordner===n).length})`:'Alle Ordner'}</button>`).join('');
   const text=o=>`${o.titel} ${o.komponist||''} ${o.ordner||''}`.toLowerCase(),wort=suche.toLowerCase().split(/\s+/).filter(Boolean),abc=k=>(a,b)=>(schild(a)[k]||'\uffff').localeCompare(schild(b)[k]||'\uffff','de')||schild(a).titel.localeCompare(schild(b).titel,'de');
-  const zeige=l.filter(o=>(filter==='alle'||(o.status||'uebe')===filter)&&(!S.ordner||o.ordner===S.ordner)&&wort.every(x=>text(o).includes(x)));
+  const zeige=l.filter(o=>(filter==='alle'||(o.status||'uebe')===filter)&&(!S.ordner||o.ordner===S.ordner)&&wort.every(x=>text(o).includes(x))).filter((o,i,z)=>!o.gruppe||z.findIndex(x=>x.gruppe===o.gruppe)===i); // je Gruppe eine Karte, mit dem zuletzt geübten Niveau
   if(S.sortierung==='titel')zeige.sort(abc('titel'));if(S.sortierung==='komponist')zeige.sort(abc('komponist'));if(S.sortierung==='neu')zeige.sort((a,b)=>(b.neu||0)-(a.neu||0));
   $('karten').innerHTML=zeige.length?'':`<p>${wort.length?'Dazu habe ich kein Stück gefunden.':'Hier ist noch kein Stück.'}</p>`;
-  for(const o of zeige){const k=document.createElement('div');k.className='karte';
-    k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${o.bild?`<img alt="" src="${o.bild}">`:''}</button><div class="titel"><div><b>${esc(schild(o).titel)}</b>${schild(o).komponist?`<span>${esc(schild(o).komponist)}</span>`:''}</div><button class="symb" aria-label="Mehr zu ${esc(o.titel)}">⋯</button></div>${streifen(o)}<small>${o.zweifel?`${o.zweifel===1?'1 Takt':o.zweifel+' Takte'} bitte prüfen`:o.status==='kann'?'Kann ich':o.stand?.b?`${sitzen(o)} von ${o.anzahl} Takten sitzen`:'Neu'}</small>`;
+  for(const o of zeige){const k=document.createElement('div'),gr=gleicheGruppe(l,o);k.className='karte';
+    k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${o.bild?`<img alt="" src="${o.bild}">`:''}</button><div class="titel"><div><b>${esc(schild(o).titel)}</b>${schild(o).komponist?`<span>${esc(schild(o).komponist)}</span>`:''}</div><button class="symb" aria-label="Mehr zu ${esc(o.titel)}">⋯</button></div>${streifen(o)}<small>${o.zweifel?`${o.zweifel===1?'1 Takt':o.zweifel+' Takte'} bitte prüfen`:o.status==='kann'?'Kann ich':o.stand?.b?`${sitzen(o)} von ${o.anzahl} Takten sitzen`:'Neu'}</small>`+(o.niveau?`<div class="niv"><small>Niveau</small><div class="seg" role="group" aria-label="Niveau">${gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===o.id}">${esc(x.niveau)}</button>`).join('')}</div></div>`:'');
+    for(const b of k.querySelectorAll('.niv button'))b.onclick=()=>oeffne(gr.find(x=>x.id===b.dataset.id));
     k.querySelector('.deckel').onclick=()=>oeffne(o);k.querySelector('.titel button').onclick=()=>stueckMenue(o);$('karten').append(k)}
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){if(tab==='gehoer'&&b.dataset.v!==tab){stille();hoer=null}tab=b.dataset.v;zeigeHeim();$('haupt').scrollTop=0}};
@@ -1508,8 +1518,13 @@ function stueckMenue(o,ueben){
   $('sstatus').onclick=e=>{if(e.target.dataset.v){o.status=e.target.dataset.v;status()}};
   $('spruefen').onclick=async()=>{await fertig();if(await oeffne(o))pruefen()};
   $('ssichern').hidden=window.top!==window;$('ssichern').onclick=()=>gibDatei(new Blob([o.daten]),o.titel+(new Uint8Array(o.daten)[0]===0x50?'.mxl':'.musicxml'));
-  const fertig=async()=>{o.titel=$('sname').value.trim()||o.titel;o.komponist=$('skomp').value.trim();o.ordner=$('sordner').value==='+'?$('sneu').value.trim():$('sordner').value;const g=Math.round(+$('stempo').value);if(g>=20&&g<=300&&g!==o.grund){o.einst&&(o.einst.bpm=Math.round(o.einst.bpm*g/o.grund));o.grund=o.grundFest=g;if(stueck?.id===o.id)Object.assign(stueck,{grund:g,grundFest:g,einst:o.einst})}if(stueck?.id===o.id){Object.assign(stueck,{titel:o.titel,status:o.status,komponist:o.komponist,ordner:o.ordner});$('bibt').textContent=schild(o).titel}await sichere(o);d.close();if(ueben&&!imHeim)zeigeStand();else await zeigeHeim()};
+  const fertig=async()=>{o.titel=$('sname').value.trim()||o.titel;o.komponist=$('skomp').value.trim();o.ordner=$('sordner').value==='+'?$('sneu').value.trim():$('sordner').value;
+    if(o.niveau){const n=$('sniv').value.trim(),l=gleicheGruppe(await alle(),o).filter(x=>x.id!==o.id);if(!n){delete o.gruppe;delete o.niveau}else if(!l.some(x=>x.niveau===n))o.niveau=n;else meldung(`Niveau ${n} gibt es bei diesem Stück schon.`,5000);
+      if(n)for(const y of l){const x=stueck?.id===y.id?stueck:y;Object.assign(x,{titel:o.titel,komponist:o.komponist,ordner:o.ordner});await sichere(x)}}
+    const g=Math.round(+$('stempo').value);if(g>=20&&g<=300&&g!==o.grund){o.einst&&(o.einst.bpm=Math.round(o.einst.bpm*g/o.grund));o.grund=o.grundFest=g;if(stueck?.id===o.id)Object.assign(stueck,{grund:g,grundFest:g,einst:o.einst})}if(stueck?.id===o.id){Object.assign(stueck,{titel:o.titel,status:o.status,komponist:o.komponist,ordner:o.ordner,gruppe:o.gruppe,niveau:o.niveau});$('bibt').textContent=vTitel(o)}await sichere(o);d.close();if(ueben&&!imHeim)zeigeStand();else await zeigeHeim()};
   $('sfertig').onclick=fertig;let sicher=false;
+  $('snivz').hidden=!o.niveau;$('sniv').value=o.niveau||'';$('snivneu').onclick=async()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');await fertig();niveauAuf(o)};
+  if(o.gruppe)alle().then(l=>{if(gleicheGruppe(l,o).length>1&&!sicher)$('sloeschen').textContent=`Niveau ${o.niveau} löschen`});
   $('sloeschen').onclick=async()=>{if(!sicher){sicher=true;$('sloeschen').textContent='Wirklich löschen? Noch einmal tippen';return}
     await loesche(o.id);await loesche('bilder-'+o.id);await loesche('bilder-ton-'+o.id);d.close();if(stueck?.id===o.id){stueck=null;await ladeStueck((await lieder())[0])}zeigeHeim()};
   zeig(d);
@@ -1520,26 +1535,38 @@ async function oeffne(o,inStellen){if(!inStellen)stellenEnde();kursEnde();hoer=n
 let auftrag=null;
 let wunsch='noten';
 $('einlesen').onclick=()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');zeig($('dneu'))};
-$('dneu').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;if(w==='frei'){$('dneu').close();return freiAuf()}wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept={noten:'application/pdf,image/*,audio/*',video:'video/*',musik:'audio/*,video/*',datei:''}[w];$('dneu').close();d.click()};
-$('datei').onchange=async e=>{const f=[...e.target.files];e.target.value='';if(f.length)await nimmDateien(f)};
+$('dneu').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;ziel=null;if(w==='frei'){$('dneu').close();return freiAuf()}wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept={noten:'application/pdf,image/*',video:'video/*',musik:'audio/*,video/*',datei:''}[w];$('dneu').close();d.click()};
+$('datei').onchange=async e=>{const f=[...e.target.files],z=ziel;ziel=null;e.target.value='';if(f.length)await nimmDateien(f,z)};
+/* Weiteres Niveau zu einem Stück */
+let ziel=null; // {von, alt, neu}: wohin die nächste eingelesene Datei gehört
+async function niveauAuf(o){
+  const l=await lieder(),gr=gleicheGruppe(l,o),da=gr.map(x=>x.niveau).filter(Boolean),frei=[1,2,3,4,5,6,7,8,9].map(String).find(n=>!da.includes(n)&&(da.length||n!=='1'));
+  $('nivtext').textContent=`„${schild(o).titel}“ bleibt ein Stück. Welches Niveau die Noten haben, legst du fest, zum Beispiel 1, 2 oder Expert.`;
+  $('naltz').hidden=!!o.niveau;$('nalt').value=o.niveau||'1';$('nneu').value=frei||'';$('nfehl').hidden=true;$('nda').hidden=true;
+  const hol=()=>{const alt=$('nalt').value.trim(),neu=$('nneu').value.trim(),f=!alt||!neu?'Trag bitte ein, welches Niveau die Noten haben.':neu===alt||da.includes(neu)?`Niveau ${neu} gibt es bei diesem Stück schon.`:'';$('nfehl').textContent=f;$('nfehl').hidden=!f;return f?null:{von:o.id,alt,neu}};
+  $('dniveau').onclick=async e=>{const w=e.target.dataset.w,id=e.target.dataset.id;if(!w&&!id)return;const z=hol();if(!z)return;
+    if(id){const x=stueck?.id===id?stueck:await tx1(id);await insNiveau(x,z);await sichere(x);if(stueck?.id===id||stueck?.id===o.id)$('bibt').textContent=vTitel(stueck);$('dniveau').close();if(imHeim)await zeigeHeim();return meldung(`Niveau ${z.neu} gehört jetzt zu „${schild(x).titel}“.`,5000)}
+    if(w==='da'){const r=l.filter(x=>x.id!==o.id&&gleicheGruppe(l,x).length<2);$('nda').innerHTML=r.length?r.map(x=>`<button class="breit" data-id="${esc(x.id)}">${esc(vTitel(x))}</button>`).join(''):'<p>Es gibt kein anderes Stück.</p>';$('nda').hidden=false;return}
+    ziel=z;wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept=w==='noten'?'application/pdf,image/*':'';$('dniveau').close();d.click()};
+  zeig($('dniveau'));
+}
 const istPdf=k=>k[0]===0x25&&k[1]===0x50&&k[2]===0x44&&k[3]===0x46;
-async function nimmDateien(alleF){
-  const ton=wunsch==='musik'||wunsch==='video'?null:alleF.find(istTon),f=ton?alleF.filter(x=>!istTon(x)):alleF;
-  if(!f.length){if(imHeim||istTechnik(stueck.id)||istBlattId(stueck.id))return meldung('Wähle die Noten mit aus oder öffne zuerst das Stück. Sollen aus der Tondatei Noten werden, nimm „Hinzufügen“ und dann „Musikaufnahme“.',9000);
-    await legeTon(stueck.id,ton);await tonZeig();if(!$('dband').open)$('mbaender').click();return}
+const istKlang=f=>/^audio\//.test(f.type)&&!/midi/.test(f.type)||/\.(mp3|m4a|wav|aac|aiff?|flac)$/i.test(f.name);
+async function nimmDateien(alleF,z){
+  const noten=alleF.filter(x=>!istKlang(x)),f=noten.length?noten:alleF;
   const titel=f[0].name.replace(/\.[^.]+$/,'').replace(/_/g,' ');
-  if(/\.(musicxml|mxl|xml)$/i.test(f[0].name)){try{await neuesStueck(titel,await f[0].arrayBuffer());if(ton)await legeTon(stueck.id,ton)}catch(e){meldung(e.message,7000)}return}
-  if(/\.midi?$/i.test(f[0].name)||/midi/.test(f[0].type)){try{const U=await umsetzer(),m=U.liesMidi(await f[0].arrayBuffer());await ausToenen(titel,m.noten.map(n=>({q:n.q,dq:n.dq,p:n.p,hand:n.hand})),m);if(ton)await legeTon(stueck.id,ton)}catch(e){meldung(e.message,7000)}return}
+  if(/\.(musicxml|mxl|xml)$/i.test(f[0].name)){try{await neuesStueck(titel,await f[0].arrayBuffer(),{},z)}catch(e){meldung(e.message,7000)}return}
+  if(/\.midi?$/i.test(f[0].name)||/midi/.test(f[0].type)){try{const U=await umsetzer(),m=U.liesMidi(await f[0].arrayBuffer());await ausToenen(titel,m.noten.map(n=>({q:n.q,dq:n.dq,p:n.p,hand:n.hand})),m,'',z)}catch(e){meldung(e.message,7000)}return}
   if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');
-  if(/^audio\//.test(f[0].type)||wunsch==='musik'&&/^video\//.test(f[0].type))return musikEin(titel,f[0]);
+  if(istKlang(f[0])||wunsch==='musik'&&/^video\//.test(f[0].type))return musikEin(titel,f[0]);
   if(/^video\//.test(f[0].type)||/\.(mp4|mov|m4v|webm)$/i.test(f[0].name))return videoAuf(titel,f[0]);
-  await liesEin(titel,f,0,ton);
+  await liesEin(titel,f,0,z);
 }
 addEventListener('dragover',e=>{if([...e.dataTransfer?.types||[]].includes('Files'))e.preventDefault()});
 addEventListener('drop',e=>{const f=[...e.dataTransfer?.files||[]];if(!f.length)return;e.preventDefault();$('dneu').close();wunsch='datei';nimmDateien(f)});
-async function neuesStueck(titel,daten,mehr={}){
+async function neuesStueck(titel,daten,mehr={},z){
   const alt=stueck,o={id:'s'+Date.now(),titel,daten,neu:Date.now(),...mehr};
-  try{if(new Uint8Array(daten)[0]===0x50)o.daten=await entpacke(daten);await ladeStueck(o)}catch(e){if(alt)await ladeStueck(alt);throw e}
+  try{if(new Uint8Array(daten)[0]===0x50)o.daten=await entpacke(daten);await insNiveau(o,z);await ladeStueck(o)}catch(e){if(alt)await ladeStueck(alt);throw e}
   await sichere(o);imHeim=false;$('heim').hidden=true;neuSatz();return o;
 }
 async function entpacke(buf){ // .mxl ist ein ZIP mit einer Notendatei darin
@@ -1574,9 +1601,9 @@ function freiKnopf(k,x,da){
 /* ---------- Noten aus Video, Musik und MIDI ---------- */
 const umsetzer=()=>import(new URL('lesen/umsetzen.js?1',location.href).href);
 let U_=null;
-async function ausToenen(titel,l,{bpm,takt,vz=null,schub=0},hinweis){
+async function ausToenen(titel,l,{bpm,takt,vz=null,schub=0},hinweis,z){
   U_=await umsetzer();const roh={l:l.map(n=>({q:Math.round(n.q*1e3)/1e3,dq:Math.round(n.dq*1e3)/1e3,p:n.p,hand:n.hand})),bpm,takt,vz,schub};
-  await neuesStueck(titel,new TextEncoder().encode(ordneXml(U_.baueXml(roh.l,{...roh,titel})).text).buffer,{roh,grundFest:bpm});taktungAuf(hinweis);
+  await neuesStueck(titel,new TextEncoder().encode(ordneXml(U_.baueXml(roh.l,{...roh,titel})).text).buffer,{roh,grundFest:bpm},z);taktungAuf(hinweis);
 }
 async function neuTakten(){const r=stueck.roh,o=stueck;o.daten=new TextEncoder().encode(ordneXml(U_.baueXml(r.l,{...r,titel:o.titel})).text).buffer;o.grundFest=r.bpm;if(o.einst){o.einst.bpm=r.bpm;o.einst.schleife=null;o.einst.griff=null}o.stand={};o.striche=[];o.baender=[];await ladeStueck(o);merkeStueck();taktText()}
 function taktText(h){const r=stueck.roh;$('ttext').textContent=(h?h+' ':'')+'Sitzen die Taktstriche nicht richtig, stell sie hier ein.';$('tart').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===r.takt.join('/')))}
@@ -1619,7 +1646,7 @@ async function sichern(knopf){
   await merkeStueck();const alt=knopf.textContent;
   if(!siBlob){knopf.disabled=true;knopf.textContent='Wird zusammengestellt …';try{
     const teile=[`{"art":"klavierzimmer","version":1,"am":${Date.now()},"einst":${JSON.stringify(S)},"tage":${JSON.stringify(tage)},"stuecke":[`];let erst=true;
-    for(const o of await alle()){const b=await tx1('bilder-'+o.id).catch(()=>null),t=await tx1('bilder-ton-'+o.id).catch(()=>null);teile.push((erst?'':',')+JSON.stringify({...o,daten:zu64(o.daten),seiten:b?.seiten?.map(zu64),tonDatei:t?{name:t.name,typ:t.typ,daten:zu64(t.daten)}:undefined}));erst=false}
+    for(const o of await alle()){const b=await tx1('bilder-'+o.id).catch(()=>null);teile.push((erst?'':',')+JSON.stringify({...o,daten:zu64(o.daten),seiten:b?.seiten?.map(zu64)}));erst=false}
     teile.push(']}');siBlob=new Blob(teile,{type:'application/json'})}finally{knopf.disabled=false;knopf.textContent=alt}}
   const r=await gibDatei(siBlob,`Klavierzimmer ${heute()}.json`);
   if(r===false){knopf.textContent='Fertig, jetzt Datei speichern';return}
@@ -1629,7 +1656,7 @@ function siText(){$('sitext').textContent=(S.sicher?`Letzte Sicherung: ${new Dat
 $('sinein').onclick=$('sijetzt').onclick=e=>sichern(e.currentTarget);$('siaus').onclick=()=>$('sidatei').click();
 $('sidatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const text=t=>$('sitext').textContent=t;
   try{const d=JSON.parse(await f.text());if(d.art!=='klavierzimmer')throw 0;let neu=0,gleich=0;const da=new Map((await alle()).map(o=>[o.id,o])),leer=![...da.keys()].some(i=>/^s\d/.test(i));
-    for(const o of d.stuecke){const{seiten,tonDatei:t,...s}=o,x=da.get(s.id);if(t&&!await tx1('bilder-ton-'+s.id))await sichere({id:'bilder-ton-'+s.id,...t,daten:von64(t.daten)});if(x&&(x.zuletzt||0)>=(s.zuletzt||0)){gleich++;continue}s.daten=von64(s.daten);ohneStufe(s);await sichere(s);if(seiten)await sichere({id:'bilder-'+s.id,seiten:seiten.map(von64)});neu++;if(stueck?.id===s.id)stueck=s}
+    for(const o of d.stuecke){const{seiten,tonDatei,...s}=o,x=da.get(s.id);if(x&&(x.zuletzt||0)>=(s.zuletzt||0)){gleich++;continue}s.daten=von64(s.daten);ohneStufe(s);await sichere(s);if(seiten)await sichere({id:'bilder-'+s.id,seiten:seiten.map(von64)});neu++;if(stueck?.id===s.id)stueck=s}
     for(const[k,v]of Object.entries(d.tage||{}))tage[k]=Math.max(tage[k]||0,v);localStorage.setItem('kz-tage',JSON.stringify(tage));
     if(leer){Object.assign(S,d.einst);merke();darstellung()}
     if(neu)await ladeStueck(stueck);if(imHeim)await zeigeHeim();text(`Eingespielt: ${neu} ${neu===1?'Stück':'Stücke'}${gleich?`, ${gleich} ${gleich===1?'war':'waren'} hier schon aktuell`:''}.`)}
@@ -1644,7 +1671,7 @@ function bauePlan(l,w){
 function zeigePlan(l,w){
   if(plan?.tag!==heute()||(plan.ziel!==S.ziel&&!plan.p.some(x=>x.s))||plan.p.some(x=>x.id&&!l.some(o=>o.id===x.id)))bauePlan(l,w);
   if(plan.v!==3){if(plan.p.some(x=>x.s)){plan.v=3;plan.p.splice(0,plan.p[0].art==='leiter'&&!plan.p[0].s?1:0,{art:'daumen',min:2,s:0});planMerke()}else bauePlan(l,w)}
-  const na=x=>{if(x.art==='daumen')return[`Daumen-Schule, Stufe ${daumen().stufe}`,DAUMEN[daumen().stufe-1].t];if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id);return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(schild(o).titel),x.art==='stelle'?faellige(l).length?`${faellige(l).length===1?'Eine schwere Stelle wartet':faellige(l).length+' schwere Stellen warten'}`:(!o.weg?.von?'Lernweg: Abschnitt für Abschnitt':o.weg.text?'Lernweg: '+esc(o.weg.text):o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
+  const na=x=>{if(x.art==='daumen')return[`Daumen-Schule, Stufe ${daumen().stufe}`,DAUMEN[daumen().stufe-1].t];if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id);return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(vTitel(o)),x.art==='stelle'?faellige(l).length?`${faellige(l).length===1?'Eine schwere Stelle wartet':faellige(l).length+' schwere Stellen warten'}`:(!o.weg?.von?'Lernweg: Abschnitt für Abschnitt':o.weg.text?'Lernweg: '+esc(o.weg.text):o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
   const n=plan.p.findIndex(x=>!planDa(x)),sum=plan.p.reduce((s,x)=>s+x.min,0);
   $('plan').innerHTML=`<div class="kopfz"><h2>Übeplan, ${sum} Minuten</h2>${n<0?'':`<button class="haupt" data-i="${n}">${plan.p.some(x=>x.s)?'Weiter':'Starten'}</button>`}</div>`+plan.p.map((x,i)=>{const[a,b]=na(x),d=planDa(x);return`<button class="punkt" data-i="${i}"><span class="ring${d?' da':''}" style="--q:${Math.min(100,x.s/x.min/.6)}%">${d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>':''}</span><span><b>${a}</b><span>${b}</span></span><span class="min">${d?'geschafft':x.min+' Min.'}</span></button>`}).join('');
 }
@@ -1693,7 +1720,7 @@ function starteArbeiter(){
   w.onerror=e=>warten.splice(0).forEach(x=>x.nein(Error('LADEN '+(e.message||''))));
   return a;
 }
-async function liesEin(titel,dateien,rechner,ton){
+async function liesEin(titel,dateien,rechner,z){
   if(window.top!==window)return meldung('Das hier ist nur die Vorschau. Noten einlesen und Klavier verbinden gehen erst, wenn die App auf deiner eigenen Adresse liegt.',9000);
   let schloss,seiten,nochmal=false;auftrag={ab:false};const a0=auftrag;
   rechner||=S.rechner||((navigator.hardwareConcurrency||4)>=4?3:2); // so viele Seitenteile gleichzeitig
@@ -1714,7 +1741,7 @@ async function liesEin(titel,dateien,rechner,ton){
     const {xml}=await a.frage({art:'fertig',titel},'fertig');a.ende();
     const {text,zweifel}=ordneXml(xml),daten=new TextEncoder().encode(text).buffer,warHeim=imHeim;
     const o={id:'s'+Date.now(),titel,daten,neu:Date.now(),zweifel,gelesen:true,...(seiten.tempo?{grundFest:seiten.tempo}:{})};
-    await sichere({id:'bilder-'+o.id,seiten:bilder});if(ton)await legeTon(o.id,ton);
+    await insNiveau(o,z);await sichere({id:'bilder-'+o.id,seiten:bilder});
     if(warHeim&&!document.querySelector('dialog[open]')){await ladeStueck(o);await sichere(stueck);await oeffne(stueck);await pruefen()}
     else{await sichere(o);meldung(`„${titel}“ ist eingelesen. Du findest es bei deinen Stücken.`,8000);if(imHeim)zeigeHeim()}
   }catch(e){
@@ -1722,7 +1749,7 @@ async function liesEin(titel,dateien,rechner,ton){
       if(eng&&rechner>1)nochmal=true; // sparsamer noch einmal versuchen
       else meldung((t==='KEINE'?'Auf den Seiten habe ich keine Notenzeilen gefunden. Fotografiere das Blatt gerade, hell und ganz im Bild.':/weder ein PDF/.test(t)?t:(/LADEN|fetch|import/i.test(t)?'Die Notenerkennung ließ sich nicht laden. Prüfe die Internetverbindung und versuche es noch einmal.':'Das Einlesen hat nicht geklappt.')+` Technischer Hinweis für Claude: ${t.trim().split('\n').at(-1).slice(0,160)} (${e.bei||'Vorbereitung'}${e.speicher?', '+e.speicher:''})`),45000)}
   }finally{a0.a?.ende();try{seiten?.zu()}catch{}try{localStorage.removeItem('kz-liest')}catch{}if(auftrag===a0){auftrag=null;auftragStand('')}try{schloss?.release()}catch{}}
-  if(nochmal&&!a0.ab)return liesEin(titel,dateien,1,ton);
+  if(nochmal&&!a0.ab)return liesEin(titel,dateien,1,z);
 }
 function nachAbsturz(){ // Seite wurde beim Einlesen vom System beendet: ab jetzt sparsamer
   let n;try{n=+localStorage.getItem('kz-liest');localStorage.removeItem('kz-liest')}catch{}
@@ -2068,23 +2095,6 @@ $('rolle').onpointerup=e=>{if(!spGriff)return;const g=spGriff;spGriff=null;if(g.
 $('rolle').onpointercancel=()=>spGriff=null;
 for(const d of['derg','dband','dfrueh'])$(d).addEventListener('close',()=>{spPause();stille()}); // egal wie das Fenster zugeht: es wird still
 
-/* Eine Tondatei zum Stück, zum Beispiel die MP3 zu gekauften Noten. Sie bleibt, wie sie ist, und wird nur angehört. */
-const TONART={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',aif:'audio/aiff',aiff:'audio/aiff',flac:'audio/flac',ogg:'audio/ogg'},endung=f=>f.name.split('.').pop().toLowerCase(),istTon=f=>/^audio\//.test(f.type)&&!/midi/.test(f.type)||!!TONART[endung(f)];
-async function legeTon(id,f){await sichere({id:'bilder-ton-'+id,name:f.name,typ:f.type||TONART[endung(f)],daten:await f.arrayBuffer()})}
-let tonUrl=null;
-function tonWeg(){$('tonplatz').querySelector('audio')?.pause();$('tonplatz').innerHTML='';if(tonUrl)URL.revokeObjectURL(tonUrl);tonUrl=null}
-async function tonZeig(){
-  tonWeg();$('tonteil').hidden=$('btit').hidden=istTechnik(stueck.id)||istBlattId(stueck.id);if($('tonteil').hidden)return;
-  const id=stueck.id,p=$('tonplatz'),t=await tx1('bilder-ton-'+id).catch(()=>null);if(id!==stueck.id)return;tonWeg();
-  if(!t){p.innerHTML='<p>Hast du zu den Noten eine Tondatei, leg sie hier dazu.</p><button class="breit">Tondatei auswählen</button>';p.querySelector('button').onclick=()=>$('tondatei').click();return}
-  tonUrl=URL.createObjectURL(new Blob([t.daten],{type:t.typ}));
-  p.innerHTML=`<p>${esc(t.name.replace(/\.[^.]+$/,'').replace(/_/g,' '))}</p><audio controls preload="metadata" src="${tonUrl}"></audio><div class="tonreihe"><div class="seg" role="group" aria-label="Geschwindigkeit"><button data-v="0.6">60 %</button><button data-v="0.8">80 %</button><button data-v="1">100 %</button></div><button class="weg">Entfernen</button></div>`;
-  const a=p.querySelector('audio'),seg=p.querySelector('.seg'),w=p.querySelector('.weg'),tempo=v=>{a.defaultPlaybackRate=a.playbackRate=v;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))};tempo(1);
-  a.onplay=()=>spPause();a.onerror=()=>meldung('Diese Tondatei lässt sich auf diesem Gerät nicht abspielen.',6000);
-  seg.onclick=e=>{const v=+e.target.dataset.v;if(v)tempo(v)};let sicher=false;w.onclick=async()=>{if(!sicher){sicher=true;w.textContent='Wirklich entfernen?';return}await loesche('bilder-ton-'+id);tonZeig()};
-}
-$('tondatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!istTon(f))return meldung('Das ist keine Tondatei.');await legeTon(stueck.id,f);tonZeig()};
-$('dband').addEventListener('close',tonWeg);
 let bWahl=null;
 function sichereBand(){(stueck.baender||=[]).unshift({d:Date.now(),q:letzteQuote,art:E().modus,band:band.map(x=>({...x}))});stueck.baender.length=Math.min(20,stueck.baender.length);merkeStueck()}
 $('ebehalten').onclick=e=>{sichereBand();e.target.disabled=true;e.target.textContent='Gespeichert'};
@@ -2095,7 +2105,7 @@ function zeigeBaender(){
     const[a,b]=z.querySelectorAll('button');a.onclick=()=>{bWahl=x;zeigeBaender();spLade(x.band,'bplatz');bandTeil('ton');spSpiel()};
     let sicher=false;b.onclick=()=>{if(!sicher){sicher=true;b.textContent='Wirklich löschen?';return}l.splice(i,1);merkeStueck();if(x===bWahl)spPause();zeigeBaender();if(x!==bWahl&&bWahl)spLade(bWahl.band,'bplatz')};$('bliste').append(z)});
 }
-$('mbaender').onclick=()=>{menueZu();tonZeig();bWahl=null;zeigeBaender();zeig($('dband'));if(bWahl)spLade(bWahl.band,'bplatz');bandTeil('ton')};
+$('mbaender').onclick=()=>{menueZu();bWahl=null;zeigeBaender();zeig($('dband'));if(bWahl)spLade(bWahl.band,'bplatz');bandTeil('ton')};
 function bandTeil(v){$('bteile').hidden=!bWahl?.band.some(x=>x.h);$('bteile').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('bplatz').hidden=!bWahl||v!=='ton';$('bausw').hidden=v==='ton'||!bWahl;if(v!=='ton'&&bWahl){spPause();auswertungIn('bausw',v,bWahl.band)}else if(bWahl)spBild()}
 $('bteile').onclick=e=>{const v=e.target.dataset.v;if(v)bandTeil(v)};
 /* Rhythmus und Lautstärke: Bilder und Sätze zu einer Aufnahme */

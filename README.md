@@ -12,6 +12,4 @@ Bluetooth-Klaviere verbindet die App im MIDIWeb Browser über `window.midiweb.op
 
 `lesen/hoeren.js` hört über das Mikrofon auf ein akustisches Klavier. Im Warten-Modus sind die nächsten Töne bekannt, deshalb wird nach jedem Anschlag nur geprüft, ob sie im Klang stecken. Der Ton bleibt auf dem Gerät und wird nicht gespeichert.
 
-Zu jedem Stück lässt sich eine Tondatei legen, zum Beispiel die MP3 zu gekauften Noten. Sie wird nur angehört und bleibt auf dem Gerät.
-
 Der Ordner `noten` enthält freie Klassiker für „Stück hinzufügen“ > „Klassiker“. Herkunft, Lizenz und Korrekturen stehen in [noten/README.md](noten/README.md).
