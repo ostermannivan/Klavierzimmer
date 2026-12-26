@@ -2,15 +2,17 @@
 
 /* ---------- Reihenfolge der Takte ---------- */
 // takte: { anfang, ende: Wiederholungszeichen; klammer: [1] oder [2] oder null; segno, coda, zurCoda, fine, dc, ds }
-export function reihenfolge(takte){
+// spruenge: { Takt: [{ n, ziel }] }: nach dem n-ten Spielen dieses Takts geht es bei ziel weiter; sie gelten statt eines Wiederholungszeichens dort
+export function reihenfolge(takte,spruenge={}){
   const n=takte.length,M=takte.map((t,i)=>({...t,anfang:!!(t.anfang||takte[i-1]?.beides),ende:!!(t.ende||t.beides)}));
   M.forEach((m,i)=>{const k=M[i+1]?.klammer;if(m.klammer&&k&&!m.klammer.some(x=>k.includes(x)))m.ende=m.ende||Math.max(...k)>Math.max(...m.klammer)}); // erste Klammer ohne Zeichen führt trotzdem zurück
   const letzte=i=>{let a=i,b=i,x=2;while(a>0&&M[a-1].klammer)a--;while(b<n-1&&M[b+1].klammer)b++;for(;a<=b;a++)x=Math.max(x,...M[a].klammer);return x};
-  const aus=[],segno=Math.max(0,M.findIndex(m=>m.segno)),coda=M.findLastIndex(m=>m.coda);let i=0,start=0,mal=1,zurueck=false,vor=false;
+  const aus=[],segno=Math.max(0,M.findIndex(m=>m.segno)),coda=M.findLastIndex(m=>m.coda);const oft={};let i=0,start=0,mal=1,zurueck=false,vor=false;
   while(i<n&&aus.length<n*8){const m=M[i];
     if(m.anfang&&start!==i){start=i;mal=1}else if(!m.klammer&&M[i-1]?.klammer&&aus.at(-1)===i-1){start=i;mal=1}
     if(m.klammer&&(zurueck?!m.klammer.includes(letzte(i)):!m.klammer.includes(mal))){i++;continue}
     aus.push(i);
+    if(spruenge[i]){oft[i]=(oft[i]||0)+1;const j=spruenge[i].find(x=>x.n===oft[i]);mal=1;i=start=j&&j.ziel<n?j.ziel:i+1;continue}
     if(zurueck&&m.fine)break;
     if(zurueck&&m.zurCoda&&coda>i&&!vor){vor=true;i=start=coda;continue}
     if(m.ende&&!zurueck){const max=m.klammer?letzte(i):2;if(mal<max){mal++;i=start;continue}start=i+1;mal=1}
