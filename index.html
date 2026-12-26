@@ -200,10 +200,12 @@ body.spielt.voll header{display:none}
 g.note.jetzt-r *,g.note.jetzt-l *{fill:var(--zeiger);color:var(--zeiger)}
 g.note.gut *{fill:var(--ok)!important;color:var(--ok)}g.note.fehl *{fill:var(--bad)!important;color:var(--bad)}
 #hinweis{position:relative;height:0;z-index:30}#hinweis.oben{position:fixed;left:0;right:0;bottom:24px}@media(max-width:700px){#hinweis.oben{bottom:96px}}
-#ampel{position:absolute;left:50%;translate:-50%;bottom:14px;display:flex;gap:clamp(6px,1.2vw,12px);padding:12px 14px;border-radius:99px;background:#15191d;box-shadow:0 6px 24px #0005,inset 0 0 0 1px #ffffff1f;transition:opacity .35s}
-#ampel[hidden]{display:none}#ampel.weg{opacity:0}#ampel i{width:min(62px,calc((94vw - 28px)/var(--n) - 12px));aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#2b3136;color:#8f9aa2;font-weight:700;font-size:clamp(15px,2.6vw,27px);line-height:1;font-style:normal;font-variant-numeric:tabular-nums;box-shadow:inset 0 2px 6px #0008}
-#ampel i.rot{background:#f0443a;color:#fff;box-shadow:0 0 22px #f0443a99}#ampel i.gelb{background:#ffc22e;color:#231a00;box-shadow:0 0 22px #ffc22e99}#ampel i.weiss{background:#dfe5e9;color:#15191d;box-shadow:none}#ampel i.gruen{background:#2fbf5f;color:#04250f;box-shadow:0 0 22px #2fbf5f99}
-#hinweis:has(#ampel:not([hidden])) #meldung{bottom:112px}
+#ampel{--rot:#cf453a;--gelb:#dd9d27;--gruen:#2a9d58;position:absolute;width:max-content;left:50%;translate:-50%;bottom:20px;display:grid;justify-items:center;gap:12px;padding:14px 26px 22px;border-radius:28px;background:color-mix(in srgb,var(--fl) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 18%,transparent),0 12px 40px #00000024;transition:opacity .4s}
+#ampel.aus{opacity:0}#ampel b{font-size:60px;font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}#ampel b:empty::before{content:"\2007"}#ampel.los b{color:var(--gruen);font-weight:400;letter-spacing:-.02em}
+#ampel div{display:flex;gap:7px}#ampel i{width:min(56px,calc((92vw - 52px)/var(--n) - 7px));height:6px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--ink) 13%,transparent)}#ampel i::after{content:"";display:block;height:100%;border-radius:3px;background:var(--c);transform:translateX(calc(var(--f,0)*100% - 100%))}
+:root[data-dunkel] #ampel{--rot:#e5594d;--gelb:#e8ad3f;--gruen:#46b975}
+@media(max-height:560px){#ampel{gap:8px;padding:8px 22px 14px;bottom:10px}#ampel b{font-size:40px}}
+#hinweis:has(#ampel:not([hidden])) #meldung{bottom:148px}
 #meldung{position:absolute;left:50%;translate:-50%;bottom:14px;width:max-content;background:#17242a;color:#fff;padding:12px 20px;border-radius:16px;box-shadow:0 6px 24px #0005;max-width:92vw;text-align:center}
 #lade{padding:18vh 20px;text-align:center;font-size:18px;color:var(--mut)}
 #fall{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -1138,15 +1140,17 @@ function los(p){const x=band.findLast(x=>x.p===p&&!x.d);if(x)x.d=jetzt()-x.t;ged
 
 /* Mitspielen und Vorspielen: feste Zeit */
 const FENSTER=220;
-/* Ampel zum Einzählen: ein Licht je Schlag, erst Rot, dann Gelb. Grün wird sie mit dem ersten Ton. Bei zwei Takten zählt der erste in Weiß */
+/* Ampel zum Einzählen: große Zahl und ein Balken je Schlag, der sich bis zum nächsten Schlag füllt. Erst Rot, dann Gelb, Grün mit dem ersten Ton. Bei zwei Takten bleibt der erste grau */
 let ampel=null;
-function ampelAuf(n,takte,t0,ab,ms){const e=$('ampel');ampel={n,takte,t0,ab,ms,s:-2};e.style.setProperty('--n',n);e.classList.remove('weg');e.innerHTML=Array.from({length:n},(_,i)=>`<i>${i+1}</i>`).join('');e.hidden=false}
+function ampelAuf(n,takte,t0,ab,ms){const e=$('ampel');ampel={n,takte,t0,ab,ms,s:-2};e.style.setProperty('--n',n);e.className='';e.innerHTML='<b></b><div>'+'<i></i>'.repeat(n)+'</div>';e.hidden=false}
 function ampelZu(){ampel=null;$('ampel').hidden=true}
 function ampelBild(t){
-  const a=ampel;if(!a)return;if(t>=a.ab+Math.min(900,a.ms*1.5))return ampelZu();
-  const s=t>=a.ab?a.n*a.takte:Math.floor((t-a.t0)/a.ms);if(s!==a.s){a.s=s;const los=s>=a.n*a.takte,takt=Math.floor(s/a.n),gelb=a.n-Math.floor(a.n/2);
-    [...$('ampel').children].forEach((x,i)=>x.className=los?'gruen':s<0||i>s%a.n?'':takt<a.takte-1?'weiss':i<gelb?'rot':'gelb')}
-  if(t>=a.ab+Math.min(500,a.ms))$('ampel').classList.add('weg')}
+  const a=ampel;if(!a)return;if(t>=a.ab+Math.min(1100,a.ms*1.6))return ampelZu();
+  const e=$('ampel'),l=[...e.lastChild.children],x=(t-a.t0)/a.ms,s=t>=a.ab?a.n*a.takte:Math.floor(x);
+  if(s!==a.s){a.s=s;const los=s>=a.n*a.takte,grau=Math.floor(s/a.n)<a.takte-1,rot=a.n-Math.floor(a.n/2);e.classList.toggle('los',los);e.firstChild.textContent=los?'Los':s<0?'':s%a.n+1;
+    l.forEach((y,i)=>{y.style.setProperty('--c',los?'var(--gruen)':grau?'color-mix(in srgb,var(--ink) 45%,transparent)':i<rot?'var(--rot)':'var(--gelb)');y.style.setProperty('--f',los||s>=0&&i<s%a.n?1:0)})}
+  if(s>=0&&s<a.n*a.takte)l[s%a.n].style.setProperty('--f',Math.min(1,x-s));
+  if(t>=a.ab+Math.min(650,a.ms))e.classList.add('aus')}
 function zeitStart(q){
   const ms=lauf.ms=qms(),bis=lauf.ziel,sch=4/taktart[1],vorz=lauf.art==='mit'?taktart[0]*(runde===1?S.einz:Math.min(1,S.einz)):S.metro&&runde===1?taktart[0]:0;
   const n0=jetzt()+120;lauf.t0=n0+vorz*sch*ms;lauf.ende=lauf.t0+(bis-q)*ms;
