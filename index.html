@@ -98,7 +98,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 #karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
 .karte{display:grid;gap:9px;align-content:start}
 .karte .deckel{height:140px;border-radius:18px;padding:18px 0 18px 14px;overflow:hidden;display:block;width:100%;text-align:left;background:#fff;color:#111;box-shadow:var(--schatten)}
-:root[data-dunkel] .karte .deckel,:root[data-dunkel] .held .bild{background:#e9e9ee;filter:invert(.9)}
+:root[data-dunkel] .karte .deckel,:root[data-dunkel] .held .bild{background:var(--papier);box-shadow:inset 0 0 0 1px var(--line)}:root[data-dunkel] .deckel img,:root[data-dunkel] .held .bild img{filter:invert(.92)}
 .karte img{height:100%;max-width:none;pointer-events:none}
 .karte .titel{display:flex;align-items:flex-start;gap:4px}
 .karte .titel div{flex:1}
@@ -241,7 +241,7 @@ g.note.anders *{fill:var(--zeiger);color:var(--zeiger)}g.note.dieser *{fill:var(
 /* ---------- Fenster ---------- */
 dialog{border:0;border-radius:24px;padding:22px 24px 24px;width:min(600px,94vw);max-height:88dvh;background:var(--bg);color:var(--ink);box-shadow:0 24px 80px #0008;outline:none;overscroll-behavior:contain}
 dialog[open]{animation:auf .22s cubic-bezier(.2,.8,.3,1)}@keyframes auf{from{opacity:0;transform:translateY(16px) scale(.98)}}
-dialog::backdrop{background:#0006;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}:root[data-dunkel] dialog{background:#141416}
+dialog::backdrop{background:#0006;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}:root[data-dunkel] dialog{background:color-mix(in srgb,var(--fl) 45%,var(--bg));box-shadow:0 0 0 1px #ffffff1f,0 24px 80px #000c}:root[data-dunkel] .farben button::before,:root[data-dunkel] .schau i{box-shadow:0 0 0 1px #ffffff40}
 .dk{display:flex;align-items:center;gap:10px;margin:-6px -8px 12px 0}.dk .symb{width:36px;height:36px;min-height:36px;border-radius:50%;position:relative;color:var(--mut)}.dk .symb .ic{width:18px;height:18px;stroke-width:2.600}.dk .symb::after{content:"";position:absolute;inset:-6px}.dk h2{flex:1}
 dialog h2{margin:0;font-size:23px;letter-spacing:-.01em}dialog h3{margin:24px 0 2px;font-size:15px;color:var(--mut);font-weight:600}
 dialog p{margin:8px 0}
@@ -252,6 +252,12 @@ dialog p{margin:8px 0}
 .zeile{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;border-bottom:1px solid var(--line)}
 .gruppe>:last-child,.gruppe>:has(+[hidden]:last-child){border-bottom:0!important}
 .gruppe .breit{margin:0;padding:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line);min-height:54px;color:var(--prix);font-weight:500;white-space:normal}.gruppe .breit.weg{color:var(--bad)}
+#dmehr .zeile .seg button{min-width:44px;padding:0 13px}.umbruch{flex-wrap:wrap;padding:8px 0}@media(max-width:700px){#dmehr .zeile .seg button{min-width:40px;padding:0 9px}#dmehr .schau{gap:10px}#dmehr .schau i{width:auto;min-width:78px;height:64px;padding:0 10px}#dmehr .zeile .seg{flex:none}#dmehr .schau i{min-width:0!important}#dmehr .schau button{flex:1 1 0;min-width:0;font-size:14px;justify-items:stretch;text-align:center}}
+.schau{display:flex;gap:18px;justify-content:center;padding:18px 0 14px;border-bottom:1px solid var(--line)}.schau button{display:grid;justify-items:center;gap:10px;background:transparent;padding:0;border-radius:14px;font-weight:500;font-size:16px}
+.schau i{--a:#f2f2f7;--b:#fff;--c:#1c1c1e;display:grid;align-content:center;gap:7px;width:112px;height:78px;padding:0 14px;border-radius:14px;background:var(--a);box-shadow:inset 0 0 0 1px #8886}.schau u{height:12px;border-radius:4px;background:var(--b);box-shadow:inset 24px 0 0 -8px var(--pri)}.schau u:first-child{width:60%;height:7px;background:var(--c);box-shadow:none}
+.schau .dk1 i{--a:#000;--b:#2c2c2e;--c:#f5f5f7}.schau .au1 i{background:linear-gradient(110deg,#f2f2f7 50%,#000 50%)}.schau .au1 u{background:linear-gradient(110deg,#fff 50%,#2c2c2e 50%)}.schau .au1 u:first-child{background:linear-gradient(90deg,#1c1c1e 78%,#f5f5f7 78%)}
+.schau button[aria-pressed=true]{font-weight:650}.schau button[aria-pressed=true] i{outline:3px solid var(--prix);outline-offset:3px}
+.mz .seg{flex:none}.mz .seg button{min-height:36px;min-width:42px;padding:0 10px}
 .gruppe select{background-color:transparent;padding-left:0;text-align:right;text-align-last:right;color:var(--mut)}
 .liste button{display:flex;align-items:center;gap:16px;width:100%;min-height:66px;padding:10px 0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;white-space:normal;font-weight:400}.liste button>span{flex:1}
 .liste button>svg:first-child{width:28px;height:28px;flex:none;fill:none;stroke:var(--prix);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.liste svg.haken{color:var(--prix);flex:none}
@@ -372,7 +378,7 @@ dialog p{margin:8px 0}
 <div class="menue" id="mtitel" role="dialog" aria-label="Stück" hidden><div class="mg"><button class="mz" id="minfo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Titel, Ordner und Tempo</span></button><button class="mz" id="mpruefen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pruefen"/></svg><span>Noten prüfen und korrigieren</span></button><button class="mz" id="mbaender"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-welle"/></svg><span>Meine Aufnahmen</span></button></div></div>
 <div class="menue" id="mansicht" role="dialog" aria-label="Ansicht" hidden><div class="mg"><h3>In den Noten</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-name"/></svg><span>Notennamen</span><input type="checkbox" id="namen"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-akkord"/></svg><span>Akkordsymbole</span><input type="checkbox" id="akkorde"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-balken"/></svg><span>Lernstand unter den Takten</span><input type="checkbox" id="punkte"></label></div><div class="mg"><h3>Beim Spielen</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-licht"/></svg><span>Tasten zeigen, die dran sind</span><input type="checkbox" id="hilfe"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voll"/></svg><span>Obere Leiste ausblenden</span><input type="checkbox" id="voll"></label></div></div>
 <div class="menue" id="mueben" role="dialog" aria-label="Üben" hidden><div class="mg"><button class="mz" id="mausw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-auswendig"/></svg><span>Auswendig lernen</span><small id="mauswt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mgriff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><span>Leichtere Griffe</span><small id="mgrifft"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mfinger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-finger"/></svg><span>Fingersatz</span><small id="mfingert"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mton"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tonart"/></svg><span>Andere Tonart</span><small id="mtont"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mstelle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ziel"/></svg><span>Als schwere Stelle merken</span></button></div>
-  <div class="mg"><label class="mz" id="mwdhz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wdh"/></svg><span>Wiederholungen mitspielen</span><input type="checkbox" id="mwdh"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-metronom"/></svg><span>Metronom</span><input type="checkbox" id="metro"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahl"/></svg><span>Einzählen</span><select id="einz"><option value="0">aus</option><option value="1">1 Takt</option><option value="2">2 Takte</option></select></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-schneller"/></svg><span>Schleife schneller, wenn 90&nbsp;% stimmen</span><input type="checkbox" id="steigern"></label></div></div>
+  <div class="mg"><label class="mz" id="mwdhz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wdh"/></svg><span>Wiederholungen mitspielen</span><input type="checkbox" id="mwdh"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-metronom"/></svg><span>Metronom</span><input type="checkbox" id="metro"></label><div class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahl"/></svg><span>Takte einzählen</span><div class="seg" id="einz" role="group" aria-label="Takte einzählen"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button></div></div><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-schneller"/></svg><span>Schleife schneller, wenn 90&nbsp;% stimmen</span><input type="checkbox" id="steigern"></label></div></div>
 <div id="original" hidden></div>
 <div id="buehne"><main id="blatt"><div id="noten"><div id="lagen"></div><div id="svg"><p id="lade">Der Notensatz wird geladen …</p></div><svg id="ebene" aria-hidden="true"></svg></div></main><canvas id="fall" aria-hidden="true"></canvas></div>
 <div id="hinweis"><div id="meldung" role="status" hidden></div></div>
@@ -407,10 +413,10 @@ dialog p{margin:8px 0}
 <section id="griffleiste" class="leiste einst" aria-label="Leichtere Griffe">
   <div class="lkopf"><label class="lschalter"><h2>Leichtere Griffe</h2><input type="checkbox" id="gan"></label><p id="gtext" role="status"></p><button class="haupt" data-leistezu>Fertig</button></div>
   <div class="lreihe" id="gwerte"><div class="lfeld"><span>Ich greife höchstens eine</span><div class="seg" id="gweit" role="group" aria-label="Größter Griff"><button data-v="7">Quinte</button><button data-v="9">Sexte</button><button data-v="11">Septime</button><button data-v="12">Oktave</button></div></div>
-    <div class="lfeld"><span>Zu weite Töne</span><div class="seg" id="gart" role="group" aria-label="Zu weite Töne"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Arpeggio</button></div></div>
-    <label class="lschalter" id="gteilz"><span id="gteilt"></span><input type="checkbox" id="gteil"></label><label class="lschalter" id="gfigz"><span>Auch gebrochene Akkorde</span><input type="checkbox" id="gfig"></label><label class="lschalter"><span>Bei neuen Stücken gleich so</span><input type="checkbox" id="gauto"></label></div>
+    <div class="lfeld"><span>Zu weite Töne</span><div class="seg" id="gart" role="group" aria-label="Zu weite Töne"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Nacheinander</button></div></div>
+    <label class="lschalter" id="gteilz"><span id="gteilt"></span><input type="checkbox" id="gteil"></label><label class="lschalter" id="gfigz"><span>Auch Arpeggios</span><input type="checkbox" id="gfig"></label><label class="lschalter"><span>Bei neuen Stücken gleich so</span><input type="checkbox" id="gauto"></label></div>
   <div class="lreihe" id="geinzeln"><div class="lblatt"><button class="symb" id="gzurueck" aria-label="Voriger Griff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><output id="gzahl"></output><button class="symb" id="gvor" aria-label="Nächster Griff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div id="gstelle" role="status"></div><button id="ghoeren">Vergleich anhören</button><div class="seg" id="gdieser" role="group" aria-label="Nur dieser Griff"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Arpeggio</button><button data-v="orig">Original</button></div></div></section>
+    <div id="gstelle" role="status"></div><button id="ghoeren">Vergleich anhören</button><div class="seg" id="gdieser" role="group" aria-label="Nur dieser Griff"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Nacheinander</button><button data-v="orig">Original</button></div></div></section>
 <section id="fingerleiste" class="leiste einst" aria-label="Fingersatz"><div class="lkopf"><h2>Fingersatz</h2><p>Ein berechneter Vorschlag. Gedruckte Zahlen bleiben stehen.</p><button class="haupt" data-leistezu>Fertig</button></div>
   <div class="lreihe"><div class="lfeld"><span>Zahlen zeigen</span><div class="seg" id="fliste" role="group" aria-label="Zahlen zeigen"><button data-v="">Aus</button><button data-v="wichtig">An wichtigen Stellen</button><button data-v="alle">An jeder Note</button></div></div>
     <div class="lfeld"><span>Deine Hand</span><div class="seg" id="fhand" role="group" aria-label="Größe deiner Hand"><button data-v="klein">Klein</button><button data-v="normal">Mittel</button><button data-v="gross">Groß</button></div></div></div></section>
@@ -469,24 +475,25 @@ dialog p{margin:8px 0}
 <dialog id="dmehr"><div class="dk"><h2>Einstellungen</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>
   <div id="einstell"><nav id="enav" aria-label="Bereiche"><button data-v="klavier"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tasten"/></svg><span>Klavier und Klang</span></button><button data-v="ueben"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heute"/></svg><span>Üben</span></button><button data-v="farben"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-farbe"/></svg><span>Aussehen</span></button><button data-v="sichern"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sichern"/></svg><span>Sicherung</span></button><button data-v="ueber"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Über die App</span></button></nav><div>
   <section data-e="klavier"><h3>Klavier und Klang</h3><div class="gruppe"><button class="breit" id="emidi">Klavier verbinden</button>
-    <label class="zeile">Klang kommt aus<select id="klang"><option value="ipad">diesem Gerät</option><option value="klavier">dem Klavier</option></select></label></div></section>
-  <section data-e="ueben"><h3>Üben</h3><div class="gruppe"><label class="zeile">Tagesziel und Übeplan<select id="ziel"><option value="5">5 Minuten</option><option value="10">10 Minuten</option><option value="15">15 Minuten</option><option value="20">20 Minuten</option><option value="30">30 Minuten</option><option value="45">45 Minuten</option></select></label></div>
+    <div class="zeile">Klang kommt aus dem<div class="seg" id="klang" role="group" aria-label="Klang kommt aus dem"><button data-v="ipad">iPad</button><button data-v="klavier">Klavier</button></div></div></div></section>
+  <section data-e="ueben"><h3>Üben</h3><div class="gruppe"><div class="zeile umbruch">Übeplan, Minuten am Tag<div class="seg" id="ziel" role="group" aria-label="Minuten am Tag"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="45">45</button></div></div></div>
     <p class="leise">Metronom, Einzählen, Notennamen und Akkordsymbole stellst du direkt im Stück ein: oben rechts unter „Ansicht“ und „Üben“.</p></section>
-  <section data-e="farben"><h3>Aussehen</h3><div class="gruppe"><label class="zeile">Dunkle Darstellung<select id="dunkel"><option value="aus">aus</option><option value="an">an</option><option value="auto">wie das iPad</option></select></label>
+  <section data-e="farben"><h3>Aussehen</h3><div class="gruppe"><div class="schau" id="dunkel" role="group" aria-label="Helligkeit"><button data-v="aus"><i aria-hidden="true"><u></u><u></u><u></u></i>Hell</button><button data-v="an" class="dk1"><i aria-hidden="true"><u></u><u></u><u></u></i>Dunkel</button><button data-v="auto" class="au1"><i aria-hidden="true"><u></u><u></u><u></u></i>Automatisch</button></div>
   <div class="zeile"><span id="weltname"></span><div class="farben" id="farbwelt" role="group" aria-label="Farben der App"><button data-v="apfel" style="--f:#0070e0" aria-label="Blau"></button><button data-v="petrol" style="--f:linear-gradient(135deg,#0f4f5c 50%,#ffbd80 50%)" aria-label="Petrol und Apricot"></button><button data-v="fluegel" style="--f:linear-gradient(135deg,#1f1e1d 50%,#dcb76f 50%)" aria-label="Schwarz und Messing"></button><button data-v="nacht" style="--f:linear-gradient(135deg,#243a63 50%,#a8d4ff 50%)" aria-label="Nachtblau und Hellblau"></button><button data-v="eigen" style="--f:conic-gradient(#ff5e57,#ffbd2e,#38c759,#2f9bff,#a55eea,#ff5e57)" aria-label="Eigene Farben"></button></div></div>
   <div class="zeile" id="eigenz"><label class="farbwahl"><input type="color" data-k="pri">Knöpfe</label><label class="farbwahl"><input type="color" data-k="akz">Schleife</label><label class="farbwahl"><input type="color" data-k="r">Rechte Hand</label><label class="farbwahl"><input type="color" data-k="l">Linke Hand</label></div></div></section>
   <section data-e="sichern"><h3>Sicherung</h3><div class="gruppe"><button class="breit" id="sinein">Alles in eine Datei sichern</button><button class="breit" id="siaus">Sicherung einspielen</button></div><p class="leise" id="sitext"></p></section>
   <section data-e="ueber"><h3>Über die App</h3><p class="leise">Uses homr (<a href="https://github.com/liebharc/homr" style="color:inherit">https://github.com/liebharc/homr</a>), licensed under AGPL-3.0. Der angepasste Quelltext liegt in lesen/homr_zip0.zip, die Modelle stehen unter CC BY-SA 4.0. Außerdem: Verovio, Pyodide, ONNX Runtime, OpenCV, PDF.js und Basic Pitch von Spotify mit TensorFlow.js (Apache-2.0).</p></section></div></div></dialog>
-<dialog id="dmidi"><div class="dk"><h2>Klavier verbinden</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div id="mstatus" role="status"></div>
-  <div id="mhilfe"><ol><li>Schalte das Klavier ein.</li><li>Tippe unten auf <strong>Bluetooth-Klavier suchen</strong> und in der Liste auf <strong>DG30</strong>.</li><li>Schließe die Liste und drück eine Taste am Klavier. Hier oben erscheint dann der Ton.</li></ol>
+<dialog id="dmidi"><div class="dk"><h2 id="mtit">Klavier verbinden</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div id="mstatus" role="status"></div>
+  <div id="mhilfe"><ol><li>Schalte das Klavier ein.</li><li>Tippe unten auf <strong>Bluetooth-Klavier suchen</strong> und in der Liste auf <strong>DG30</strong>. Bleib dabei unten auf <strong>Connect</strong>, „Advertise“ und „Peripheral Settings“ brauchst du nicht.</li><li>Schließe die Liste und drück eine Taste am Klavier. Hier oben erscheint dann der Ton.</li></ol>
     <details><summary>Das DG30 steht nicht in der Liste</summary>
       <p>Prüfe am Klavier: FUNCTION (MENU), dann Bluetooth Settings, dann Bluetooth MIDI auf On.</p>
       <p>Das Klavier hält meist nur eine Verbindung. Schließe andere Klavier-Apps und trenne andere Handys oder Tablets.</p>
       <p>Die Bluetooth-Liste in den iPad-Einstellungen reicht meist nicht, dort verbindest du vor allem den Ton. Mit einem USB-Kabel geht es auch.</p></details></div>
   <p id="keinmidi" hidden>Dieser Browser kann kein MIDI. Auf dem iPad öffnest du die Seite in der App <strong>MIDIWeb Browser</strong>, am Computer in Chrome oder Edge. Ausprobieren kannst du alles auch mit den Tasten auf dem Bildschirm.</p>
   <p id="altmidi" hidden>Deine Version vom MIDIWeb Browser kann die Bluetooth-Liste noch nicht von hier aus öffnen. Aktualisiere die App im App Store und lade diese Seite neu.</p>
+  <p class="leise" id="mgut" hidden>Mehr musst du nicht einstellen, du kannst direkt losspielen.</p>
   <p class="leise" id="mliste"></p>
-  <div class="fuss"><button id="verbinden">Neu prüfen</button><button class="haupt" id="bluetooth">Bluetooth-Klavier suchen</button></div></dialog>
+  <div class="fuss"><button id="verbinden">Neu prüfen</button><button class="haupt" id="bluetooth">Bluetooth-Klavier suchen</button><button class="haupt" id="mfertig" data-zu hidden>Fertig</button></div></dialog>
 
 <script src="verovio.js"></script>
 <script>
@@ -588,7 +595,7 @@ function midiStand(){
   $('midi').ariaLabel=n?n+' verbunden':'Klavier verbinden';
   $('mstatus').classList.toggle('an',!!n);
   $('mstatus').textContent=!n?(suchtBis>jetzt()?'Warte auf das Klavier …':'Noch kein Klavier verbunden'):letzterTon?`${n} ist verbunden. Zuletzt gespielt: ${letzterTon}`:`${n} gefunden. Drück eine Taste zum Testen.`;
-  $('mhilfe').hidden=!!n||!navigator.requestMIDIAccess;
+  $('mhilfe').hidden=!!n||!navigator.requestMIDIAccess;$('mfertig').hidden=!n;$('mtit').textContent=n?'Dein Klavier':'Klavier verbinden';$('bluetooth').textContent=n?'Anderes Klavier suchen':'Bluetooth-Klavier suchen';$('bluetooth').classList.toggle('haupt',!n);$('mgut').hidden=!n;
   const rest=da(midi?.inputs).filter(p=>!e.includes(p)).map(p=>p.name||'ohne Namen');
   $('mliste').textContent=!n&&rest.length?`Gefunden, aber kein Klavier: ${rest.join(', ')}. Diese Anschlüsse gehören zum iPad oder zum Browser.`:'';
 }
@@ -690,8 +697,9 @@ async function ladeStueck(o){
   endeQ=karte.at(-1).qstamp;takte.forEach((t,i)=>t.ende=takte[i+1]?.q??endeQ);
   const s=new Map();noten.forEach(n=>{const k=n.q.toFixed(4);s.has(k)||s.set(k,{q:n.q,takt:n.takt,noten:[]});s.get(k).noten.push(n)});
   schritte=[...s.values()].sort((a,b)=>a.q-b.q)};
-  lies();griffe=findeGriffe();geaendert=new Set();
+  lies();geaendert=new Set();
   if(!pr&&o.einst?.griff===undefined&&S.griffAuto&&!istTechnik(o.id))(o.einst||={}).griff={max:S.griffMax,art:S.griffArt};
+  griffe=findeGriffe(o.einst?.griff?.max??S.griffMax);
   if(o.einst?.griff&&!pr&&erleichtere(o.einst.griff)){tk.setOptions({...grund(),scale:100,pageWidth:60000,breaks:'none'});tk.loadData(new XMLSerializer().serializeToString(mei));lies()}
   o.ton=tonartVon(o);folge=findeFolge();
   o.einst=Object.assign({hand:'b',modus:'warten',bpm:Math.round(o.grundFest||bpm||90),schleife:null,griff:null},o.einst);
@@ -748,32 +756,30 @@ function zeigerAuf(q,ruhig){
 /* ---------- Leichtere Griffe ---------- */
 // Welche Töne wohin kommen, entscheidet griffWahl in lesen/ueben.js. Hier werden die Noten geändert und einzelne Griffe zum Ansehen gezeigt.
 let griffe=[],geaendert=new Set(),griffNr=0;
-function findeGriffe(){const m=new Map();for(const n of noten){if(n.hand==='x')continue;const k=n.hand+n.q.toFixed(3);m.has(k)||m.set(k,{k,hand:n.hand,takt:n.takt,q:n.q,noten:[]});m.get(k).noten.push(n)}
+function findeGriffe(max){const m=new Map();for(const n of noten){if(n.hand==='x')continue;const k=n.hand+n.q.toFixed(3);m.has(k)||m.set(k,{k,hand:n.hand,takt:n.takt,q:n.q,noten:[]});m.get(k).noten.push(n)}
   const l=[...m.values()].filter(g=>g.noten.length>1).map(g=>{g.noten.sort((a,b)=>a.p-b.p);g.weit=g.noten.at(-1).p-g.noten[0].p;return g}).filter(g=>g.weit>7);
   for(const g of l)g.andere=noten.filter(n=>n.hand!=='x'&&n.hand!==g.hand&&n.q<=g.q+1e-3&&n.q+n.dauer>g.q+1e-3).map(n=>({id:n.id,p:n.p,neu:Math.abs(n.q-g.q)<1e-3}));
-  // Gebrochene Akkorde, die in einem Schlag über mehr als eine Oktave reichen: pro Takt und Hand ein Eintrag
-  for(const h of'rl')takte.forEach((t,i)=>{const a=noten.filter(n=>n.hand===h&&n.takt===i),um=[];
-    for(let q=t.q;q<t.ende-1e-3;q++){const s=a.filter(n=>n.q>=q-1e-3&&n.q<q+1-1e-3);if(new Set(s.map(n=>n.q.toFixed(3))).size<3)continue;
-      const f=h==='l'?Math.min(...s.map(n=>n.p)):Math.max(...s.map(n=>n.p));for(const n of s)if(Math.abs(n.p-f)>12&&s.filter(x=>Math.abs(x.q-n.q)<1e-3).length===1){let p=n.p;while(Math.abs(p-f)>12)p+=p<f?12:-12;um.push({n,p,okt:(p-n.p)/12})}}
-    if(um.length)l.push({k:'f'+h+i,figur:um,hand:h,takt:i,q:um[0].n.q,noten:um.map(u=>u.n),alle:a,weit:13,andere:[]})});
+  // Arpeggios, die über die Reichweite der Hand gehen: pro Takt und Hand ein Eintrag
+  if(Ueb)for(const f of Ueb.figuren(noten,takte,max,taktart))l.push({k:'f'+f.hand+f.takt,figur:f.um,hand:f.hand,takt:f.takt,q:f.um[0].n.q,noten:f.um.map(u=>u.n),alle:f.alle,weit:99,andere:[]});
   return l.sort((a,b)=>a.q-b.q)}
-const griffArt=(e,g)=>e.einzeln?.[g.k]||(g.figur?'auto':e.art==='brechen'?'auto':e.art||'auto');
+const griffArt=(e,g)=>e.einzeln?.[g.k]||(g.figur||e.art==='brechen'?'auto':e.art||'auto');
 const betroffen=e=>griffe.filter(g=>g.weit>e.max&&(!g.figur||e.figuren!==false)&&(e.von==null||(g.takt>=e.von&&g.takt<=e.bis)));
 function erleichtere(e){
   if(!Ueb)return 0;const l=betroffen(e).filter(g=>griffArt(e,g)!=='orig');if(!l.length)return 0;
   const NS='http://www.music-encoding.org/ns/mei',nach=new Map();mei.querySelectorAll('note').forEach(n=>nach.set(n.getAttribute('xml:id'),n));
   const folge=new Map([...mei.querySelectorAll('tie')].map(x=>[(x.getAttribute('startid')||'').slice(1),(x.getAttribute('endid')||'').slice(1)])),ziele=new Set(folge.values()),tot=new Set(),dazu=new Set();
   const kette=i=>{const k=[];while(i&&nach.has(i)&&!k.includes(i)){k.push(i);i=folge.get(i)}return k},gebunden=i=>folge.has(i)||ziele.has(i)||nach.get(i)?.hasAttribute('tie');
-  const leer=x=>{const s=mei.createElementNS(NS,'space');for(const a of['dur','dots'])if(x.hasAttribute(a))s.setAttribute(a,x.getAttribute(a));x.replaceWith(s)};
-  const entferne=n=>{for(const i of kette(n.id)){const x=nach.get(i),c=x.closest('chord');tot.add(i);if(c){x.remove();if(!c.querySelector('note')){tot.add(c.getAttribute('xml:id'));leer(c)}}else leer(x)}};
+  const leer=(x,art='space')=>{const s=mei.createElementNS(NS,art);for(const a of['dur','dots'])if(x.hasAttribute(a))s.setAttribute(a,x.getAttribute(a));x.replaceWith(s)};
+  const entferne=(n,art)=>{for(const i of kette(n.id)){const x=nach.get(i),c=x.closest('chord');tot.add(i);if(c){x.remove();if(!c.querySelector('note')){tot.add(c.getAttribute('xml:id'));leer(c)}}else leer(x,art)}};
   const vz=parseInt(mei.querySelector('keySig[sig]')?.getAttribute('sig'))||0,vzArt=/f/.test(mei.querySelector('keySig[sig]')?.getAttribute('sig')||'')?'f':'s',vzTon=p=>(vzArt==='s'?'fcgdaeb':'beadgcf').indexOf(p)<vz?vzArt:'n';
   const zeichenAn=x=>{const a=x.querySelector('accid'),g=a?.getAttribute('accid.ges')||x.getAttribute('accid.ges');if(!g||a?.hasAttribute('accid')||g===vzTon(x.getAttribute('pname')))return;const b=a||x.appendChild(mei.createElementNS(NS,'accid'));b.setAttribute('accid',g);b.removeAttribute('accid.ges');x.removeAttribute('accid.ges')};
   const zuAkkord=x=>{const c=mei.createElementNS(NS,'chord');c.setAttribute('xml:id',x.getAttribute('xml:id')+'c');for(const a of['dur','dots','stem.dir','dur.ppq'])if(x.hasAttribute(a)){c.setAttribute(a,x.getAttribute(a));x.removeAttribute(a)}x.before(c);c.append(x);x.querySelectorAll('artic').forEach(a=>c.append(a));return c};
   for(const g of l){
+    if(g.figur&&griffArt(e,g)==='weg'){g.figur.forEach(u=>entferne(u.n,'rest'));continue}
     if(g.figur){g.figur.forEach(u=>{kette(u.n.id).forEach(i=>{const x=nach.get(i);for(const a of['oct','oct.ges'])if(x.hasAttribute(a))x.setAttribute(a,+x.getAttribute(a)+u.okt);zeichenAn(x)});geaendert.add(u.n.id)});continue}
     const an=g.andere.filter(x=>nach.has(x.id)&&!tot.has(x.id)).map(x=>{const n=nach.get(x.id);return{...x,frei:!gebunden(x.id)&&!g.noten.some(m=>gebunden(m.id))&&!n.closest('[grace]')}});
     const w=Ueb.griffWahl(g.noten.map(n=>({id:n.id,p:n.p})),g.hand,an,e.max,griffArt(e,g));g.wahl=w;
-    w.weg.forEach(entferne);
+    w.weg.forEach(n=>entferne(n));
     w.um.forEach(u=>kette(u.n.id).forEach(i=>{const x=nach.get(i);for(const a of['oct','oct.ges'])if(x.hasAttribute(a))x.setAttribute(a,+x.getAttribute(a)+u.okt);zeichenAn(x)}));
     if(w.hin.length){const z=nach.get(an.find(x=>x.neu).id),c=z.closest('chord')||zuAkkord(z);for(const n of w.hin){const x=nach.get(n.id),k=x.cloneNode(true);entferne(n);for(const a of['dur','dots','stem.dir','dur.ppq'])k.removeAttribute(a);k.querySelectorAll('artic').forEach(a=>a.remove());c.append(k);nach.set(n.id,k);dazu.add(n.id);zeichenAn(k)}}
     if(w.arpeggio){const a=mei.createElementNS(NS,'arpeg'),ids=new Set(g.noten.map(n=>{const x=nach.get(n.id);return'#'+(x.closest('chord')||x).getAttribute('xml:id')}));a.setAttribute('plist',[...ids].join(' '));a.setAttribute('order','up');nach.get(w.fest.id).closest('measure').append(a)}
@@ -782,7 +788,7 @@ function erleichtere(e){
   dazu.forEach(i=>tot.delete(i));mei.querySelectorAll('[startid],[endid]').forEach(x=>{if(['startid','endid'].some(a=>tot.has((x.getAttribute(a)||'').slice(1))))x.remove()});
   return l.length;
 }
-const GWEIT=[[7,'Quinte'],[9,'Sexte'],[11,'Septime'],[12,'Oktave']],GART={auto:'Anpassen',weg:'Weglassen',arpeggio:'Arpeggio',orig:'Original'};
+const GWEIT=[[7,'Quinte'],[9,'Sexte'],[11,'Septime'],[12,'Oktave']],GART={auto:'Anpassen',weg:'Weglassen',arpeggio:'Nacheinander',orig:'Original'};
 const griffListe=()=>E().griff?betroffen(E().griff):[];
 function griffText(){
   const e=E().griff,l=griffListe(),ds=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
@@ -793,8 +799,8 @@ function griffText(){
   if(!l.length)return;griffNr=Math.max(0,Math.min(l.length-1,griffNr));const g=l[griffNr],w=g.wahl,a=griffArt(e,g),na=x=>x.map(n=>n.name).join('–');
   const jetztN=g.figur?'':w&&a!=='orig'?w.arpeggio?na(g.noten)+' nacheinander':[...g.noten.filter(n=>w.bleibt.some(b=>b.id===n.id)).map(n=>[n.p,n.name]),...w.um.map(u=>[u.p,g.noten.find(n=>n.id===u.n.id).name])].sort((a,b)=>a[0]-b[0]).map((x,_,l)=>l.length>1||g.noten.filter(n=>n.name===x[1]).length<2?x[1]:`nur das ${g.hand==='l'?'tiefe':'hohe'} ${x[1]}`).join('–')+(w.hin.length?`, ${w.hin.map(h=>g.noten.find(n=>n.id===h.id).name).join('–')} spielt die ${g.hand==='l'?'rechte':'linke'} Hand`:''):na(g.noten)+' wie gedruckt';
   const kurz=l=>l.filter((x,i)=>l.indexOf(x)===i).join('–'),fig=g.figur&&{a:kurz(g.figur.map(u=>u.n.name)),r:g.figur[0].okt<0?'tiefer':'höher'};
-  $('gstelle').innerHTML=fig?`<b>Takt ${esc(takte[g.takt].n)}, ${g.hand==='l'?'links':'rechts'}, gebrochener Akkord</b><span>${a==='orig'?'wie gedruckt':`${fig.a} liegt eine Oktave ${fig.r}`}</span>`:`<b>Takt ${esc(takte[g.takt].n)}, ${g.hand==='l'?'links':'rechts'}</b><span>${a==='orig'?jetztN:na(g.noten)+' → '+jetztN}</span>`;$('gzahl').textContent=`${griffNr+1} von ${l.length}`;
-  $('gzurueck').disabled=!griffNr;$('gvor').disabled=griffNr>=l.length-1;ds('gdieser',a);for(const v of['weg','arpeggio'])$('gdieser').querySelector(`[data-v=${v}]`).hidden=!!g.figur;
+  $('gstelle').innerHTML=fig?`<b>Takt ${esc(takte[g.takt].n)}, ${g.hand==='l'?'links':'rechts'}, Arpeggio</b><span>${a==='orig'?'wie gedruckt':a==='weg'?`${fig.a} fällt weg`:`${fig.a} liegt eine Oktave ${fig.r}`}</span>`:`<b>Takt ${esc(takte[g.takt].n)}, ${g.hand==='l'?'links':'rechts'}</b><span>${a==='orig'?jetztN:na(g.noten)+' → '+jetztN}</span>`;$('gzahl').textContent=`${griffNr+1} von ${l.length}`;
+  $('gzurueck').disabled=!griffNr;$('gvor').disabled=griffNr>=l.length-1;ds('gdieser',a);$('gdieser').querySelector('[data-v=arpeggio]').hidden=!!g.figur;
 }
 function griffZeig(springen){ // farbige Griffe und der gerade gewählte
   if(document.body.dataset.leiste!=='griff')return;$('svg').querySelectorAll('.anders,.dieser').forEach(e=>e.classList.remove('anders','dieser'));
@@ -822,7 +828,7 @@ $('gfig').onchange=e=>setzeGriff({figuren:e.target.checked});$('gauto').onchange
 $('gdieser').onclick=e=>{const v=e.target.dataset.v,g=griffListe()[griffNr];if(v&&g)setzeGriff({einzeln:{...E().griff.einzeln,[g.k]:v}}).then(()=>griffZeig(true))};
 for(const[k,d]of[['gzurueck',-1],['gvor',1]])$(k).onclick=()=>{griffNr+=d;griffText();griffZeig(true)};
 $('ghoeren').onclick=()=>{const g=griffListe()[griffNr];if(!g)return;tonAn();stille();const t=jetzt()+60;
-  if(g.figur){const l=g.alle.filter(n=>n.q<g.q+1.99&&n.q>=g.q-1),d=230,s=l[0].q,neu=new Map(g.figur.map(u=>[u.n.id,u.p]));l.forEach(n=>{klang(n.p,t+(n.q-s)*d*2,400,.5);if(griffArt(E().griff,g)!=='orig')klang(neu.get(n.id)||n.p,t+3.4*d*2+(n.q-s)*d*2,400,.5)});return}
+  if(g.figur){const l=g.alle.filter(n=>n.q<g.q+1.99&&n.q>=g.q-1),d=230,s=l[0].q,neu=new Map(g.figur.map(u=>[u.n.id,u.p]));l.forEach(n=>{klang(n.p,t+(n.q-s)*d*2,400,.5);if(griffArt(E().griff,g)!=='orig')griffArt(E().griff,g)==='weg'&&neu.has(n.id)||klang(neu.get(n.id)||n.p,t+3.4*d*2+(n.q-s)*d*2,400,.5)});return}
   const k=g.wahl&&griffArt(E().griff,g)!=='orig'?g.wahl:null;
   [...g.noten,...g.andere].forEach(n=>klang(n.p,t,1100,.5));if(!k)return;const neu=[...k.klang,...k.hin.map(n=>n.p)].sort((a,b)=>a-b);neu.forEach((p,i)=>klang(p,t+1500+(k.arpeggio?i*110:0),1300,.5));g.andere.forEach(n=>klang(n.p,t+1500,1300,.5))};
 /* ---------- Fingersatz, Tonart, Wiederholungen ---------- */
@@ -1106,12 +1112,14 @@ $('kleiner').onclick=()=>zoom(STUFEN[STUFEN.indexOf(proZeile())-1]);$('groesser'
 function neuSatz(){if(!stueck||!$('blatt').clientWidth)return;const q=aktQ;stopp();setze();zeichne();zoomStand();letzteZeile=-1;stelleAuf(q);if(pr)prStand()}
 let breite=0,bT;new ResizeObserver(()=>{const w=$('blatt').clientWidth;if(w!==breite){const erst=!breite;breite=w;if(!erst){clearTimeout(bT);bT=setTimeout(neuSatz,250)}}}).observe($('blatt'));
 
-$('ziel').value=S.ziel;$('ziel').onchange=e=>{S.ziel=+e.target.value;merke()};
+/* Auswahl als Reihe von Knöpfen: Auf dem iPad klappt so keine Systemliste über die App */
+const knopfwahl=(id,feld,tu)=>{const stand=()=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(S[feld])));$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[feld]=typeof S[feld]==='number'?+b.dataset.v:b.dataset.v;merke();stand();tu?.()};stand()};
+knopfwahl('ziel','ziel');
 $('mpruefen').onclick=()=>{menueZu();pruefen()};
 $('akkorde').checked=S.akkorde;$('akkorde').onchange=async e=>{S.akkorde=e.target.checked;merke();if(stueck)await neuLaden()};
 for(const k of['metro','steigern','hilfe','punkte','namen','voll']){$(k).checked=S[k];$(k).onchange=e=>{S[k]=e.target.checked;merke();zeigeTasten();darstellung();if(stueck){lagen();ebene()}}}
-$('einz').value=S.einz;$('einz').onchange=e=>{S.einz=+e.target.value;merke()};
-$('dunkel').value=S.dunkel;$('dunkel').onchange=e=>{S.dunkel=e.target.value;merke();darstellung()};
+knopfwahl('einz','einz');
+knopfwahl('dunkel','dunkel',()=>darstellung());
 const nacht=matchMedia('(prefers-color-scheme:dark)');nacht.addEventListener?.('change',()=>darstellung());
 /* Freie Farben: Schrift auf den Farben und Farben als Schrift werden so angepasst, dass man sie immer lesen kann */
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
@@ -1128,7 +1136,7 @@ function eigeneFarben(dunkel){
 }
 function darstellung(){const dk=S.dunkel==='an'||(S.dunkel==='auto'&&nacht.matches);document.documentElement.dataset.farbe=S.welt;eigeneFarben(dk);document.querySelector('meta[name=theme-color]').content=dk?'#000000':'#f2f2f7';$('farbwelt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.welt));document.documentElement.toggleAttribute('data-dunkel',dk);document.body.classList.toggle('voll',S.voll)}
 darstellung();
-$('klang').value=S.klang;$('klang').onchange=e=>{S.klang=e.target.value;merke();if(S.klang==='klavier'&&!ausgang())meldung('Noch kein Klavier verbunden. Bis dahin spielt dieses Gerät.')};
+knopfwahl('klang','klang',()=>S.klang==='klavier'&&!ausgang()&&meldung('Noch kein Klavier verbunden. Bis dahin spielt dieses Gerät.'));
 /* Menüs klappen an ihrem Knopf auf, wie auf dem iPad üblich */
 let menueWo=null;
 function menueAuf(id,knopf){if(menueWo===id)return menueZu();menueZu();stopp();const m=$(id),r=knopf.getBoundingClientRect();m.hidden=false;$('mdeck').hidden=false;menueWo=id;knopf.setAttribute('aria-expanded','true');
@@ -1757,7 +1765,7 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&!imHeim&&!pr&&!document.quer
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopp();spPause()}});
 
 async function los_gehts(){
-  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?3',location.href).href)}catch(e){console.warn(e)}
+  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?4',location.href).href)}catch(e){console.warn(e)}
   const da=new Set((await alle()).map(o=>o.id));
   for(const o of await alle())if(o.id==='beispiel-menuett'&&!o.komponist||o.id==='beispiel-freude'&&!o.komponist){o.titel=o.titel.replace(/ \((Petzold|Beethoven)\)$/,(_,k)=>{o.komponist=k;return''});if(o.komponist)await sichere(o)}
   for(const[id,titel,f,komponist]of BEISPIELE)if(!da.has(id))await sichere({id,titel,komponist,daten:new TextEncoder().encode(f()).buffer,neu:0});

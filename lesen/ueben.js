@@ -119,6 +119,26 @@ export function griffWahl(griff,hand,andere,max,art='auto'){
    Jeder Takt wird so in Abschnitte geteilt, dass die Akkorde möglichst gut passen und möglichst selten wechseln. */
 const AKK=[['',[0,4,7],0],['m',[0,3,7],0],['7',[0,4,7,10],.05],['m7',[0,3,7,10],.07],['maj7',[0,4,7,11],.08],['°',[0,3,6],.08],['m7♭5',[0,3,6,10],.1],['sus4',[0,5,7],.13],['sus2',[0,2,7],.15],['+',[0,4,8],.16]];
 const QUINT=[['C',0],['G',1],['D',2],['A',3],['E',4],['H',5],['Fis',6],['Cis',7],['Gis',8],['Dis',9],['Ais',10],['F',-1],['B',-2],['Es',-3],['As',-4],['Des',-5],['Ges',-6]];
+// Arpeggios, bei denen die Hand weiter greifen oder sich drehen müsste. Der tiefste Ton der linken Hand (rechts der höchste) bleibt, weite Töne rücken um Oktaven heran.
+export function figuren(noten,takte,max,takt=[4,4]){
+  const aus=[],e=1e-3;
+  for(const hand of'rl')takte.forEach((t,i)=>{
+    const a=noten.filter(n=>n.hand===hand&&n.takt===i),m=new Map();for(const n of a){const k=Math.round(n.q*1000);m.set(k,[...m.get(k)||[],n])}
+    const folge=[...m.values()].filter(g=>g.length===1).map(g=>g[0]).sort((x,y)=>x.q-y.q),lang=t.ende-t.q;if(folge.length<3)return;
+    const schlag=takt[1]===8&&takt[0]%3===0?1.5:1,um=[];
+    // So viele Schläge zusammen betrachten, dass mindestens drei Töne in einer Handlage liegen
+    const teile=[schlag,2*schlag,lang].filter(w=>w<=lang+e&&Math.abs(lang/w-Math.round(lang/w))<e),in_=q=>w=>folge.filter(n=>n.q>=q-e&&n.q<q+w-e);
+    const w=teile.find(w=>{const z=[];for(let q=t.q;q<t.ende-e;q+=w){const k=in_(q)(w).length;k&&z.push(k)}return z.filter(k=>k>=3).length>=z.length/2});if(!w)return;
+    for(let q=t.q;q<t.ende-e;q+=w){
+      const s=in_(q)(w);if(s.length<3||s.some((n,k)=>k&&n.q-s[k-1].q>(hand==='l'?1:.75)+e))continue;
+      const spr=s.slice(1).map((n,k)=>Math.abs(n.p-s[k].p)).filter(x=>x);if(new Set(s.map(n=>n.p%12)).size>4||spr.filter(x=>x>=3).length<spr.length*.6)continue; // Läufe und Melodien bleiben
+      const f=hand==='l'?Math.min(...s.map(n=>n.p)):Math.max(...s.map(n=>n.p)),r=hand==='l'?1:-1;
+      for(const n of s){const d=(n.p-f)*r;if(d<=max)continue;let z=d;while(z>max)z-=12;if(z<=0){if(d<=12)continue;z=d;while(z>12)z-=12}um.push({n,p:f+z*r,okt:(z-d)/12*r})}
+    }
+    if(um.length)aus.push({hand,takt:i,um,alle:a});
+  });
+  return aus;
+}
 export const tonNamen=(pc,vz=0)=>QUINT.filter(([,q])=>((q*7)%12+12)%12===pc).sort((a,b)=>Math.abs(a[1]-vz-2)-Math.abs(b[1]-vz-2))[0][0];
 export function akkorde(noten,takte,schlag=1,vz=0){
   const N=[...noten].sort((a,b)=>a.q-b.q),aus=[],leiter=new Set([-1,0,1,2,3,4,5].map(i=>(((i+vz)*7)%12+12)%12));
