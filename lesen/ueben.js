@@ -89,3 +89,28 @@ export function blattspiel(stufe,saat){ // liefert Töne in Vierteln, dazu Takt,
   const links=l.filter(n=>n.hand==='l'),eng=links.some(x=>l.some(y=>y.hand==='r'&&y.q<x.q+x.dq&&x.q<y.q+y.dq&&y.p-x.p<1));if(eng&&St>1){if(Math.min(...links.map(n=>n.p))>=45)links.forEach(n=>n.p-=12);else l.forEach(n=>{if(n.hand==='r')n.p+=12})}
   return{l,takt:[schl,4],vz,bpm:[60,60,60,63,72,69,63,66][St-1],ton:moll?{C:'a',G:'e',F:'d',D:'h',B:'g',A:'fis',Es:'c',E:'cis',As:'f',H:'gis'}[name]+'-Moll':name+'-Dur'};
 }
+
+/* Leichtere Griffe: Rechts bleibt der oberste Ton (Melodie), links der tiefste (Bass). Für jeden zu weiten Ton wird die
+   Lösung gewählt, die am wenigsten auffällt: weglassen, eine Oktave heranrücken oder von der anderen Hand spielen lassen.
+   griff: Töne einer Hand, tief nach hoch [{id,p}]. andere: Töne, die die andere Hand gerade spielt oder hält [{id,p,neu,frei}];
+   neu = beginnt im selben Moment, frei = darf einen Ton dazubekommen. */
+export function griffWahl(griff,hand,andere,max,art='auto'){
+  const fest=hand==='l'?griff[0]:griff.at(-1),bleibt=griff.filter(n=>Math.abs(n.p-fest.p)<=max),fern=griff.filter(n=>!bleibt.includes(n)),
+    weg=[],um=[],hin=[],da=bleibt.map(n=>n.p),dort=andere.map(n=>n.p);
+  if(art==='arpeggio')return{fest,bleibt:griff,weg,um,hin,arpeggio:fern.length>0,klang:griff.map(n=>n.p)};
+  for(const n of fern){
+    if(art==='weg'){weg.push(n);continue}
+    const klasse=p=>p%12===n.p%12,wahl=[[da.some(klasse)?.4:dort.some(klasse)?.8:3.2,'weg']];
+    let p=n.p;while(Math.abs(p-fest.p)>max)p+=p<fest.p?12:-12;
+    if((p-fest.p)*(n.p-fest.p)>0&&!da.includes(p)&&!dort.includes(p)&&da.length<4){
+      const nah=Math.min(...da.map(x=>Math.abs(x-p))),tief=Math.min(p,...da);
+      let k=1+(nah<3?2:0)+(nah<7&&tief<43?4:nah<5&&tief<48?1.8:0); // enge Griffe klingen im Bass dumpf
+      if(hand==='l'?dort.some(x=>x<p):dort.some(x=>x>p))k+=2;wahl.push([k,'um',p])}
+    const neu=andere.filter(x=>x.neu),ziel=neu.length&&neu.length<4&&neu.every(x=>x.frei);
+    if(ziel&&!dort.includes(n.p)){const alle=[...neu.map(x=>x.p),n.p],innen=hand==='l'?n.p<Math.min(...neu.map(x=>x.p)):n.p>Math.max(...neu.map(x=>x.p));
+      if(innen&&Math.max(...alle)-Math.min(...alle)<=Math.min(max,12))wahl.push([1.2,'hin'])}
+    const[,w,q]=wahl.sort((a,b)=>a[0]-b[0])[0];
+    if(w==='weg')weg.push(n);else if(w==='um'){um.push({n,p:q,okt:(q-n.p)/12});da.push(q)}else{hin.push(n);dort.push(n.p)}
+  }
+  return{fest,bleibt,weg,um,hin,arpeggio:false,klang:da.sort((a,b)=>a-b)};
+}

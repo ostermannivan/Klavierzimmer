@@ -171,6 +171,15 @@ body.malen #blatt{touch-action:none;cursor:crosshair}
 .farben{display:flex;gap:6px}.farben button{width:46px;padding:0;display:grid;place-items:center;border-radius:50%;background:transparent}.farben button::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--f)}.farben button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
 g.note.gewaehlt *{fill:var(--zeiger)!important;color:var(--zeiger)!important;stroke:var(--zeiger)}
 
+body[data-leiste] #tasten,body[data-leiste] #pult{display:none}body[data-leiste=griff] #griffleiste{display:flex}
+.einst{flex-direction:column;align-items:stretch;gap:12px;border-top:1px solid var(--line);background:var(--fl);padding:12px 18px max(14px,env(safe-area-inset-bottom))}
+.lkopf{display:flex;align-items:center;gap:8px 18px}.lkopf h2{margin:0;font-size:20px;letter-spacing:-.015em;white-space:nowrap}.lkopf p{flex:1;margin:0;color:var(--mut)}.lschalter{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}
+.lreihe{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}.lfeld{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}#geinzeln{border-top:1px solid var(--line);padding-top:12px}
+.lblatt{display:flex;align-items:center;gap:4px}.lblatt .symb{background:transparent;color:var(--prix)}.lblatt output{min-width:76px;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
+#gstelle{flex:1 1 230px}#gstelle b,#gstelle span{display:block}#gstelle span{color:var(--mut)}
+g.note.anders *{fill:var(--zeiger);color:var(--zeiger)}g.note.dieser *{fill:var(--r)!important;color:var(--r)!important}
+@media(max-width:700px){.lkopf{flex-wrap:wrap}.lkopf p{flex:1 1 100%;order:3}.lkopf .haupt{margin-left:auto}.einst{max-height:56dvh;overflow:auto}}
+
 /* ---------- Klaviatur und Pult ---------- */
 #tasten{position:relative;height:clamp(84px,15vh,150px);display:flex;touch-action:none;background:#222;border-top:2px solid #222}
 #tasten i{flex:1;background:linear-gradient(#e6eaeb,#fff 12%);border:1px solid #8b979c;border-width:0 1px 1px 0;border-radius:0 0 5px 5px;display:flex;align-items:flex-end;justify-content:center;font:600 13px system-ui;color:#66757b;padding-bottom:5px}
@@ -324,6 +333,13 @@ dialog p{margin:8px 0}
     <div class="seg" id="modus" role="group" aria-label="Übungsart"><button data-v="warten">Warten</button><button data-v="mit">Mitspielen</button><button data-v="vor">Vorspielen</button></div>
   </div>
 </section>
+<section id="griffleiste" class="leiste einst" aria-label="Leichtere Griffe">
+  <div class="lkopf"><label class="lschalter"><h2>Leichtere Griffe</h2><input type="checkbox" id="gan"></label><p id="gtext" role="status"></p><button class="haupt" data-leistezu>Fertig</button></div>
+  <div class="lreihe" id="gwerte"><div class="lfeld"><span>Ich greife höchstens eine</span><div class="seg" id="gweit" role="group" aria-label="Größter Griff"><button data-v="7">Quinte</button><button data-v="9">Sexte</button><button data-v="11">Septime</button><button data-v="12">Oktave</button></div></div>
+    <div class="lfeld"><span>Zu weite Töne</span><div class="seg" id="gart" role="group" aria-label="Zu weite Töne"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Arpeggio</button></div></div>
+    <label class="lschalter" id="gteilz"><span id="gteilt"></span><input type="checkbox" id="gteil"></label><label class="lschalter" id="gfigz"><span>Auch gebrochene Akkorde</span><input type="checkbox" id="gfig"></label><label class="lschalter"><span>Bei neuen Stücken gleich so</span><input type="checkbox" id="gauto"></label></div>
+  <div class="lreihe" id="geinzeln"><div class="lblatt"><button class="symb" id="gzurueck" aria-label="Voriger Griff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><output id="gzahl"></output><button class="symb" id="gvor" aria-label="Nächster Griff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div id="gstelle" role="status"></div><button id="ghoeren">Vergleich anhören</button><div class="seg" id="gdieser" role="group" aria-label="Nur dieser Griff"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Arpeggio</button><button data-v="orig">Original</button></div></div></section>
 <section id="werkzeug" class="leiste" aria-label="Noten prüfen"><p id="wtext" role="status"></p>
   <button data-t="hoch">Ton höher</button><button data-t="tief">Ton tiefer</button><button data-t="kreuz" aria-label="Kreuz">♯</button><button data-t="auf" aria-label="Auflösungszeichen">♮</button><button data-t="b" aria-label="B-Vorzeichen">♭</button><button data-t="weg">Löschen</button>
   <span data-t class="gr">Finger</span><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button>
@@ -358,11 +374,6 @@ dialog p{margin:8px 0}
   <p class="leise">Das ist ein berechneter Vorschlag. Gedruckte Fingersätze bleiben stehen, und die App richtet sich danach. Eigene Zahlen trägst du unter „Noten prüfen“ ein.</p><div class="fuss"><button class="haupt" data-zu>Fertig</button></div></dialog>
 <dialog id="dton"><div class="dk"><h2>Andere Tonart</h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="tonwahl"><button class="symb" id="tontief" aria-label="Einen Halbton tiefer">−</button><div role="status"><b id="tonname"></b><span id="tontext"></span></div><button class="symb" id="tonhoch" aria-label="Einen Halbton höher">+</button></div>
   <h3>Mit wenigen Vorzeichen</h3><div class="gruppe liste" id="tonliste"></div><p class="leise" id="tonwarn"></p><div class="fuss"><button id="tonorig">Original</button><button class="haupt" data-zu>Fertig</button></div></dialog>
-<dialog id="dgriff"><div class="dk"><h2>Leichtere Griffe</h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="gtext"></p>
-  <div class="gruppe liste" id="gliste"></div>
-  <div class="gruppe"><div class="zeile">Zu weite Töne<div class="seg" id="gart" role="group" aria-label="Zu weite Töne"><button data-v="weg">Weglassen</button><button data-v="brechen">Nacheinander</button></div></div>
-  <label class="zeile" id="gteilz"><span id="gteilt"></span><input type="checkbox" id="gteil"></label></div>
-  <p class="leise" id="gbsp"></p><div class="fuss"><button class="haupt" data-zu>Fertig</button></div></dialog>
 <dialog id="derg" aria-labelledby="etitel"><div class="dk"><h2 id="etitel"></h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="erkopf"><div id="ering"></div><div style="flex:1"><div id="estreifen"></div><p id="etext"></p></div></div>
   <div id="eplatz"></div>
@@ -414,10 +425,11 @@ dialog p{margin:8px 0}
 {
 const $=i=>document.getElementById(i), jetzt=()=>performance.now();
 const NAMEN=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
-const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,ansicht:'noten',punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1'};
+const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,ansicht:'noten',punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('kz-einst')||'{}'))}catch{}
 if(!S.v5){S.v5=true;S.welt='apfel'} // neues Aussehen einmalig als Standard
 if(S.welt==='ultra')S.welt='apfel';
+if(!['auto','weg','arpeggio'].includes(S.griffArt))S.griffArt='auto';
 function zeig(d){ // showModal setzt den Fokus auf das erste Feld, das iPad klappt es dann auf. Solange der Inhalt ruht, bekommt ihn das Fenster selbst.
   const k=[...d.children];d.tabIndex=-1;k.forEach(e=>e.inert=true);if(!d.open)d.showModal();d.scrollTop=0;k.forEach(e=>e.inert=false)}
 const fuell=e=>e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%');
@@ -603,7 +615,8 @@ async function ladeStueck(o){
   endeQ=karte.at(-1).qstamp;takte.forEach((t,i)=>t.ende=takte[i+1]?.q??endeQ);
   const s=new Map();noten.forEach(n=>{const k=n.q.toFixed(4);s.has(k)||s.set(k,{q:n.q,takt:n.takt,noten:[]});s.get(k).noten.push(n)});
   schritte=[...s.values()].sort((a,b)=>a.q-b.q)};
-  lies();griffe=findeGriffe();
+  lies();griffe=findeGriffe();geaendert=new Set();
+  if(!pr&&o.einst?.griff===undefined&&S.griffAuto&&!istTechnik(o.id))(o.einst||={}).griff={max:S.griffMax,art:S.griffArt};
   if(o.einst?.griff&&!pr&&erleichtere(o.einst.griff)){tk.setOptions({...grund(),scale:100,pageWidth:60000,breaks:'none'});tk.loadData(new XMLSerializer().serializeToString(mei));lies()}
   o.ton=tonartVon(o);folge=findeFolge();
   o.einst=Object.assign({hand:'b',modus:'warten',bpm:Math.round(o.grundFest||bpm||90),schleife:null,griff:null},o.einst);
@@ -656,44 +669,85 @@ function zeigerAuf(q,ruhig){
 }
 
 /* ---------- Leichtere Griffe ---------- */
-// Rechts bleibt immer der oberste Ton (die Melodie), links der tiefste (der Bass). Was weiter weg liegt, rückt um eine Oktave heran, fällt weg oder kommt gleich danach.
-let griffe=[];const WEITEN=[[12,'Höchstens eine Oktave'],[11,'Höchstens eine Septime'],[9,'Höchstens eine Sexte'],[7,'Höchstens eine Quinte']];
-function findeGriffe(){const m=new Map();for(const n of noten){if(n.hand==='x')continue;const k=n.q.toFixed(4)+n.hand;m.has(k)||m.set(k,{hand:n.hand,takt:n.takt,q:n.q,noten:[]});m.get(k).noten.push(n)}
-  return[...m.values()].filter(g=>g.noten.length>1).map(g=>{g.noten.sort((a,b)=>a.p-b.p);g.weit=g.noten.at(-1).p-g.noten[0].p;return g}).filter(g=>g.weit>7)}
-function griffPlan(g,max){const fest=g.hand==='l'?g.noten[0]:g.noten.at(-1),nah=g.noten.filter(n=>Math.abs(n.p-fest.p)<=max),da=new Set(nah.map(n=>n.p)),weg=[],um=[];
-  for(const n of g.noten){if(nah.includes(n))continue;let p=n.p;while(Math.abs(p-fest.p)>max)p+=p<fest.p?12:-12;if((p-fest.p)*(n.p-fest.p)<=0||da.has(p))weg.push(n);else{da.add(p);um.push([n,(p-n.p)/12])}}
-  return{fest,nah,weg,um,da:[...da].sort((a,b)=>a-b)}}
-const betroffen=(e,max)=>griffe.filter(g=>g.weit>max&&(e?.von==null||(g.takt>=e.von&&g.takt<=e.bis)));
+// Welche Töne wohin kommen, entscheidet griffWahl in lesen/ueben.js. Hier werden die Noten geändert und einzelne Griffe zum Ansehen gezeigt.
+let griffe=[],geaendert=new Set(),griffNr=0;
+function findeGriffe(){const m=new Map();for(const n of noten){if(n.hand==='x')continue;const k=n.hand+n.q.toFixed(3);m.has(k)||m.set(k,{k,hand:n.hand,takt:n.takt,q:n.q,noten:[]});m.get(k).noten.push(n)}
+  const l=[...m.values()].filter(g=>g.noten.length>1).map(g=>{g.noten.sort((a,b)=>a.p-b.p);g.weit=g.noten.at(-1).p-g.noten[0].p;return g}).filter(g=>g.weit>7);
+  for(const g of l)g.andere=noten.filter(n=>n.hand!=='x'&&n.hand!==g.hand&&n.q<=g.q+1e-3&&n.q+n.dauer>g.q+1e-3).map(n=>({id:n.id,p:n.p,neu:Math.abs(n.q-g.q)<1e-3}));
+  // Gebrochene Akkorde, die in einem Schlag über mehr als eine Oktave reichen: pro Takt und Hand ein Eintrag
+  for(const h of'rl')takte.forEach((t,i)=>{const a=noten.filter(n=>n.hand===h&&n.takt===i),um=[];
+    for(let q=t.q;q<t.ende-1e-3;q++){const s=a.filter(n=>n.q>=q-1e-3&&n.q<q+1-1e-3);if(new Set(s.map(n=>n.q.toFixed(3))).size<3)continue;
+      const f=h==='l'?Math.min(...s.map(n=>n.p)):Math.max(...s.map(n=>n.p));for(const n of s)if(Math.abs(n.p-f)>12&&s.filter(x=>Math.abs(x.q-n.q)<1e-3).length===1){let p=n.p;while(Math.abs(p-f)>12)p+=p<f?12:-12;um.push({n,p,okt:(p-n.p)/12})}}
+    if(um.length)l.push({k:'f'+h+i,figur:um,hand:h,takt:i,q:um[0].n.q,noten:um.map(u=>u.n),alle:a,weit:13,andere:[]})});
+  return l.sort((a,b)=>a.q-b.q)}
+const griffArt=(e,g)=>e.einzeln?.[g.k]||(g.figur?'auto':e.art==='brechen'?'auto':e.art||'auto');
+const betroffen=e=>griffe.filter(g=>g.weit>e.max&&(!g.figur||e.figuren!==false)&&(e.von==null||(g.takt>=e.von&&g.takt<=e.bis)));
 function erleichtere(e){
-  const l=betroffen(e,e.max);if(!l.length)return 0;
+  if(!Ueb)return 0;const l=betroffen(e).filter(g=>griffArt(e,g)!=='orig');if(!l.length)return 0;
   const NS='http://www.music-encoding.org/ns/mei',nach=new Map();mei.querySelectorAll('note').forEach(n=>nach.set(n.getAttribute('xml:id'),n));
-  const folge=new Map([...mei.querySelectorAll('tie')].map(x=>[(x.getAttribute('startid')||'').slice(1),(x.getAttribute('endid')||'').slice(1)])),tot=new Set();
-  const kette=i=>{const k=[];while(i&&nach.has(i)&&!k.includes(i)){k.push(i);i=folge.get(i)}return k};
+  const folge=new Map([...mei.querySelectorAll('tie')].map(x=>[(x.getAttribute('startid')||'').slice(1),(x.getAttribute('endid')||'').slice(1)])),ziele=new Set(folge.values()),tot=new Set(),dazu=new Set();
+  const kette=i=>{const k=[];while(i&&nach.has(i)&&!k.includes(i)){k.push(i);i=folge.get(i)}return k},gebunden=i=>folge.has(i)||ziele.has(i)||nach.get(i)?.hasAttribute('tie');
   const leer=x=>{const s=mei.createElementNS(NS,'space');for(const a of['dur','dots'])if(x.hasAttribute(a))s.setAttribute(a,x.getAttribute(a));x.replaceWith(s)};
   const entferne=n=>{for(const i of kette(n.id)){const x=nach.get(i),c=x.closest('chord');tot.add(i);if(c){x.remove();if(!c.querySelector('note')){tot.add(c.getAttribute('xml:id'));leer(c)}}else leer(x)}};
-  for(const g of l){const p=griffPlan(g,e.max),c=nach.get(p.fest.id)?.closest('chord'),fern=g.noten.filter(n=>!p.nah.includes(n)),d=+c?.getAttribute('dur');
-    if(e.art==='brechen'&&c&&[1,2,4,8].includes(d)&&!c.hasAttribute('dots')&&!c.closest('tuplet')&&!c.hasAttribute('grace')&&g.noten.every(n=>nach.get(n.id)?.closest('chord')===c&&!folge.has(n.id))&&!c.querySelector('note[tie]')){
-      const z=c.cloneNode(true);z.setAttribute('xml:id',c.getAttribute('xml:id')+'b');z.querySelectorAll('artic').forEach(x=>x.remove());
-      const nur=(k,s)=>{k.querySelectorAll('note').forEach(x=>{if(!s.some(n=>n.id===x.getAttribute('xml:id')))x.remove()});k.setAttribute('dur',d*2)};c.after(z);nur(c,p.nah);nur(z,fern);
-      if(d>=4&&!c.closest('beam')){const b=mei.createElementNS(NS,'beam');c.before(b);b.append(c,z)}
-    }else{p.weg.forEach(entferne);p.um.forEach(([n,o])=>kette(n.id).forEach(i=>{const x=nach.get(i);for(const a of['oct','oct.ges'])if(x.hasAttribute(a))x.setAttribute(a,+x.getAttribute(a)+o)}))}}
-  mei.querySelectorAll('[startid],[endid]').forEach(x=>{if(['startid','endid'].some(a=>tot.has((x.getAttribute(a)||'').slice(1))))x.remove()});
+  const vz=parseInt(mei.querySelector('keySig[sig]')?.getAttribute('sig'))||0,vzArt=/f/.test(mei.querySelector('keySig[sig]')?.getAttribute('sig')||'')?'f':'s',vzTon=p=>(vzArt==='s'?'fcgdaeb':'beadgcf').indexOf(p)<vz?vzArt:'n';
+  const zeichenAn=x=>{const a=x.querySelector('accid'),g=a?.getAttribute('accid.ges')||x.getAttribute('accid.ges');if(!g||a?.hasAttribute('accid')||g===vzTon(x.getAttribute('pname')))return;const b=a||x.appendChild(mei.createElementNS(NS,'accid'));b.setAttribute('accid',g);b.removeAttribute('accid.ges');x.removeAttribute('accid.ges')};
+  const zuAkkord=x=>{const c=mei.createElementNS(NS,'chord');c.setAttribute('xml:id',x.getAttribute('xml:id')+'c');for(const a of['dur','dots','stem.dir','dur.ppq'])if(x.hasAttribute(a)){c.setAttribute(a,x.getAttribute(a));x.removeAttribute(a)}x.before(c);c.append(x);x.querySelectorAll('artic').forEach(a=>c.append(a));return c};
+  for(const g of l){
+    if(g.figur){g.figur.forEach(u=>{kette(u.n.id).forEach(i=>{const x=nach.get(i);for(const a of['oct','oct.ges'])if(x.hasAttribute(a))x.setAttribute(a,+x.getAttribute(a)+u.okt);zeichenAn(x)});geaendert.add(u.n.id)});continue}
+    const an=g.andere.filter(x=>nach.has(x.id)&&!tot.has(x.id)).map(x=>{const n=nach.get(x.id);return{...x,frei:!gebunden(x.id)&&!g.noten.some(m=>gebunden(m.id))&&!n.closest('[grace]')}});
+    const w=Ueb.griffWahl(g.noten.map(n=>({id:n.id,p:n.p})),g.hand,an,e.max,griffArt(e,g));g.wahl=w;
+    w.weg.forEach(entferne);
+    w.um.forEach(u=>kette(u.n.id).forEach(i=>{const x=nach.get(i);for(const a of['oct','oct.ges'])if(x.hasAttribute(a))x.setAttribute(a,+x.getAttribute(a)+u.okt);zeichenAn(x)}));
+    if(w.hin.length){const z=nach.get(an.find(x=>x.neu).id),c=z.closest('chord')||zuAkkord(z);for(const n of w.hin){const x=nach.get(n.id),k=x.cloneNode(true);entferne(n);for(const a of['dur','dots','stem.dir','dur.ppq'])k.removeAttribute(a);k.querySelectorAll('artic').forEach(a=>a.remove());c.append(k);nach.set(n.id,k);dazu.add(n.id);zeichenAn(k)}}
+    if(w.arpeggio){const a=mei.createElementNS(NS,'arpeg'),ids=new Set(g.noten.map(n=>{const x=nach.get(n.id);return'#'+(x.closest('chord')||x).getAttribute('xml:id')}));a.setAttribute('plist',[...ids].join(' '));a.setAttribute('order','up');nach.get(w.fest.id).closest('measure').append(a)}
+    [...w.bleibt,...w.um.map(u=>u.n),...w.hin].forEach(n=>geaendert.add(n.id));
+  }
+  dazu.forEach(i=>tot.delete(i));mei.querySelectorAll('[startid],[endid]').forEach(x=>{if(['startid','endid'].some(a=>tot.has((x.getAttribute(a)||'').slice(1))))x.remove()});
   return l.length;
 }
+const GWEIT=[[7,'Quinte'],[9,'Sexte'],[11,'Septime'],[12,'Oktave']],GART={auto:'Anpassen',weg:'Weglassen',arpeggio:'Arpeggio',orig:'Original'};
+const griffListe=()=>E().griff?betroffen(E().griff):[];
 function griffText(){
-  const e=E().griff;$('gliste').innerHTML=[[0,'Original'],...WEITEN].map(([m,t])=>{const n=m?betroffen(null,m).length:0;return`<button data-m="${m}" aria-pressed="${(e?.max||0)===m}"><span><b>${t}</b><small>${m?n?(n===1?'1 Griff wird leichter':n+' Griffe werden leichter'):'ändert hier nichts':'alle Töne wie gedruckt'}</small></span>${(e?.max||0)===m?'<svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>':''}</button>`}).join('');
-  const okt=griffe.filter(g=>g.weit>=12).length;$('gtext').textContent=okt?`In diesem Stück ${okt===1?'ist ein Griff':'sind '+okt+' Griffe'} so weit wie eine Oktave oder weiter. Wähle, wie weit du greifen möchtest.`:'In diesem Stück ist kein Griff so weit wie eine Oktave. Du kannst ihn trotzdem noch kleiner machen.';
-  $('gart').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(e?.art||S.griffArt||'weg')));
-  const s=E().schleife;$('gteilz').hidden=!s&&e?.von==null;$('gteil').checked=e?.von!=null;const v=e?.von!=null?[e.von,e.bis]:s;if(v)$('gteilt').textContent=v[0]===v[1]?`Nur in Takt ${takte[v[0]].n}`:`Nur in Takt ${takte[v[0]].n} bis ${takte[v[1]].n}`;
-  let b='Rechts bleibt immer der oberste Ton, links der tiefste. Das Original geht nicht verloren.';const g=e&&betroffen(e,e.max)[0];
-  if(g){const p=griffPlan(g,e.max),na=x=>x.map(n=>NAMEN[n%12]).join('–');b=`Zum Beispiel ${g.hand==='l'?'links':'rechts'} in Takt ${takte[g.takt].n}: ${na(g.noten.map(n=>n.p))} wird zu ${e.art==='brechen'?`${na(p.nah.map(n=>n.p))}, dann ${na(g.noten.filter(n=>!p.nah.includes(n)).map(n=>n.p))}`:na(p.da)}. `+b}
-  $('gbsp').textContent=b;
+  const e=E().griff,l=griffListe(),ds=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+  $('gan').checked=!!e;$('gwerte').hidden=!e;ds('gweit',e?.max??S.griffMax);ds('gart',e?e.art==='brechen'?'auto':e.art:S.griffArt);$('gauto').checked=S.griffAuto;$('gfigz').hidden=!e||!griffe.some(g=>g.figur);$('gfig').checked=e?.figuren!==false;
+  const s=E().schleife;$('gteilz').hidden=!e||!s&&e.von==null;$('gteil').checked=e?.von!=null;const v=e?.von!=null?[e.von,e.bis]:s;if(v)$('gteilt').textContent=v[0]===v[1]?`Nur Takt ${takte[v[0]].n}`:`Nur Takt ${takte[v[0]].n}–${takte[v[1]].n}`;
+  $('geinzeln').hidden=!l.length;const okt=griffe.filter(g=>g.weit>=12&&!g.figur).length,n=l.filter(g=>griffArt(e,g)!=='orig').length;
+  $('gtext').textContent=!e?`Du siehst das Original.${okt?` ${okt===1?'Ein Griff ist':okt+' Griffe sind'} so weit wie eine Oktave oder weiter.`:''}`:l.length?`${n===1?'1 Stelle ist':n+' Stellen sind'} jetzt leichter und in den Noten farbig. Das Original bleibt gespeichert.`:'In diesem Stück ist kein Griff weiter. Hier ändert sich nichts.';
+  if(!l.length)return;griffNr=Math.max(0,Math.min(l.length-1,griffNr));const g=l[griffNr],w=g.wahl,a=griffArt(e,g),na=x=>x.map(n=>n.name).join('–');
+  const jetztN=g.figur?'':w&&a!=='orig'?w.arpeggio?na(g.noten)+' nacheinander':[...g.noten.filter(n=>w.bleibt.some(b=>b.id===n.id)).map(n=>[n.p,n.name]),...w.um.map(u=>[u.p,g.noten.find(n=>n.id===u.n.id).name])].sort((a,b)=>a[0]-b[0]).map((x,_,l)=>l.length>1||g.noten.filter(n=>n.name===x[1]).length<2?x[1]:`nur das ${g.hand==='l'?'tiefe':'hohe'} ${x[1]}`).join('–')+(w.hin.length?`, ${w.hin.map(h=>g.noten.find(n=>n.id===h.id).name).join('–')} spielt die ${g.hand==='l'?'rechte':'linke'} Hand`:''):na(g.noten)+' wie gedruckt';
+  const kurz=l=>l.filter((x,i)=>l.indexOf(x)===i).join('–'),fig=g.figur&&{a:kurz(g.figur.map(u=>u.n.name)),r:g.figur[0].okt<0?'tiefer':'höher'};
+  $('gstelle').innerHTML=fig?`<b>Takt ${esc(takte[g.takt].n)}, ${g.hand==='l'?'links':'rechts'}, gebrochener Akkord</b><span>${a==='orig'?'wie gedruckt':`${fig.a} liegt eine Oktave ${fig.r}`}</span>`:`<b>Takt ${esc(takte[g.takt].n)}, ${g.hand==='l'?'links':'rechts'}</b><span>${a==='orig'?jetztN:na(g.noten)+' → '+jetztN}</span>`;$('gzahl').textContent=`${griffNr+1} von ${l.length}`;
+  $('gzurueck').disabled=!griffNr;$('gvor').disabled=griffNr>=l.length-1;ds('gdieser',a);for(const v of['weg','arpeggio'])$('gdieser').querySelector(`[data-v=${v}]`).hidden=!!g.figur;
 }
-async function setzeGriff(max,art,teil){ // zeigt sofort die geänderten Noten
-  const alt=E().griff,s=alt?.von!=null?[alt.von,alt.bis]:E().schleife;if(art)S.griffArt=art,merke();
-  stueck.einst.griff=max?{max,art:art||alt?.art||S.griffArt||'weg',...(teil&&s?{von:s[0],bis:s[1]}:{})}:null;
-  const q=aktQ;await ladeStueck(stueck);stelleAuf(q);merkeStueck();griffText();
+function griffZeig(springen){ // farbige Griffe und der gerade gewählte
+  if(document.body.dataset.leiste!=='griff')return;$('svg').querySelectorAll('.anders,.dieser').forEach(e=>e.classList.remove('anders','dieser'));
+  geaendert.forEach(i=>elemente.get(i)?.classList.add('anders'));const g=griffListe()[griffNr];if(!g)return;
+  g.noten.forEach(n=>elemente.get(n.id)?.classList.add('dieser'));if(springen){letzteZeile=-1;zeigerAuf(g.q)}
 }
+async function setzeGriff(neu){ // ändert sofort die Noten
+  const alt=E().griff;E().griff=neu===null?null:{max:S.griffMax,art:S.griffArt,...alt,...neu};if(E().griff?.art==='brechen')E().griff.art='auto';
+  if(E().griff){S.griffMax=E().griff.max;S.griffArt=E().griff.art;merke()}
+  const o=$('blatt').scrollTop;await neuLaden();$('blatt').scrollTop=o;griffText();griffZeig();
+}
+function griffAuf(){ // wendet die leichteren Griffe gleich an, das Ergebnis steht sofort in den Noten
+  leisteAuf('griff');const q=aktQ;griffNr=0;const los=()=>{const i=griffListe().findIndex(g=>g.q>=q-1e-3);griffNr=Math.max(0,i);griffText();griffZeig(true)};
+  if(E().griff){los();return}if(!griffe.some(g=>g.weit>S.griffMax)){griffText();return}setzeGriff({}).then(los);
+}
+/* Leisten unter den Noten: Man sieht sofort, was sich ändert */
+function leisteAuf(w){stopp();schleifeZu();andockZu();if(S.ansicht==='fallend'){S.ansicht='noten';ansicht()}document.body.dataset.leiste=w}
+function leisteZu(){if(!document.body.dataset.leiste)return;delete document.body.dataset.leiste;$('svg').querySelectorAll('.anders,.dieser').forEach(e=>e.classList.remove('anders','dieser'))}
+document.querySelectorAll('[data-leistezu]').forEach(b=>b.onclick=leisteZu);
+$('gan').onchange=e=>setzeGriff(e.target.checked?{}:null).then(()=>griffZeig(e.target.checked));
+$('gweit').onclick=e=>{const v=+e.target.dataset.v;if(v)setzeGriff({max:v,einzeln:undefined}).then(()=>griffZeig(true))};
+$('gart').onclick=e=>{const v=e.target.dataset.v;if(v)setzeGriff({art:v,einzeln:undefined})};
+$('gteil').onchange=e=>{const s=E().schleife;setzeGriff(e.target.checked&&s?{von:s[0],bis:s[1]}:{von:undefined,bis:undefined})};
+$('gfig').onchange=e=>setzeGriff({figuren:e.target.checked});$('gauto').onchange=e=>{S.griffAuto=e.target.checked;merke()};
+$('gdieser').onclick=e=>{const v=e.target.dataset.v,g=griffListe()[griffNr];if(v&&g)setzeGriff({einzeln:{...E().griff.einzeln,[g.k]:v}}).then(()=>griffZeig(true))};
+for(const[k,d]of[['gzurueck',-1],['gvor',1]])$(k).onclick=()=>{griffNr+=d;griffText();griffZeig(true)};
+$('ghoeren').onclick=()=>{const g=griffListe()[griffNr];if(!g)return;tonAn();stille();const t=jetzt()+60;
+  if(g.figur){const l=g.alle.filter(n=>n.q<g.q+1.99&&n.q>=g.q-1),d=230,s=l[0].q,neu=new Map(g.figur.map(u=>[u.n.id,u.p]));l.forEach(n=>{klang(n.p,t+(n.q-s)*d*2,400,.5);if(griffArt(E().griff,g)!=='orig')klang(neu.get(n.id)||n.p,t+3.4*d*2+(n.q-s)*d*2,400,.5)});return}
+  const k=g.wahl&&griffArt(E().griff,g)!=='orig'?g.wahl:null;
+  [...g.noten,...g.andere].forEach(n=>klang(n.p,t,1100,.5));if(!k)return;const neu=[...k.klang,...k.hin.map(n=>n.p)].sort((a,b)=>a-b);neu.forEach((p,i)=>klang(p,t+1500+(k.arpeggio?i*110:0),1300,.5));g.andere.forEach(n=>klang(n.p,t+1500,1300,.5))};
 /* ---------- Fingersatz, Tonart, Wiederholungen ---------- */
 $('mwdh').onchange=e=>{letzt={q:-1,k:0};aendere(()=>E().wdh=e.target.checked)};
 async function neuLaden(){const q=aktQ;await ladeStueck(stueck);stelleAuf(q);await merkeStueck()}
@@ -712,11 +766,7 @@ function tonText(){const s=E().transp||0,p0=((stueck.tonP-s)%12+12)%12;$('tonnam
 async function setzeTon(n){E().transp=Math.max(-6,Math.min(6,n));await neuLaden();tonText()}
 $('mton').onclick=()=>{$('dmehr').close();tonText();zeig($('dton'))};$('tontief').onclick=()=>setzeTon((E().transp||0)-1);$('tonhoch').onclick=()=>setzeTon((E().transp||0)+1);$('tonorig').onclick=()=>setzeTon(0);
 $('tonliste').onclick=e=>{const b=e.target.closest('button');if(b)setzeTon(+b.dataset.n)};
-function griffAuf(){stopp();griffText();zeig($('dgriff'))}
 $('mgriff').onclick=()=>{$('dmehr').close();griffAuf()};$('egriff').onclick=()=>{$('derg').close();griffAuf()};
-$('gliste').onclick=e=>{const b=e.target.closest('button');if(b)setzeGriff(+b.dataset.m,null,$('gteil').checked)};
-$('gart').onclick=e=>{const v=e.target.dataset.v;if(v)setzeGriff(E().griff?.max||0,v,$('gteil').checked)};
-$('gteil').onchange=e=>setzeGriff(E().griff?.max||0,null,e.target.checked);
 function tonartVon(o){ // Name der Tonart für die passende Tonleiter; Moll, wenn der letzte Bass auf der sechsten Stufe steht
   const k=mei.querySelector('keySig[sig]')?.getAttribute('sig')||mei.querySelector('[*|key\\.sig]')?.getAttribute('key.sig')||'0',v=(parseInt(k)||0)*(/f/.test(k)?-1:1),l=schritte.at(-1).noten,b=Math.min(...l.map(n=>n.p))%12,moll=(v*7+9+144)%12===b;if(o)o.tonP=(v*7+144+(moll?9:0))%12,o.moll=moll,o.vzn=Math.abs(v);
   const n=Object.keys(LEITERN).filter(x=>/Moll/.test(x)===moll);return n.find(x=>LEITERN[x][1]===v)||n.find(x=>(LEITERN[x][1]-v)%12===0)||'C-Dur';
@@ -767,7 +817,7 @@ function stelleAuf(q){if(Math.abs(q-letzt.q)>1e-6)letzt={q:-1,k:0}; // zeigt den
   saeubern();erwartet=null;zeigerAuf(q);zeigeTasten();
 }
 function start(){
-  if(!stueck)return;tonAn();schleifeZu();
+  if(!stueck)return;tonAn();schleifeZu();leisteZu();
   const r=route(),alle=r.flatMap((x,k)=>schritte.filter(s=>s.q>=x.a-1e-3&&s.q<x.b-1e-3).map(s=>({...s,v:x.v+s.q-x.a,k})));
   let v=zuV(r,aktQ);if(v==null||!alle.some(s=>s.v>=v-1e-3&&s.noten.some(meine)))v=0;
   runde=1;lauf={art:E().modus,seit:jetzt(),r,alle,ziel:r.at(-1).v+r.at(-1).b-r.at(-1).a,k:-1};stueck.zuletzt=Date.now();band=[];try{navigator.wakeLock?.request('screen').then(w=>wach=w).catch(()=>{})}catch{}
@@ -907,11 +957,14 @@ function schleifeTipp(i){let[a,b]=E().schleife;
   if(wahl.neu){wahl.neu=false;wahl.eins=true;return setzeSchleife(i,i)}
   if(i<a)a=i;else if(i>b)b=i;else if(i-a<b-i)a=i;else b=i;wahl.eins=false;setzeSchleife(a,b)}
 $('blatt').addEventListener('click',ev=>{
-  if(!stueck||malt)return;if(pr)return prTippe(ev);const o=$('noten').getBoundingClientRect(),x=ev.clientX-o.left,y=ev.clientY-o.top;
+  if(!stueck||malt)return;if(pr)return prTippe(ev);if(document.body.dataset.leiste)return leisteTipp(ev);const o=$('noten').getBoundingClientRect(),x=ev.clientX-o.left,y=ev.clientY-o.top;
   const i=takte.findIndex((_,k)=>{const f=taktFlaeche(k);return f&&x>=f.l&&x<=f.l+f.w&&y>=f.t-14&&y<=f.t+f.h+14});if(i<0)return;
   if(wahl)return schleifeTipp(i);if(document.body.classList.contains('anhoeren'))return;
   const s=E().schleife;if(s&&(i<s[0]||i>s[1]))return;const l=!!lauf;stopp();letzt={q:-1,k:0};stelleAuf(takte[i].q);if(l)start();
 });
+function leisteTipp(ev){ // in den Noten auf einen Griff tippen, um ihn auszuwählen
+  if(document.body.dataset.leiste!=='griff')return;const o=$('noten').getBoundingClientRect(),x=ev.clientX-o.left,y=ev.clientY-o.top,l=griffListe();let b=-1,ab=70;
+  l.forEach((g,i)=>g.noten.forEach(n=>{const r=(elemente.get(n.id)?.querySelector('.notehead')||elemente.get(n.id))?.getBoundingClientRect();if(!r)return;const d=Math.hypot(r.left+r.width/2-o.left-x,r.top+r.height/2-o.top-y);if(d<ab){ab=d;b=i}}));if(b>=0){griffNr=b;griffText();griffZeig(true)}}
 function zoomStand(){const n=proZeile(),i=STUFEN.indexOf(n);$('normal').textContent=Math.round(100*normal()/n)+' %';$('normal').classList.toggle('ab',n!==normal());$('kleiner').disabled=i<=0;$('groesser').disabled=i>=STUFEN.length-1}
 const zoom=n=>{S.zeile=n===normal()?0:n;merke();neuSatz();meldung(n===1?'1 Takt pro Zeile':n+' Takte pro Zeile',1600)};
 $('kleiner').onclick=()=>zoom(STUFEN[STUFEN.indexOf(proZeile())-1]);$('groesser').onclick=()=>zoom(STUFEN[STUFEN.indexOf(proZeile())+1]);$('normal').onclick=()=>zoom(normal());
@@ -985,7 +1038,7 @@ function serie(){ // Wochen in Folge, in denen geübt wurde
   let n=woche()?1:0;for(;;){d.setDate(d.getDate()-7);if(!woche())return n;n++}
 }
 async function zeigeHeim(){
-  stopp();schleifeZu();andockZu();taktungZu();imHeim=true;$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;
+  stopp();schleifeZu();leisteZu();andockZu();taktungZu();imHeim=true;$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;
   const vorher=stueck;let neuGeladen=false;for(const o of await alle())if(!o.anzahl){try{await ladeStueck(o);o.bild&&await sichere(o);neuGeladen=true}catch{}}
   if(neuGeladen&&vorher)await ladeStueck(vorher);
   const l=(await lieder()).sort((a,b)=>(b.zuletzt||b.neu||0)-(a.zuletzt||a.neu||0)),w=l.find(o=>o.id===stueck?.id)||l[0];
@@ -1227,7 +1280,7 @@ function zweifelIn(doc){ // Takte, deren Notenwerte nicht zur Taktart passen
 }
 function ordneXml(t){const d=xmlLesen(t);let i=0;d.querySelectorAll('part-name,instrument-name').forEach(e=>e.textContent='');d.querySelectorAll('note').forEach(n=>{if(!n.getAttribute('id'))n.setAttribute('id','n'+i);i++});return{text:new XMLSerializer().serializeToString(d),zweifel:zweifelIn(d).size}}
 let pr=null; // {doc,zurueck,wahl,zweifel}
-async function pruefen(){
+async function pruefen(){leisteZu();
   schleifeZu();andockZu();taktungZu();
   if(new Uint8Array(stueck.daten)[0]===0x50)return meldung('Diese Datei lässt sich hier nicht bearbeiten.');
   const s=await tx1('bilder-'+stueck.id);document.body.classList.add('pruefen');document.body.classList.remove('fallend');
@@ -1308,7 +1361,7 @@ function malStand(){
   $('geraet').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.stift));$('farben').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.farbe));
   $('farben').hidden=S.stift==='radierer';$('szurueck').disabled=!rueck.length;
 }
-function maleAn(){stopp();schleifeZu();andockZu();zeigeStand();if(S.ansicht==='fallend'){S.ansicht='noten';ansicht()}malt=true;rueck=[];document.body.classList.add('malen');malStand();meldung('Schreib mit dem Finger oder dem Apple Pencil in die Noten. Mit zwei Fingern scrollst du.',4500)}
+function maleAn(){stopp();schleifeZu();leisteZu();andockZu();zeigeStand();if(S.ansicht==='fallend'){S.ansicht='noten';ansicht()}malt=true;rueck=[];document.body.classList.add('malen');malStand();meldung('Schreib mit dem Finger oder dem Apple Pencil in die Noten. Mit zwei Fingern scrollst du.',4500)}
 function maleAus(){if(!malt)return;malt=false;strich=null;document.body.classList.remove('malen');ebene();merkeStueck()}
 $('malen').onclick=maleAn;$('sende').onclick=maleAus;
 $('geraet').onclick=e=>{if(e.target.dataset.v){S.stift=e.target.dataset.v;if(S.stift==='marker')S.farbe='#ffcd2e';else if(S.farbe==='#ffcd2e')S.farbe='#2b3fc9';merke();malStand()}};
@@ -1492,7 +1545,7 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&!imHeim&&!pr&&!document.quer
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopp();spPause()}});
 
 async function los_gehts(){
-  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?1',location.href).href)}catch(e){console.warn(e)}
+  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?2',location.href).href)}catch(e){console.warn(e)}
   const da=new Set((await alle()).map(o=>o.id));
   for(const o of await alle())if(o.id==='beispiel-menuett'&&!o.komponist||o.id==='beispiel-freude'&&!o.komponist){o.titel=o.titel.replace(/ \((Petzold|Beethoven)\)$/,(_,k)=>{o.komponist=k;return''});if(o.komponist)await sichere(o)}
   for(const[id,titel,f,komponist]of BEISPIELE)if(!da.has(id))await sichere({id,titel,komponist,daten:new TextEncoder().encode(f()).buffer,neu:0});
