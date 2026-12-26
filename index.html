@@ -246,7 +246,7 @@ dialog::backdrop{background:#0006;-webkit-backdrop-filter:blur(6px);backdrop-fil
 dialog h2{margin:0;font-size:23px;letter-spacing:-.01em}dialog h3{margin:24px 0 2px;font-size:15px;color:var(--mut);font-weight:600}
 dialog p{margin:8px 0}
 .leise{font-size:14px;color:var(--mut)}
-.fuss{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.fuss{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}#eraus{margin-right:auto}
 .breit{width:100%;text-align:left;margin-top:8px}
 .gruppe{background:var(--fl);border-radius:20px;padding:2px 18px;margin:8px 0 18px}
 .zeile{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;border-bottom:1px solid var(--line)}
@@ -257,7 +257,8 @@ dialog p{margin:8px 0}
 .schau i{--a:#f2f2f7;--b:#fff;--c:#1c1c1e;display:grid;align-content:center;gap:7px;width:112px;height:78px;padding:0 14px;border-radius:14px;background:var(--a);box-shadow:inset 0 0 0 1px #8886}.schau u{height:12px;border-radius:4px;background:var(--b);box-shadow:inset 24px 0 0 -8px var(--pri)}.schau u:first-child{width:60%;height:7px;background:var(--c);box-shadow:none}
 .schau .dk1 i{--a:#000;--b:#2c2c2e;--c:#f5f5f7}.schau .au1 i{background:linear-gradient(110deg,#f2f2f7 50%,#000 50%)}.schau .au1 u{background:linear-gradient(110deg,#fff 50%,#2c2c2e 50%)}.schau .au1 u:first-child{background:linear-gradient(90deg,#1c1c1e 78%,#f5f5f7 78%)}
 .schau button[aria-pressed=true]{font-weight:650}.schau button[aria-pressed=true] i{outline:3px solid var(--prix);outline-offset:3px}
-.mz .seg{flex:none}.mz .seg button{min-height:36px;min-width:42px;padding:0 10px}
+.legstand{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0 16px 12px 54px;color:var(--mut);font-size:14px}.legstand span{display:flex;align-items:center;gap:7px}.legstand i{position:static;width:18px;height:5px;border-radius:3px}
+.mz .seg{flex:none}.mz .seg button{min-height:36px;min-width:42px;padding:0 10px}#zusam button{padding:0 8px;font-size:15px}
 .gruppe select{background-color:transparent;padding-left:0;text-align:right;text-align-last:right;color:var(--mut)}
 .liste button{display:flex;align-items:center;gap:16px;width:100%;min-height:66px;padding:10px 0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;white-space:normal;font-weight:400}.liste button>span{flex:1}
 .liste button>svg:first-child{width:28px;height:28px;flex:none;fill:none;stroke:var(--prix);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.liste svg.haken{color:var(--prix);flex:none}
@@ -376,9 +377,9 @@ dialog p{margin:8px 0}
 </header>
 <div id="mdeck" hidden></div>
 <div class="menue" id="mtitel" role="dialog" aria-label="Stück" hidden><div class="mg"><button class="mz" id="minfo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Titel, Ordner und Tempo</span></button><button class="mz" id="mpruefen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pruefen"/></svg><span>Noten prüfen und korrigieren</span></button><button class="mz" id="mbaender"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-welle"/></svg><span>Meine Aufnahmen</span></button></div></div>
-<div class="menue" id="mansicht" role="dialog" aria-label="Ansicht" hidden><div class="mg"><h3>In den Noten</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-name"/></svg><span>Notennamen</span><input type="checkbox" id="namen"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-akkord"/></svg><span>Akkordsymbole</span><input type="checkbox" id="akkorde"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-balken"/></svg><span>Lernstand unter den Takten</span><input type="checkbox" id="punkte"></label></div><div class="mg"><h3>Beim Spielen</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-licht"/></svg><span>Tasten zeigen, die dran sind</span><input type="checkbox" id="hilfe"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voll"/></svg><span>Obere Leiste ausblenden</span><input type="checkbox" id="voll"></label></div></div>
+<div class="menue" id="mansicht" role="dialog" aria-label="Ansicht" hidden><div class="mg"><h3>In den Noten</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-name"/></svg><span>Notennamen</span><input type="checkbox" id="namen"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-akkord"/></svg><span>Akkordsymbole</span><input type="checkbox" id="akkorde"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-balken"/></svg><span>Lernstand unter den Takten</span><input type="checkbox" id="punkte"></label><p class="legstand"><span><i class="takt-gut"></i>ab 90 % richtig</span><span><i class="takt-halb"></i>ab 60 %</span><span><i class="takt-schwach"></i>darunter</span></p></div><div class="mg"><h3>Beim Spielen</h3><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-licht"/></svg><span>Tasten zeigen, die dran sind</span><input type="checkbox" id="hilfe"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voll"/></svg><span>Obere Leiste ausblenden</span><input type="checkbox" id="voll"></label></div></div>
 <div class="menue" id="mueben" role="dialog" aria-label="Üben" hidden><div class="mg"><button class="mz" id="mausw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-auswendig"/></svg><span>Auswendig lernen</span><small id="mauswt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mgriff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><span>Leichtere Griffe</span><small id="mgrifft"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mfinger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-finger"/></svg><span>Fingersatz</span><small id="mfingert"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mton"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tonart"/></svg><span>Andere Tonart</span><small id="mtont"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mstelle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ziel"/></svg><span>Als schwere Stelle merken</span></button></div>
-  <div class="mg"><label class="mz" id="mwdhz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wdh"/></svg><span>Wiederholungen mitspielen</span><input type="checkbox" id="mwdh"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-metronom"/></svg><span>Metronom</span><input type="checkbox" id="metro"></label><div class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahl"/></svg><span>Takte einzählen</span><div class="seg" id="einz" role="group" aria-label="Takte einzählen"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button></div></div><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-schneller"/></svg><span>Schleife schneller, wenn 90&nbsp;% stimmen</span><input type="checkbox" id="steigern"></label></div></div>
+  <div class="mg"><label class="mz" id="mwdhz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wdh"/></svg><span>Wiederholungen mitspielen</span><input type="checkbox" id="mwdh"></label><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-metronom"/></svg><span>Metronom</span><input type="checkbox" id="metro"></label><div class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-akkord"/></svg><span>Akkorde zusammen</span><div class="seg" id="zusam" role="group" aria-label="Wie genau Töne im Warten-Modus zusammen kommen müssen"><button data-v="egal">Egal</button><button data-v="locker">Locker</button><button data-v="genau">Genau</button></div></div><div class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahl"/></svg><span>Takte einzählen</span><div class="seg" id="einz" role="group" aria-label="Takte einzählen"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button></div></div><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-schneller"/></svg><span>Schleife schneller, wenn 90&nbsp;% stimmen</span><input type="checkbox" id="steigern"></label></div></div>
 <div id="original" hidden></div>
 <div id="buehne"><main id="blatt"><div id="noten"><div id="lagen"></div><div id="svg"><p id="lade">Der Notensatz wird geladen …</p></div><svg id="ebene" aria-hidden="true"></svg></div></main><canvas id="fall" aria-hidden="true"></canvas></div>
 <div id="hinweis"><div id="meldung" role="status" hidden></div></div>
@@ -460,7 +461,7 @@ dialog p{margin:8px 0}
   <div id="erkopf"><div id="ering"></div><div style="flex:1"><div id="estreifen"></div><p id="etext"></p></div></div>
   <div class="seg teile" id="eteile" role="group" aria-label="Auswertung"><button data-v="ueber">Überblick</button><button data-v="rhythmus">Rhythmus</button><button data-v="laut">Lautstärke</button></div>
   <div id="eueber"><div id="eplatz"></div></div><div id="eausw" hidden></div>
-  <div class="fuss"><button id="eneu">Neue Zeile</button><button id="egriff" class="rein">Leichtere Griffe</button><button id="ebehalten">Aufnahme behalten</button><button id="enochmal">Nochmal spielen</button><button class="haupt" id="eschwer">Schwierige Stelle üben</button></div></dialog>
+  <div class="fuss"><button id="eraus">Zur Übersicht</button><button id="eneu">Neue Zeile</button><button id="egriff" class="rein">Leichtere Griffe</button><button id="ebehalten">Aufnahme behalten</button><button id="enochmal">Nochmal spielen</button><button id="eschwer">Schwierige Stelle üben</button><button id="eplan"></button></div></dialog>
 <div id="lager" hidden><div id="spieler" role="group" aria-label="Aufnahme abspielen"><canvas id="rolle" aria-hidden="true"></canvas>
   <div id="spreg"><output id="spjetzt">0:00</output><input type="range" id="spzeit" min="0" max="1000" value="0" aria-label="Stelle in der Aufnahme"><output id="spganz">0:00</output></div>
   <div id="spknopf"><div id="spmitte">
@@ -500,7 +501,7 @@ dialog p{margin:8px 0}
 {
 const $=i=>document.getElementById(i), jetzt=()=>performance.now();
 const NAMEN=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
-const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,ansicht:'noten',akkorde:false,punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1'};
+const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,zusammen:'locker',ansicht:'noten',akkorde:false,punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('kz-einst')||'{}'))}catch{}
 if(!S.v5){S.v5=true;S.welt='apfel'} // neues Aussehen einmalig als Standard
 if(S.welt==='ultra')S.welt='apfel';
@@ -905,7 +906,7 @@ function start(){
   meldung('');document.body.classList.add('spielt');beginne(v);zeigeStand();
 }
 function stopp(){
-  if(!lauf)return;werte();if(lauf.art!=='vor')uebezeit(jetzt()-lauf.seit);cancelAnimationFrame(lauf.raf);clearInterval(lauf.takt);clearTimeout(lauf.warte);letzt={q:aktQ,k:Math.max(0,lauf.k)};lauf=null;stille();document.body.classList.remove('spielt');
+  if(!lauf)return;werte();if(lauf.art!=='vor')uebezeit(jetzt()-lauf.seit);cancelAnimationFrame(lauf.raf);clearInterval(lauf.takt);clearTimeout(lauf.warte);clearTimeout(lauf.zus);letzt={q:aktQ,k:Math.max(0,lauf.k)};lauf=null;stille();document.body.classList.remove('spielt');
   try{wach?.release()}catch{}wach=null;erwartet=null;
   if(stueck){merkeStueck();zeigeStand();zeigeTasten();lagen()}
 }
@@ -928,7 +929,7 @@ function rundeFertig(){
 
 /* Warten */
 function warteStart(v){
-  lauf.schritte=lauf.alle.filter(s=>s.v>=v-1e-3&&s.noten.some(meine));lauf.i=-1;lauf.frueh=new Set();
+  lauf.schritte=lauf.alle.filter(s=>s.v>=v-1e-3&&s.noten.some(meine));lauf.i=-1;lauf.frueh=new Map();
   if(!lauf.schritte.length){stopp();meldung('In diesem Abschnitt hat die gewählte Hand Pause.');return}
   begleite(v,lauf.schritte[0].v);weiter();
 }
@@ -937,12 +938,23 @@ function weiter(){
   if(!s){rundeFertig();return}
   betritt(s.k);
   erwartet=s.noten.filter(meine);
-  erwartet.forEach(n=>{farbe(n,'jetzt-'+n.hand);if(lauf.frueh.has(n.p))nimm(n)});lauf.frueh.clear();
-  zeigerAuf(s.q);zeigeTasten();
-  if(erwartet.every(n=>n.da))fertigSchritt();
+  erwartet.forEach(n=>{farbe(n,'jetzt-'+n.hand);if(lauf.frueh.has(n.p))trifft(n,lauf.frueh.get(n.p))});lauf.frueh.clear();
+  zeigerAuf(s.q);zeigeTasten();zusammen();
+}
+/* Töne, die zusammen stehen, müssen auch zusammen kommen: Was zu früh kam, verfällt und wird noch einmal verlangt */
+const SPANNE={egal:Infinity,locker:400,genau:180};
+const spanne=()=>new Set(erwartet.map(n=>n.p)).size<2?Infinity:SPANNE[S.zusammen]||SPANNE.locker; // Arpeggio-Zeichen liest Verovio schon als Töne nacheinander
+const trifft=(n,t)=>{n.da=true;n.t=t;farbe(n,'gut')};
+function zusammen(){
+  clearTimeout(lauf?.zus);if(!lauf||lauf.art!=='warten'||!erwartet)return;
+  const t=jetzt(),w=spanne(),alt=erwartet.filter(n=>n.da&&t-n.t>w);
+  if(alt.length){alt.forEach(n=>{n.da=false;farbe(n,'jetzt-'+n.hand);gedrueckt.delete(n.p)});zeigeTasten();if(lauf.hinw!==lauf.i){lauf.hinw=lauf.i;meldung('Drück diese Töne zusammen.',1800)}}
+  if(erwartet.every(n=>n.da)){fertigSchritt();return}
+  const da=erwartet.filter(n=>n.da);if(da.length&&w<Infinity)lauf.zus=setTimeout(zusammen,Math.max(10,Math.min(...da.map(n=>n.t))+w-t+5));
 }
 const nimm=n=>{n.da=true;farbe(n,'gut');lauf.treffer++;lauf.gutTakt.set(n.takt,(lauf.gutTakt.get(n.takt)||0)+1)};
 function fertigSchritt(){
+  erwartet.forEach(nimm);
   const a=lauf.schritte[lauf.i].v,b=lauf.schritte[lauf.i+1]?.v??lauf.ziel;begleite(a,b);weiter();
 }
 function begleite(a,b){
@@ -955,12 +967,12 @@ function druck(p,v=.6){
   if(!lauf||lauf.art==='vor'){gedrueckt.set(p,' ');zeigeTasten();return}
   let gut=false;
   if(lauf.art==='warten'){
-    const tr=erwartet?.filter(n=>n.p===p&&!n.da)||[];
-    if(tr.length){gut=true;ton.h=tr[0].hand;ton.m=tr[0].takt;tr.forEach(nimm);gedrueckt.set(p,'g');zeigeTasten();if(erwartet.every(n=>n.da))fertigSchritt();return}
+    const tr=erwartet?.filter(n=>n.p===p)||[];
+    if(tr.length){gut=true;ton.h=tr[0].hand;ton.m=tr[0].takt;tr.forEach(n=>trifft(n,ton.t));gedrueckt.set(p,'g');zeigeTasten();zusammen();return}
     const s=lauf.schritte?.[lauf.i],n=lauf.schritte?.[lauf.i+1];
     if(!erwartet||!s)gut=true;
-    else if(erwartet.some(x=>x.p===p)||vorschlag.has(s.takt+':'+p))gut=true;
-    else if(erwartet.some(x=>x.da)&&n?.noten.some(x=>meine(x)&&x.p===p)){lauf.frueh.add(p);gut=true}
+    else if(vorschlag.has(s.takt+':'+p))gut=true;
+    else if(erwartet.some(x=>x.da)&&n?.noten.some(x=>meine(x)&&x.p===p)){lauf.frueh.set(p,ton.t);gut=true}
     else{lauf.fehler++;zaehleFehler(s.takt);if(++lauf.spick>=2&&versteckt(s.takt))erwartet.forEach(n=>elemente.get(n.id)?.classList.add('zeig'))}
   }else{
     const t=jetzt(),k=lauf.soll.filter(x=>x.n.p===p&&!x.da&&!x.weg&&Math.abs(x.t-t)<=FENSTER).sort((a,b)=>Math.abs(a.t-t)-Math.abs(b.t-t));
@@ -1118,7 +1130,7 @@ knopfwahl('ziel','ziel');
 $('mpruefen').onclick=()=>{menueZu();pruefen()};
 $('akkorde').checked=S.akkorde;$('akkorde').onchange=async e=>{S.akkorde=e.target.checked;merke();if(stueck)await neuLaden()};
 for(const k of['metro','steigern','hilfe','punkte','namen','voll']){$(k).checked=S[k];$(k).onchange=e=>{S[k]=e.target.checked;merke();zeigeTasten();darstellung();if(stueck){lagen();ebene()}}}
-knopfwahl('einz','einz');
+knopfwahl('einz','einz');knopfwahl('zusam','zusammen');
 knopfwahl('dunkel','dunkel',()=>darstellung());
 const nacht=matchMedia('(prefers-color-scheme:dark)');nacht.addEventListener?.('change',()=>darstellung());
 /* Freie Farben: Schrift auf den Farben und Farben als Schrift werden so angepasst, dass man sie immer lesen kann */
@@ -1731,8 +1743,8 @@ function rhythmusBild(a,band,B){
   const H=210,M=(H-24)/2+4,max=Math.max(100,Math.min(200,Math.max(...a.takte.map(t=>Math.abs(t.dt||0)))*1.25)),y=d=>M+Math.max(-1,Math.min(1,d/max))*(M-14),f=bildRahmen(a,B,H);let s=`<rect class="band" x="${f.L}" y="${y(-a.toleranz)}" width="${f.R-f.L}" height="${y(a.toleranz)-y(-a.toleranz)}"/><line class="null" x1="${f.L}" x2="${f.R}" y1="${M}" y2="${M}"/><text x="0" y="${y(-max)+12}">zu früh</text><text x="0" y="${M+5}">im Takt</text><text x="0" y="${y(max)}">zu spät</text>`;
   const je=new Map();band.filter(t=>t.dt!=null&&t.g).forEach(t=>{const k=je.get(t.m)||[];k.push(t);je.set(t.m,k)});
   if(f.br>7)for(const[m,l]of je)l.forEach((t,i)=>s+=`<circle class="p" cx="${(f.x(m)+((i+.5)/l.length-.5)*f.br*.72).toFixed(1)}" cy="${y(t.dt-a.mitte).toFixed(1)}" r="2.500"/>`);
-  for(const t of a.takte)if(t.dt!=null){const w=Math.max(3,Math.min(24,f.br*.5)),h=y(t.dt)-M,x=f.x(t.m)-w/2,aus=Math.abs(t.dt)>a.toleranz*.8;s+=`<rect class="b${aus?' aus':''}" x="${x.toFixed(1)}" y="${Math.min(M,M+h).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(2,Math.abs(h)).toFixed(1)}" rx="${Math.min(4,w/2)}"/>`}
-  return bildHuelle(a,f,B,H,s+f.s,'Abweichung vom Schlag, Takt für Takt',t=>t.dt==null?'keine Töne':`${Math.abs(Math.round(t.dt))} ms ${t.dt<0?'zu früh':'zu spät'}`)}
+  for(const t of a.takte)if(t.dt!=null){const w=Math.max(3,Math.min(24,f.br*.5)),h=y(t.dt)-M,x=f.x(t.m)-w/2,aus=Math.abs(t.dt)>a.toleranz;s+=`<rect class="b${aus?' aus':''}" x="${x.toFixed(1)}" y="${Math.min(M,M+h).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(2,Math.abs(h)).toFixed(1)}" rx="${Math.min(4,w/2)}"/>`}
+  return bildHuelle(a,f,B,H,s+f.s,'Abweichung vom Schlag, Takt für Takt',t=>t.dt==null?'keine Töne':`${(Math.abs(t.dt)/1000).toFixed(2).replace('.',',')} Sekunden ${t.dt<0?'zu früh':'zu spät'}`)}
 function lautBild(a,B){
   const H=210,w=a.takte.flatMap(t=>[t.r,t.l]).filter(v=>v!=null),lo=Math.max(0,Math.min(...w)-.06),hi=Math.min(1,Math.max(...w)+.06),y=v=>H-30-(v-lo)/(hi-lo)*(H-62),f=bildRahmen(a,B,H);let s=`<text x="0" y="${y(hi)+12}">laut</text><text x="0" y="${y(lo)}">leise</text><line class="null" x1="${f.L}" x2="${f.R}" y1="${H-26}" y2="${H-26}"/>`;
   for(const d of dynamik()){if(d.m<a.takte[0].m||d.m>a.takte.at(-1).m)continue;s+=`<line class="gitter" x1="${f.x(d.m)}" x2="${f.x(d.m)}" y1="22" y2="${H-26}"/><text class="dyn" x="${f.x(d.m)}" y="16" text-anchor="middle">${d.text}</text>`}
@@ -1747,7 +1759,7 @@ function bildTipp(e){const d=e.target.closest?.('.diagramm');document.querySelec
   h.removeAttribute('hidden');h.setAttribute('x1',X);h.setAttribute('x2',X);z.hidden=false;z.innerHTML=`<b>Takt ${takte[t.m]?.n??t.m+1}</b> ${i.text(t)}`;const w=z.offsetWidth;z.style.left=Math.max(0,Math.min(r.width-w,X*r.width/d.firstElementChild.viewBox.baseVal.width-w/2))+'px'}
 function auswertungIn(ziel,art,b){ // art: rhythmus oder laut
   const B=Math.round(Math.min(720,innerWidth*.95)-48),z=$(ziel);if(!Ueb){z.innerHTML='';return}const a=auswerten(b),saetze=l=>`<ul class="saetze">${l.map(x=>`<li><span>${esc(x.text)}</span>${x.takt&&!lauf?`<button data-von="${x.takt[0]}" data-bis="${x.takt[1]}">Üben</button>`:''}</li>`).join('')}</ul>`;
-  if(art==='rhythmus')z.innerHTML=a.genug?`<p class="kennzahl"><b>${a.treff} %</b> der Töne liegen genau im Takt.</p>${rhythmusBild(a,b,B)}${saetze(a.rhythmus)}`:'<p>Den Rhythmus misst die App, wenn du mitspielst: Dann läuft das Metronom, und jeder Ton wird mit dem Schlag verglichen.</p><div class="knoepfe"><button class="haupt" data-mit>Jetzt mitspielen</button></div>';
+  if(art==='rhythmus')z.innerHTML=a.genug?`<p class="kennzahl"><b>${a.treff} %</b> der Töne liegen im Takt.</p>${rhythmusBild(a,b,B)}<p class="leise">Jeder Punkt ist ein Ton. Auf der Linie triffst du genau den Schlag des Metronoms, darüber bist du zu früh, darunter zu spät. Im grünen Streifen ist alles in Ordnung.</p>${saetze(a.rhythmus)}`:'<p>Den Rhythmus misst die App, wenn du mitspielst: Dann läuft das Metronom, und jeder Ton wird mit dem Schlag verglichen.</p><div class="knoepfe"><button class="haupt" data-mit>Jetzt mitspielen</button></div>';
   else z.innerHTML=a.takte.length&&a.laut.length?lautBild(a,B)+saetze(a.laut):'<p>Dafür waren es noch zu wenige Töne.</p>';
   z.onclick=e=>{const k=e.target.closest('button');if(!k)return;z.closest('dialog').close();stopp();if('mit'in k.dataset){E().modus='mit';zeigeStand();setTimeout(start,80);return}
     const v=+k.dataset.von,s=+k.dataset.bis;E().schleife=[Math.max(0,Math.min(v,takte.length-1)),Math.min(takte.length-1,Math.max(s,v+1))];E().modus='mit';lagen();letzteZeile=-1;stelleAuf(startQ());merkeStueck();zeigeStand()}}
@@ -1758,14 +1770,16 @@ function ergebnis(quote,schlimm,zusatz=''){
   $('ering').textContent=quote+' %';$('ering').style.setProperty('--q',quote+'%');$('ering').style.setProperty('--rf',quote>=85?'var(--ok)':'#e59a2f');$('estreifen').innerHTML=streifen(stueck);
   $('etext').textContent=schlimm?`richtig gespielt. Am meisten hakt es in Takt ${takte[schlimm[0]].n}.`:'richtig gespielt, ganz ohne Fehler.';
   const bl=istBlatt();$('eneu').hidden=!bl;if(bl)$('etext').textContent+=blattWertung(quote);$('etext').textContent+=zusatz;$('eteile').hidden=!Ueb||band.length<8;ergTeil('ueber');$('eschwer').hidden=bl||!schwierigeStelle();$('egriff').hidden=!!E().griff||!griffe.some(g=>g.weit>=12&&meine(g));$('ebehalten').hidden=$('eplatz').hidden=!band.length;$('ebehalten').disabled=false;$('ebehalten').textContent='Aufnahme behalten';letzteQuote=quote;
-  if(bl)$('egriff').hidden=$('ebehalten').hidden=true;zeig($('derg'));if(band.length)spLade(band,'eplatz');
+  if(bl)$('egriff').hidden=$('ebehalten').hidden=true;
+  $('eplan').hidden=$('planweiter').hidden;$('eplan').textContent='Weiter im Übeplan';const vorn=['eplan','eschwer','eraus'].find(i=>!$(i).hidden);['eplan','eschwer','eraus'].forEach(i=>$(i).classList.toggle('haupt',i===vorn));
+  zeig($('derg'));if(band.length)spLade(band,'eplatz');
 }
-$('eschwer').onclick=()=>{$('derg').close();setTimeout(uebeSchwierige,60)};$('enochmal').onclick=()=>{$('derg').close();setTimeout(start,60)}; // erst nach dem Schließen, das alles still macht
+$('eschwer').onclick=()=>{$('derg').close();setTimeout(uebeSchwierige,60)};$('eraus').onclick=()=>{$('derg').close();$('zurueck').click()};$('eplan').onclick=()=>{$('derg').close();setTimeout(()=>$('planweiter').click(),60)};$('enochmal').onclick=()=>{$('derg').close();setTimeout(start,60)}; // erst nach dem Schließen, das alles still macht
 addEventListener('keydown',e=>{if(e.code==='Space'&&!imHeim&&!pr&&!document.querySelector('dialog[open]')&&!/INPUT|BUTTON/.test(e.target.tagName)){e.preventDefault();$('start').click()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopp();spPause()}});
 
 async function los_gehts(){
-  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?4',location.href).href)}catch(e){console.warn(e)}
+  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?5',location.href).href)}catch(e){console.warn(e)}
   const da=new Set((await alle()).map(o=>o.id));
   for(const o of await alle())if(o.id==='beispiel-menuett'&&!o.komponist||o.id==='beispiel-freude'&&!o.komponist){o.titel=o.titel.replace(/ \((Petzold|Beethoven)\)$/,(_,k)=>{o.komponist=k;return''});if(o.komponist)await sichere(o)}
   for(const[id,titel,f,komponist]of BEISPIELE)if(!da.has(id))await sichere({id,titel,komponist,daten:new TextEncoder().encode(f()).buffer,neu:0});

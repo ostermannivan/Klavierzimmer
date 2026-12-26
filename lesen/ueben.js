@@ -180,17 +180,18 @@ export function hoerMelodie(stufe,saat){
 
 /* Rhythmus und Lautstärke auswerten. l: getroffene Töne [{dt (ms, minus = zu früh), m (Takt), h ('r'/'l'), v (0–1)}],
    viertel: ms je Viertel, dynamik: gedruckte Angaben [{m,wert,text}]. Eine gleichbleibende Verschiebung (Technik, Gewohnheit) wird herausgerechnet. */
+const sek=ms=>(Math.round(Math.abs(ms)/10)/100).toFixed(2).replace('.',',')+' Sekunden';
 export function auswertung(l,viertel=600,dynamik=[],nr=m=>m+1){
   const mitte=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?n%2?s[n>>1]:(s[n/2-1]+s[n/2])/2:0},mw=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,takte=new Map();
   for(const x of l){if(!takte.has(x.m))takte.set(x.m,[]);takte.get(x.m).push(x)}
-  const t=l.filter(x=>x.dt!=null),mi=t.length?mitte(t.map(x=>x.dt)):0,tol=Math.max(40,viertel*.06),reihe=[...takte].sort((a,b)=>a[0]-b[0]).map(([m,x])=>{const d=x.filter(y=>y.dt!=null).map(y=>y.dt-mi),v=h=>mw(x.filter(y=>y.h===h&&y.v!=null).map(y=>y.v));return{m,n:x.length,dt:d.length?mw(d):null,r:v('r'),l:v('l'),v:mw(x.map(y=>y.v))}});
+  const t=l.filter(x=>x.dt!=null),mi=t.length?mitte(t.map(x=>x.dt)):0,tol=Math.max(50,viertel*.08),reihe=[...takte].sort((a,b)=>a[0]-b[0]).map(([m,x])=>{const d=x.filter(y=>y.dt!=null).map(y=>y.dt-mi),v=h=>mw(x.filter(y=>y.h===h&&y.v!=null).map(y=>y.v));return{m,n:x.length,dt:d.length?mw(d):null,r:v('r'),l:v('l'),v:mw(x.map(y=>y.v))}});
   const bereiche=(ok)=>{const b=[];for(const x of reihe){const a=ok(x);if(!a)continue;const e=b.at(-1);if(e&&e.a===a&&x.m===e.bis+1){e.bis=x.m;e.w.push(x)}else b.push({a,von:x.m,bis:x.m,w:[x]})}return b},ort=b=>b.von===b.bis?`Takt ${nr(b.von)}`:`Takt ${nr(b.von)} bis ${nr(b.bis)}`;
   const rhythmus=[],laut=[],treff=t.length?Math.round(100*t.filter(x=>Math.abs(x.dt-mi)<=tol).length/t.length):null;
   if(t.length>=8){
-    const b=bereiche(x=>x.dt==null||x.n<2?0:x.dt<-tol*.8?-1:x.dt>tol*.8?1:0).sort((x,y)=>Math.max(...y.w.map(k=>Math.abs(k.dt)))-Math.max(...x.w.map(k=>Math.abs(k.dt)))).slice(0,3).sort((x,y)=>x.von-y.von);
-    for(const x of b)rhythmus.push({takt:[x.von,x.bis],text:`${ort(x)}: Du ${x.a<0?'eilst':'schleppst'}, im Schnitt ${Math.round(Math.abs(mw(x.w.map(k=>k.dt)))/10)*10} ms zu ${x.a<0?'früh':'spät'}.`});
-    if(!b.length)rhythmus.push({text:treff>=85?'Du bleibst sehr gleichmäßig im Takt.':'Keine Stelle eilt oder schleppt deutlich, aber einzelne Töne schwanken noch.'});
-    if(Math.abs(mi)>=60&&Math.abs(mi)<=200)rhythmus.push({text:`Insgesamt spielst du etwa ${Math.round(Math.abs(mi)/10)*10} ms ${mi<0?'vor':'nach'} dem Schlag. Das kann auch an der Bluetooth-Verbindung liegen.`});
+    const b=bereiche(x=>x.dt==null||x.n<2?0:x.dt<-tol?-1:x.dt>tol?1:0).sort((x,y)=>Math.max(...y.w.map(k=>Math.abs(k.dt)))-Math.max(...x.w.map(k=>Math.abs(k.dt)))).slice(0,3).sort((x,y)=>x.von-y.von);
+    for(const x of b)rhythmus.push({takt:[x.von,x.bis],text:`${ort(x)}: Du kommst zu ${x.a<0?'früh':'spät'}, im Schnitt ${sek(mw(x.w.map(k=>k.dt)))} ${x.a<0?'vor':'nach'} dem Schlag.`});
+    if(!b.length)rhythmus.push({text:treff>=85?'Du bleibst sehr gleichmäßig im Takt.':'Kein Takt ist deutlich zu früh oder zu spät, aber einzelne Töne schwanken noch.'});
+    if(Math.abs(mi)>=60&&Math.abs(mi)<=200)rhythmus.push({text:`Insgesamt spielst du etwa ${sek(mi)} ${mi<0?'vor':'nach'} dem Schlag. Das kann auch an der Bluetooth-Verbindung liegen.`});
   }
   const vs=l.map(x=>x.v).filter(v=>v!=null),schwank=vs.length?Math.sqrt(mw(vs.map(v=>(v-mw(vs))**2))):0;
   if(vs.length>=8&&schwank>.004){
