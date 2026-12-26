@@ -246,7 +246,7 @@ dialog::backdrop{background:#0006;-webkit-backdrop-filter:blur(6px);backdrop-fil
 dialog h2{margin:0;font-size:23px;letter-spacing:-.01em}dialog h3{margin:24px 0 2px;font-size:15px;color:var(--mut);font-weight:600}
 dialog p{margin:8px 0}
 .leise{font-size:14px;color:var(--mut)}
-.fuss{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}#eraus{margin-right:auto}
+.fuss{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}#eraus,#zraus{margin-right:auto}#dziel{width:min(520px,94vw)}#ztext{margin:4px 0 14px;text-wrap:pretty}
 .breit{width:100%;text-align:left;margin-top:8px}
 .gruppe{background:var(--fl);border-radius:20px;padding:2px 18px;margin:8px 0 18px}
 .zeile{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;border-bottom:1px solid var(--line)}
@@ -388,6 +388,7 @@ dialog p{margin:8px 0}
   <div class="stufe" role="group" aria-label="Erster Takt">Von Takt<button data-s="a-" aria-label="Einen Takt früher anfangen">−</button><output id="sa"></output><button data-s="a+" aria-label="Einen Takt später anfangen">+</button></div>
   <div class="stufe" role="group" aria-label="Letzter Takt">Bis Takt<button data-s="b-" aria-label="Einen Takt früher aufhören">−</button><output id="sb"></output><button data-s="b+" aria-label="Einen Takt später aufhören">+</button></div>
   <div class="seg" role="group" aria-label="Länge"><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button><button data-n="16">16 Takte</button></div>
+  <div class="lfeld"><span>Saubere Runden bis zum Ziel</span><div class="seg" id="srunden" role="group" aria-label="Saubere Runden bis zum Ziel"><button data-v="3">3</button><button data-v="5">5</button><button data-v="10">10</button><button data-v="0">Endlos</button></div></div>
   <button id="smerken">Als schwere Stelle merken</button><button id="saus" class="weg">Schleife aus</button><button id="szu" class="haupt">Fertig</button></section>
 <section id="taktleiste" class="leiste" aria-label="Takt einstellen"><p id="ttext" role="status"></p>
   <div class="seg" id="tart" role="group" aria-label="Taktart"><button data-v="2/4">2/4</button><button data-v="3/4">3/4</button><button data-v="4/4">4/4</button><button data-v="6/8">6/8</button></div>
@@ -403,7 +404,7 @@ dialog p{margin:8px 0}
   <div class="gr pm">
     <button id="anfang" class="symb" aria-label="Zum Anfang"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voll" d="M5 5h2.500v14H5zM20 5v14L9 12z"/></svg></button>
     <button id="start" class="rund" aria-label="Start"><svg class="p1" viewBox="0 0 24 24"><path d="M8 4.500l12.500 7.500L8 19.500z"/></svg><svg class="p2" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
-    <button id="schleife" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-schleife"/></svg><span id="schleifet">Schleife</span></button>
+    <button id="schleife" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-schleife"/></svg><span id="schleifet">Schleife</span><span class="fach" id="spunkte" hidden></span></button>
   </div>
   <div class="gr pr">
     <label class="reg"><span>Tempo <output id="tempo"></output></span><input type="range" id="bpm" min="30" max="130" step="5"></label>
@@ -462,6 +463,8 @@ dialog p{margin:8px 0}
   <div class="seg teile" id="eteile" role="group" aria-label="Auswertung"><button data-v="ueber">Überblick</button><button data-v="rhythmus">Rhythmus</button><button data-v="laut">Lautstärke</button></div>
   <div id="eueber"><div id="eplatz"></div></div><div id="eausw" hidden></div>
   <div class="fuss"><button id="eraus">Zur Übersicht</button><button id="eneu">Neue Zeile</button><button id="egriff" class="rein">Leichtere Griffe</button><button id="ebehalten">Aufnahme behalten</button><button id="enochmal">Nochmal spielen</button><button id="eschwer">Schwierige Stelle üben</button><button id="eplan"></button></div></dialog>
+<dialog id="dziel"><div class="dk"><h2>Geschafft!</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="ztext"></p><div class="gruppe" id="zliste"></div>
+  <div class="fuss"><button id="zraus">Zur Übersicht</button><button id="znochmal">Nochmal dieselbe Stelle</button><button id="zplan" class="haupt">Weiter im Übeplan</button></div></dialog>
 <div id="lager" hidden><div id="spieler" role="group" aria-label="Aufnahme abspielen"><canvas id="rolle" aria-hidden="true"></canvas>
   <div id="spreg"><output id="spjetzt">0:00</output><input type="range" id="spzeit" min="0" max="1000" value="0" aria-label="Stelle in der Aufnahme"><output id="spganz">0:00</output></div>
   <div id="spknopf"><div id="spmitte">
@@ -501,7 +504,7 @@ dialog p{margin:8px 0}
 {
 const $=i=>document.getElementById(i), jetzt=()=>performance.now();
 const NAMEN=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
-const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,zusammen:'locker',ansicht:'noten',akkorde:false,punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1'};
+const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,runden:3,zusammen:'locker',ansicht:'noten',akkorde:false,punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('kz-einst')||'{}'))}catch{}
 if(!S.v5){S.v5=true;S.welt='apfel'} // neues Aussehen einmalig als Standard
 if(S.welt==='ultra')S.welt='apfel';
@@ -922,10 +925,30 @@ function rundeFertig(){
   if(lauf.art!=='vor')t=`Runde ${runde}: ${quote} % richtig`+(schlimm?`. Am meisten hakt Takt ${takte[schlimm[0]].n}.`:'. Fehlerfrei!');
   if(E().schleife){
     if(lauf.art==='mit'&&S.steigern&&quote>=90){E().bpm=Math.min(240,Math.round(E().bpm*1.05)+0);t+=` Neues Tempo: ${E().bpm}.`;zeigeStand()}
-    if(stellenRunde(quote))return;if(stellen&&lauf.art!=='vor')t+=stellen.sauber?' Noch eine saubere Runde.':'';t+=am;
+    if(stellenRunde(quote)||zielRunde(quote))return;if(stellen&&lauf.art!=='vor')t+=stellen.sauber?' Noch eine saubere Runde.':'';else if(rein.n)t+=S.runden-rein.n===1?' Noch eine saubere Runde.':` Noch ${S.runden-rein.n} saubere Runden.`;t+=am;
     if(t)meldung(t,am?5000:3500);runde++;zeigerAuf(startQ());lauf.warte=setTimeout(()=>lauf&&beginne(0),lauf.art==='warten'?450:60);erwartet=null;zeigeTasten();
   }else{stopp();letzt={q:-1,k:0};zeigerAuf(startQ());if(art!=='vor'&&ges)ergebnis(quote,schlimm,am)}
 }
+
+/* Wann ist eine Schleife geschafft? Nach genug sauberen Runden hintereinander, Fehler setzen die Zählung zurück */
+let rein={key:'',n:0};
+function zielStand(){const e=E(),s=e.schleife,key=s?[stueck.id,s,e.hand,e.modus,S.steigern?'':e.bpm].join('|'):'';if(rein.key!==key)rein={key,n:0};
+  const z=$('spunkte'),an=!!s&&!stellen&&S.runden>0&&e.modus!=='vor';z.hidden=!an;if(!an)return;z.innerHTML=S.runden>5?`${rein.n}/${S.runden}`:Array.from({length:S.runden},(_,i)=>`<i class="${i<rein.n?'da':''}"></i>`).join('');z.title=`${rein.n} von ${S.runden} sauberen Runden`}
+function zielRunde(quote){
+  const e=E(),a=e.ausw;if(lauf.art==='vor'||stellen||!S.runden||a&&a.auto!==false&&!auswBereich().every(i=>a.weg.includes(i))||S.steigern&&lauf.art==='mit'&&e.bpm<stueck.grund)return false;
+  zielStand();rein.n=quote>=95?rein.n+1:0;zielStand();if(rein.n<S.runden)return false;
+  const n=rein.n;stopp();rein.n=0;zielStand();letzt={q:-1,k:0};stelleAuf(startQ());zielFenster(n);return true}
+function zielFenster(n){
+  const e=E(),[a,b]=e.schleife,l=b-a+1,pz=Math.round(100*e.bpm/stueck.grund),nr=(x,y)=>taktVon(stueck,{a:x,b:y}).replace('–',' bis '),reihe=[],tu=(t,f)=>reihe.push([t,f]),los=neu=>()=>{aendere(()=>Object.assign(e,neu));letzteZeile=-1;stelleAuf(startQ());setTimeout(start,250)};
+  if(e.modus==='warten'){const z=Math.min(pz,70);tu(`Im Takt mitspielen, ${z} % Tempo`,los({modus:'mit',bpm:Math.round(stueck.grund*z/100)}))}
+  else if(pz<100){const z=Math.min(100,pz+10);tu(`Etwas schneller, ${z} % Tempo`,los({bpm:Math.round(stueck.grund*z/100)}))}
+  if(zweiHaende&&e.hand!=='b')tu('Mit beiden Händen',los({hand:'b',modus:'warten'}));
+  if(b+1<takte.length){const y=Math.min(takte.length-1,b+l);tu(`Weiter mit ${nr(b+1,y)}`,los({schleife:[b+1,y],modus:'warten'}))}
+  const liegt=(stueck.stellen||[]).some(s=>s.h===e.hand&&s.a<=b&&s.b>=a);if(!istTechnik(stueck.id)&&!liegt)tu('Morgen noch einmal vorlegen',()=>{neueStelle(a,Math.min(b,a+7),e.hand,inTagen(1));merkeStueck();meldung('Morgen findest du die Stelle unter „Schwere Stellen“.',4000)});
+  $('ztext').textContent=`${nr(a,b)}: ${n} saubere Runden hintereinander. Das reicht. Morgen kurz auffrischen bringt mehr, als es jetzt noch öfter zu wiederholen.${liegt?' Die Stelle liegt dafür schon unter „Schwere Stellen“.':''}`;
+  $('zliste').innerHTML='';for(const[t,f]of reihe){const k=document.createElement('button');k.className='breit';k.textContent=t;k.onclick=()=>{$('dziel').close();f()};$('zliste').append(k)}$('zliste').hidden=!reihe.length;
+  $('zplan').hidden=$('planweiter').hidden;zeig($('dziel'))}
+$('zraus').onclick=()=>{$('dziel').close();$('zurueck').click()};$('znochmal').onclick=()=>{$('dziel').close();setTimeout(start,60)};$('zplan').onclick=()=>{$('dziel').close();setTimeout(()=>$('planweiter').click(),60)};
 
 /* Warten */
 function warteStart(v){
@@ -1079,7 +1102,7 @@ function zeigeStand(){
   const pz=Math.round(100*e.bpm/stueck.grund);$('tempo').textContent=`${pz} % (${e.bpm})`;$('bpm').value=pz;fuell($('bpm'));$('tempo100').disabled=pz===100;
   const s=e.schleife,b=$('schleife');b.setAttribute('aria-pressed',!!s);
   const bt=$('schleifet');bt.textContent=s?(s[0]===s[1]?`Takt ${takte[s[0]].n}`:`Takt ${takte[s[0]].n}–${takte[s[1]].n}`):'Schleife';b.ariaLabel=s?'Schleife ändern, '+bt.textContent:'Schleife';
-  $('start').classList.toggle('an',!!lauf);$('start').ariaLabel=lauf?'Stopp':'Start';
+  zielStand();$('start').classList.toggle('an',!!lauf);$('start').ariaLabel=lauf?'Stopp':'Start';
 }
 function aendere(f){const lief=!!lauf;if(lief)stopp();f();blass();lagen();stelleAuf(Math.max(startQ(),aktQ<stoppQ()?aktQ:0));merkeStueck();zeigeStand();if(lief)start()}
 $('hand').onclick=e=>{const v=e.target.dataset.v;if(v&&stueck)aendere(()=>E().hand=v)};
@@ -1130,7 +1153,7 @@ knopfwahl('ziel','ziel');
 $('mpruefen').onclick=()=>{menueZu();pruefen()};
 $('akkorde').checked=S.akkorde;$('akkorde').onchange=async e=>{S.akkorde=e.target.checked;merke();if(stueck)await neuLaden()};
 for(const k of['metro','steigern','hilfe','punkte','namen','voll']){$(k).checked=S[k];$(k).onchange=e=>{S[k]=e.target.checked;merke();zeigeTasten();darstellung();if(stueck){lagen();ebene()}}}
-knopfwahl('einz','einz');knopfwahl('zusam','zusammen');
+knopfwahl('einz','einz');knopfwahl('zusam','zusammen');knopfwahl('srunden','runden',()=>zeigeStand());
 knopfwahl('dunkel','dunkel',()=>darstellung());
 const nacht=matchMedia('(prefers-color-scheme:dark)');nacht.addEventListener?.('change',()=>darstellung());
 /* Freie Farben: Schrift auf den Farben und Farben als Schrift werden so angepasst, dass man sie immer lesen kann */
