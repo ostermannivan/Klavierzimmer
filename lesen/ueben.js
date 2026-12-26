@@ -114,3 +114,71 @@ export function griffWahl(griff,hand,andere,max,art='auto'){
   }
   return{fest,bleibt,weg,um,hin,arpeggio:false,klang:da.sort((a,b)=>a-b)};
 }
+
+/* Akkorde bestimmen. noten: [{q,dauer,p}] in Vierteln, takte: [{q,ende}], schlag: Länge eines Schlags, vz: Vorzeichen (+ Kreuze, − Be).
+   Jeder Takt wird so in Abschnitte geteilt, dass die Akkorde möglichst gut passen und möglichst selten wechseln. */
+const AKK=[['',[0,4,7],0],['m',[0,3,7],0],['7',[0,4,7,10],.05],['m7',[0,3,7,10],.07],['maj7',[0,4,7,11],.08],['°',[0,3,6],.08],['m7♭5',[0,3,6,10],.1],['sus4',[0,5,7],.13],['sus2',[0,2,7],.15],['+',[0,4,8],.16]];
+const QUINT=[['C',0],['G',1],['D',2],['A',3],['E',4],['H',5],['Fis',6],['Cis',7],['Gis',8],['Dis',9],['Ais',10],['F',-1],['B',-2],['Es',-3],['As',-4],['Des',-5],['Ges',-6]];
+export const tonNamen=(pc,vz=0)=>QUINT.filter(([,q])=>((q*7)%12+12)%12===pc).sort((a,b)=>Math.abs(a[1]-vz-2)-Math.abs(b[1]-vz-2))[0][0];
+export function akkorde(noten,takte,schlag=1,vz=0){
+  const N=[...noten].sort((a,b)=>a.q-b.q),aus=[],leiter=new Set([-1,0,1,2,3,4,5].map(i=>(((i+vz)*7)%12+12)%12));
+  const bester=(a,b)=>{
+    const g=new Array(12).fill(0);let sum=0,bass=null,bg=0;const l=[];
+    for(const n of N){if(n.q>=b-1e-3)break;const e=n.q+n.dauer;if(e<=a+1e-3)continue;const d=Math.min(b,e)-Math.max(a,n.q);if(d<=0)continue;l.push([n,d]);
+      const w=Math.sqrt(d)*(n.p<60?1.25:1)*(n.q>=a-1e-3&&Math.abs((n.q-a)/schlag-Math.round((n.q-a)/schlag))<.02?1.25:1);g[n.p%12]+=w;sum+=w}
+    if(!sum)return null;const tief=Math.min(...l.map(([n])=>n.p));for(const[n,d]of l){if(n.p>tief+12)continue;const s=d*(n.q<=a+1e-3?2.5:1)*(1-(n.p-tief)/16);if(s>bg){bg=s;bass=n.p%12}}
+    const arten=g.filter(x=>x>sum*.04).length;let best=null;
+    for(let r=0;r<12;r++)for(const[s,t,k]of AKK){
+      let p=-k;const da=t.map(i=>g[(r+i)%12]/sum),drin=da.reduce((x,y)=>x+y,0);p+=drin-1.1*(1-drin);
+      if(da[0]<.05)p-=.35;if(da[1]<.04)p-=.22;if(da[2]<.03)p-=s==='°'||s==='+'||s==='m7♭5'?.3:.06;if(t.length>3&&da[3]<.09)p-=.3;
+      if(bass===r)p+=.22;else if(t.some(i=>(r+i)%12===bass))p+=t.length>3?-.14:.04;
+      if(t.every(i=>leiter.has((r+i)%12)))p+=.07; // Töne der Tonart liegen näher, vor allem wenn die Terz fehlt
+      if(!best||p>best.p)best={p,r,s,bass}}
+    return arten<2&&best.p<.9?{...best,p:.2,s:null}:best}; // ein einzelner Ton ist noch kein Akkord
+  for(const t of takte){
+    const n=Math.max(1,Math.round((t.ende-t.q)/schlag)),L=(t.ende-t.q)/n,opt=[{w:0,l:[]}];
+    for(let e=1;e<=n;e++){opt[e]=null;for(let a=0;a<e;a++){const len=e-a;if(!opt[a]||(len===3&&n===4)||(a%2&&len>1&&n%3))continue;
+      const x=bester(t.q+a*L,t.q+e*L),w=opt[a].w+(x?x.p*len:0)-(a?.42:0);if(!opt[e]||w>opt[e].w)opt[e]={w,l:[...opt[a].l,x&&{q:t.q+a*L,...x}]}}}
+    for(const x of opt[n].l)if(x&&x.s!==null&&x.p>-.1){const name=tonNamen(x.r,vz)+x.s+(x.bass!==x.r?'/'+tonNamen(x.bass,vz):'');if(aus.at(-1)?.name!==name)aus.push({q:x.q,name})}
+  }
+  return aus;
+}
+
+/* Gehörtraining: kurze Melodien zum Nachspielen, in acht Stufen */
+export const HOERSTUFEN=['Drei Töne, nur Schritte','Vier Töne, Schritte und kleine Sprünge','Fünf Töne im Fünftonraum','Vier Töne in der ganzen Oktave','Fünf Töne, auch in G- und F-Dur','Sechs Töne, auch in Moll','Sieben Töne mit großen Sprüngen','Acht Töne mit Vorzeichen'];
+export function hoerMelodie(stufe,saat){
+  let h=2166136261;for(const c of String(saat)+'|'+stufe)h=Math.imul(h^c.charCodeAt(0),16777619);const z=()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296},w=l=>l[Math.floor(z()*l.length)];
+  const[anz,oben,sprung,tonarten]=[[3,4,1,['C-Dur']],[4,4,2,['C-Dur']],[5,4,3,['C-Dur']],[4,7,4,['C-Dur']],[5,7,3,['C-Dur','G-Dur','F-Dur']],[6,7,4,['a-Moll','d-Moll','e-Moll','G-Dur']],[7,8,6,['C-Dur','D-Dur','a-Moll','B-Dur']],[8,8,5,['C-Dur','F-Dur','a-Moll','g-Moll']]][stufe-1];
+  const T={'C-Dur':[60,0],'G-Dur':[55,1],'F-Dur':[65,-1],'D-Dur':[62,2],'B-Dur':[58,-2],'a-Moll':[57,0],'d-Moll':[62,-1],'e-Moll':[64,1],'g-Moll':[55,-2]},ton=w(tonarten),moll=/Moll/.test(ton),[g,vz]=T[ton],L=moll?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],p=s=>g+12*Math.floor(s/7)+L[(s%7+7)%7];
+  let s=w([0,2,4]);const st=[s];let gleich=0;
+  while(st.length<anz){const rest=anz-st.length;let l=[];for(let d=-sprung;d<=sprung;d++){const n=s+d;if(n<0||n>oben||!d&&(gleich||stufe<3))continue;if(rest===1&&stufe<4&&![0,2,4].includes(n%7))continue;if(st.length>1&&n===st.at(-2)&&z()<.6)continue;l.push(...Array(Math.abs(d)===1?4:Math.abs(d)===2?3:2).fill(n))}
+    if(!l.length)l=[s?s-1:1];const n=w(l);gleich=n===s;s=n;st.push(s)}
+  const noten=st.map(x=>({p:p(x),d:1}));if(stufe===8){const i=1+Math.floor(z()*(anz-3)),r=noten[i+1].p-noten[i-1].p;if(st[i]!==st[i+1]){const q=noten[i+1].p+(r>0?-1:1);if(q!==noten[i-1].p&&Math.abs(q-noten[i-1].p)<=12)noten[i].p=q}}
+  if(stufe>=7)for(let i=0;i+1<anz-1;i+=2)if(z()<.4)noten[i].d=noten[i+1].d=.5;noten.at(-1).d=2;
+  return{ton,moll,tonP:g%12,vz,grund:g,noten,bpm:stufe<4?72:84,klang:moll?[g,g+3,g+7]:[g,g+4,g+7]};
+}
+
+/* Rhythmus und Lautstärke auswerten. l: getroffene Töne [{dt (ms, minus = zu früh), m (Takt), h ('r'/'l'), v (0–1)}],
+   viertel: ms je Viertel, dynamik: gedruckte Angaben [{m,wert,text}]. Eine gleichbleibende Verschiebung (Technik, Gewohnheit) wird herausgerechnet. */
+export function auswertung(l,viertel=600,dynamik=[],nr=m=>m+1){
+  const mitte=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?n%2?s[n>>1]:(s[n/2-1]+s[n/2])/2:0},mw=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,takte=new Map();
+  for(const x of l){if(!takte.has(x.m))takte.set(x.m,[]);takte.get(x.m).push(x)}
+  const t=l.filter(x=>x.dt!=null),mi=t.length?mitte(t.map(x=>x.dt)):0,tol=Math.max(40,viertel*.06),reihe=[...takte].sort((a,b)=>a[0]-b[0]).map(([m,x])=>{const d=x.filter(y=>y.dt!=null).map(y=>y.dt-mi),v=h=>mw(x.filter(y=>y.h===h&&y.v!=null).map(y=>y.v));return{m,n:x.length,dt:d.length?mw(d):null,r:v('r'),l:v('l'),v:mw(x.map(y=>y.v))}});
+  const bereiche=(ok)=>{const b=[];for(const x of reihe){const a=ok(x);if(!a)continue;const e=b.at(-1);if(e&&e.a===a&&x.m===e.bis+1){e.bis=x.m;e.w.push(x)}else b.push({a,von:x.m,bis:x.m,w:[x]})}return b},ort=b=>b.von===b.bis?`Takt ${nr(b.von)}`:`Takt ${nr(b.von)} bis ${nr(b.bis)}`;
+  const rhythmus=[],laut=[],treff=t.length?Math.round(100*t.filter(x=>Math.abs(x.dt-mi)<=tol).length/t.length):null;
+  if(t.length>=8){
+    const b=bereiche(x=>x.dt==null||x.n<2?0:x.dt<-tol*.8?-1:x.dt>tol*.8?1:0).sort((x,y)=>Math.max(...y.w.map(k=>Math.abs(k.dt)))-Math.max(...x.w.map(k=>Math.abs(k.dt)))).slice(0,3).sort((x,y)=>x.von-y.von);
+    for(const x of b)rhythmus.push({takt:[x.von,x.bis],text:`${ort(x)}: Du ${x.a<0?'eilst':'schleppst'}, im Schnitt ${Math.round(Math.abs(mw(x.w.map(k=>k.dt)))/10)*10} ms zu ${x.a<0?'früh':'spät'}.`});
+    if(!b.length)rhythmus.push({text:treff>=85?'Du bleibst sehr gleichmäßig im Takt.':'Keine Stelle eilt oder schleppt deutlich, aber einzelne Töne schwanken noch.'});
+    if(Math.abs(mi)>=60&&Math.abs(mi)<=200)rhythmus.push({text:`Insgesamt spielst du etwa ${Math.round(Math.abs(mi)/10)*10} ms ${mi<0?'vor':'nach'} dem Schlag. Das kann auch an der Bluetooth-Verbindung liegen.`});
+  }
+  const vs=l.map(x=>x.v).filter(v=>v!=null),schwank=vs.length?Math.sqrt(mw(vs.map(v=>(v-mw(vs))**2))):0;
+  if(vs.length>=8&&schwank>.004){
+    const R=mw(l.filter(x=>x.h==='r').map(x=>x.v)),L=mw(l.filter(x=>x.h==='l').map(x=>x.v));
+    if(R!=null&&L!=null)laut.push({text:L>R+.02?'Deine linke Hand ist lauter als die rechte. Nimm die Begleitung zurück, damit die Melodie trägt.':R-L<.05?'Beide Hände sind etwa gleich laut. Die Melodie darf noch etwas mehr herauskommen.':'Die rechte Hand ist lauter als die linke. So kommt die Melodie gut heraus.'});
+    const d=[...dynamik].sort((a,b)=>a.m-b.m);let vor=null;for(let i=0;i<d.length;i++){const bis=d[i+1]?.m??1e9,w=reihe.filter(x=>x.m>=d[i].m&&x.m<bis).map(x=>x.v);if(!w.length)continue;const v=mitte(w);if(vor&&vor.wert!==d[i].wert){const auf=d[i].wert>vor.wert;if(auf?v<vor.v+.02:v>vor.v-.02)laut.push({takt:[d[i].m,d[i].m],text:`Ab Takt ${nr(d[i].m)} steht ${d[i].text}. Du wirst dort noch nicht ${auf?'lauter':'leiser'}.`})}vor={v,wert:d[i].wert}}
+    const aus=reihe.map((x,i)=>{const u=reihe.slice(Math.max(0,i-2),i+3).filter(y=>y!==x&&!d.some(k=>k.m>Math.min(x.m,y.m)&&k.m<=Math.max(x.m,y.m))).map(y=>y.v);return{x,d:u.length>1?x.v-mitte(u):0}}).filter(k=>Math.abs(k.d)>.12).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,2).sort((a,b)=>a.x.m-b.x.m);
+    for(const k of aus)laut.push({takt:[k.x.m,k.x.m],text:`Takt ${nr(k.x.m)} ist deutlich ${k.d>0?'lauter':'leiser'} als die Takte daneben.`});
+  }else if(vs.length>=8)laut.push({text:'Alle Töne kamen gleich laut an. Die Lautstärke lässt sich nur mit einem verbundenen Klavier messen.'});
+  return{takte:reihe,mitte:mi,toleranz:tol,treff,rhythmus,laut,genug:t.length>=8};
+}

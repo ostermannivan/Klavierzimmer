@@ -8,4 +8,4 @@ Bluetooth-Klaviere verbindet die App im MIDIWeb Browser über `window.midiweb.op
 
 `lesen/umsetzen.js` macht aus MIDI-Dateien, Videos mit farbigen Balken und Klavieraufnahmen Noten: Töne finden, Schläge und Taktart schätzen, MusicXML schreiben. Für Aufnahmen wird [Basic Pitch](https://github.com/spotify/basic-pitch-ts) von Spotify mit TensorFlow.js benutzt (beide Apache-2.0, `lesen/ton.js` und `lesen/ton/`).
 
-`lesen/ueben.js` enthält die Reihenfolge der Takte bei Wiederholungen, die Fingersatz-Vorschläge und die Zeilen fürs Blattspiel.
+`lesen/ueben.js` enthält die Reihenfolge der Takte bei Wiederholungen, die Fingersatz-Vorschläge, die leichteren Griffe, die Akkordsymbole, die Zeilen fürs Blattspiel und fürs Gehörtraining sowie die Auswertung von Rhythmus und Lautstärke.
