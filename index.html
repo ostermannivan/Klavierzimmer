@@ -89,6 +89,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 #plan .ring svg,.liste svg.haken{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #plan .ring.da{background:var(--ok);color:#fff}:root[data-dunkel] #plan .ring.da{color:#000}
 #plan b,.liste b{display:block;font-weight:600}#plan span span,.liste small{color:var(--mut);font-size:15px}#plan .punkt>span:nth-child(2){flex:1}#plan .min{color:var(--mut);white-space:nowrap}
+.serien{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-top:18px}
+.serien button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;text-align:left;border-radius:16px;font-weight:400;white-space:normal;line-height:1.2}.serien .ic{width:26px;height:26px;color:var(--mut)}.serien .an .ic{color:var(--prix)}.serien b{display:block;font-size:19px;font-weight:680}.serien small{color:var(--mut);font-size:14px}
+#dserie .gross{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}#dserie .gross div{background:var(--fl);border-radius:20px;padding:16px 18px}#dserie .gross b{display:block;font-size:44px;line-height:1.05;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#dserie .gross small{color:var(--mut);font-size:15px}#dserie .gross .ic{float:right;color:var(--prix);width:28px;height:28px}
+#dserie .etappe{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden;margin:10px 0 18px}#dserie .etappe i{display:block;height:100%;background:var(--zeiger);border-radius:4px}#rtext{margin:0}
+#rkal{background:var(--fl);border-radius:20px;padding:10px 16px 16px}#rkal .kopfz{display:flex;align-items:center;justify-content:space-between}#rkal .kopfz button{background:transparent}#rkal .kopfz button:disabled{opacity:.3}#rgitter{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;justify-items:center;text-align:center;font-variant-numeric:tabular-nums}
+#rgitter span{font-size:13px;color:var(--mut)}#rgitter i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:var(--mut)}#rgitter .da{background:color-mix(in srgb,var(--zeiger) 26%,var(--fl));color:var(--ink);font-weight:600}#rgitter .voll{background:var(--pri);color:var(--prit);font-weight:650}#rgitter .ruhe{box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--ink) 26%,transparent)}#rgitter .jetzt{outline:2px solid var(--prix);outline-offset:2px}#rgitter .spaeter{opacity:.45}
+.rleg{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 18px;color:var(--mut);font-size:14px}.rleg span{display:flex;align-items:center;gap:7px}.rleg i{width:14px;height:14px;border-radius:50%}
+#daumenk{margin-bottom:18px}#daumenk>p{margin:4px 0 14px;color:var(--mut)}#daumenk h3{color:var(--ink)!important;font-size:19px!important;margin-top:14px!important}#dtasten{height:112px;border-radius:0 0 10px 10px;overflow:hidden;max-width:560px;pointer-events:none}#dtasten i,#dtasten b{font-size:17px;font-weight:700}#dtasten .daum{background:var(--akz);color:var(--akzt);box-shadow:none}#dtasten .fing{color:#1c1c1e}#dtasten b.fing{color:#fff}
+#dstand{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0;color:var(--mut)}#dstand span{display:flex;align-items:center;gap:9px}#dstand .dran{color:var(--ink);font-weight:600}
 #sihinweis{display:flex;align-items:center;gap:16px;flex-wrap:wrap}#sihinweis p{flex:1 1 300px;margin:0}
 .reihe{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 0 18px}
 .titelz{display:flex;align-items:center;gap:12px}.titelz h1{flex:1}
@@ -311,7 +320,7 @@ dialog p{margin:8px 0}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-heute" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.600" fill="currentColor" stroke="none"/></symbol><symbol id="i-noten" viewBox="0 0 24 24"><path d="M9 17.500V6l11-2.500V15"/><ellipse cx="6.300" cy="17.600" rx="2.800" ry="2.300"/><ellipse cx="17.300" cy="15.100" rx="2.800" ry="2.300"/></symbol><symbol id="i-ziel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-tasten" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M9 13v6.500M15 13v6.500"/><path d="M7.500 5h3v8h-3zM13.500 5h3v8h-3z" fill="currentColor" stroke="none"/></symbol><symbol id="i-ohr" viewBox="0 0 24 24"><path d="M7 9a5.500 5.500 0 0111 0c0 4-3.500 4.800-3.800 7.800C14 19 12.800 20.500 11 20.500S8 19.300 7.800 18"/><path d="M10 9.500a2.500 2.500 0 015 0c0 1.800-2.200 2-2.200 3.800"/></symbol><symbol id="i-zahnrad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/><circle cx="12" cy="12" r="6.600"/></symbol><symbol id="i-regler" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h9M19 17h1"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="12" r="2.200"/><circle cx="16" cy="17" r="2.200"/></symbol><symbol id="i-ansicht" viewBox="0 0 24 24"><path d="M3 17.500L7.200 6h.6L12 17.500M4.500 13.700h6"/><path d="M20.500 11.500v6"/><circle cx="17.600" cy="14.600" r="2.900"/></symbol><symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2 2 0 013 0l.5.500a2 2 0 010 3L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-links" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-rechts" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-runter" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol><symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol><symbol id="i-schleife" viewBox="0 0 24 24"><path d="M17 3.500l3 3-3 3M20 6.500H8a4.500 4.500 0 00-4.500 4.500v1M7 20.500l-3-3 3-3M4 17.500h12a4.500 4.500 0 004.500-4.500v-1"/></symbol><symbol id="i-auswendig" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 6.300A9.500 9.500 0 0112 6c5.500 0 9 6 9 6a16 16 0 01-2.800 3.300M6.300 8.200A15 15 0 003 12s3.500 6 9 6a9 9 0 003.200-.6M10 10.200a2.700 2.700 0 003.800 3.700"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.500 12.500V6.200a1.400 1.400 0 012.800 0V11M10.300 10.500V4.700a1.400 1.400 0 012.800 0V11M13.100 10.500V5.700a1.400 1.400 0 012.800 0V12M15.900 11V8.500a1.400 1.400 0 012.800 0V14.500a6.300 6.300 0 01-6.300 6.300c-3 0-4.300-1.300-5.700-3.700L4.500 13.300a1.400 1.400 0 012.300-1.500l1.500 1.700"/></symbol><symbol id="i-finger" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10.300 9.500l2-1.300v7.800"/></symbol><symbol id="i-tonart" viewBox="0 0 24 24"><path d="M8 19V5M4.500 8.500L8 5l3.500 3.500M16 5v14M12.500 15.500L16 19l3.500-3.500"/></symbol><symbol id="i-wdh" viewBox="0 0 24 24"><path d="M19 4v16M15 4v16"/><circle cx="10" cy="9.500" r="1.300" fill="currentColor"/><circle cx="10" cy="14.500" r="1.300" fill="currentColor"/></symbol><symbol id="i-metronom" viewBox="0 0 24 24"><path d="M8.500 3.500h7L19 20.500H5zM12 15.500L18.500 6M6.300 15.500h11.400"/></symbol><symbol id="i-schneller" viewBox="0 0 24 24"><path d="M4 15a8 8 0 1116 0M12 15l4-5"/><path d="M4 19h16"/></symbol><symbol id="i-zahl" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.500 9h16M3.500 15h16"/></symbol><symbol id="i-welle" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.600v.1"/></symbol><symbol id="i-pruefen" viewBox="0 0 24 24"><path d="M6 3h8l4 4v6M14 3v4h4M6 3v18h6"/><path d="M14 18l2 2 4-4.500"/></symbol><symbol id="i-name" viewBox="0 0 24 24"><path d="M7 18L11.500 6h1L17 18M8.600 14h6.800"/></symbol><symbol id="i-akkord" viewBox="0 0 24 24"><ellipse cx="9" cy="17" rx="3" ry="2.300"/><ellipse cx="9" cy="12" rx="3" ry="2.300"/><ellipse cx="9" cy="7" rx="3" ry="2.300"/><path d="M12 17V3.500M16 8h5M16 12h5"/></symbol><symbol id="i-balken" viewBox="0 0 24 24"><path d="M4 19h16M6.500 15v1M12 10v6M17.500 6v10"/></symbol><symbol id="i-licht" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M8.500 14.500A6 6 0 1115.500 14.500c-.7.600-1 1.500-1 2.500h-5c0-1-.3-1.900-1-2.500z"/></symbol><symbol id="i-voll" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-farbe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17" /><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></symbol><symbol id="i-sichern" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3"/></symbol><symbol id="i-laut" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12 3c.6 3.200 5.500 5.400 5.500 10.300A5.600 5.600 0 0112 19.500a5.600 5.600 0 01-5.500-6.200c0-2 1-3.400 2-4.500.4 1.300 1 2 1.900 2.300C10 8 10.500 5 12 3z"/></symbol><symbol id="i-woche" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M8.200 12.300l2.700 2.700 5-5.500"/></symbol><symbol id="i-heute" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.600" fill="currentColor" stroke="none"/></symbol><symbol id="i-noten" viewBox="0 0 24 24"><path d="M9 17.500V6l11-2.500V15"/><ellipse cx="6.300" cy="17.600" rx="2.800" ry="2.300"/><ellipse cx="17.300" cy="15.100" rx="2.800" ry="2.300"/></symbol><symbol id="i-ziel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-tasten" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M9 13v6.500M15 13v6.500"/><path d="M7.500 5h3v8h-3zM13.500 5h3v8h-3z" fill="currentColor" stroke="none"/></symbol><symbol id="i-ohr" viewBox="0 0 24 24"><path d="M7 9a5.500 5.500 0 0111 0c0 4-3.500 4.800-3.800 7.800C14 19 12.800 20.500 11 20.500S8 19.300 7.800 18"/><path d="M10 9.500a2.500 2.500 0 015 0c0 1.800-2.200 2-2.200 3.800"/></symbol><symbol id="i-zahnrad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/><circle cx="12" cy="12" r="6.600"/></symbol><symbol id="i-regler" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h9M19 17h1"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="12" r="2.200"/><circle cx="16" cy="17" r="2.200"/></symbol><symbol id="i-ansicht" viewBox="0 0 24 24"><path d="M3 17.500L7.200 6h.6L12 17.500M4.500 13.700h6"/><path d="M20.500 11.500v6"/><circle cx="17.600" cy="14.600" r="2.900"/></symbol><symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2 2 0 013 0l.5.500a2 2 0 010 3L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-links" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-rechts" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-runter" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol><symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol><symbol id="i-schleife" viewBox="0 0 24 24"><path d="M17 3.500l3 3-3 3M20 6.500H8a4.500 4.500 0 00-4.500 4.500v1M7 20.500l-3-3 3-3M4 17.500h12a4.500 4.500 0 004.500-4.500v-1"/></symbol><symbol id="i-auswendig" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 6.300A9.500 9.500 0 0112 6c5.500 0 9 6 9 6a16 16 0 01-2.800 3.300M6.300 8.200A15 15 0 003 12s3.500 6 9 6a9 9 0 003.200-.6M10 10.200a2.700 2.700 0 003.800 3.700"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.500 12.500V6.200a1.400 1.400 0 012.800 0V11M10.300 10.500V4.700a1.400 1.400 0 012.800 0V11M13.100 10.500V5.700a1.400 1.400 0 012.800 0V12M15.900 11V8.500a1.400 1.400 0 012.800 0V14.500a6.300 6.300 0 01-6.300 6.300c-3 0-4.300-1.300-5.700-3.700L4.500 13.300a1.400 1.400 0 012.300-1.500l1.500 1.700"/></symbol><symbol id="i-finger" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10.300 9.500l2-1.300v7.800"/></symbol><symbol id="i-tonart" viewBox="0 0 24 24"><path d="M8 19V5M4.500 8.500L8 5l3.500 3.500M16 5v14M12.500 15.500L16 19l3.500-3.500"/></symbol><symbol id="i-wdh" viewBox="0 0 24 24"><path d="M19 4v16M15 4v16"/><circle cx="10" cy="9.500" r="1.300" fill="currentColor"/><circle cx="10" cy="14.500" r="1.300" fill="currentColor"/></symbol><symbol id="i-metronom" viewBox="0 0 24 24"><path d="M8.500 3.500h7L19 20.500H5zM12 15.500L18.500 6M6.300 15.500h11.400"/></symbol><symbol id="i-schneller" viewBox="0 0 24 24"><path d="M4 15a8 8 0 1116 0M12 15l4-5"/><path d="M4 19h16"/></symbol><symbol id="i-zahl" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.500 9h16M3.500 15h16"/></symbol><symbol id="i-welle" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.600v.1"/></symbol><symbol id="i-pruefen" viewBox="0 0 24 24"><path d="M6 3h8l4 4v6M14 3v4h4M6 3v18h6"/><path d="M14 18l2 2 4-4.500"/></symbol><symbol id="i-name" viewBox="0 0 24 24"><path d="M7 18L11.500 6h1L17 18M8.600 14h6.800"/></symbol><symbol id="i-akkord" viewBox="0 0 24 24"><ellipse cx="9" cy="17" rx="3" ry="2.300"/><ellipse cx="9" cy="12" rx="3" ry="2.300"/><ellipse cx="9" cy="7" rx="3" ry="2.300"/><path d="M12 17V3.500M16 8h5M16 12h5"/></symbol><symbol id="i-balken" viewBox="0 0 24 24"><path d="M4 19h16M6.500 15v1M12 10v6M17.500 6v10"/></symbol><symbol id="i-licht" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M8.500 14.500A6 6 0 1115.500 14.500c-.7.600-1 1.500-1 2.500h-5c0-1-.3-1.900-1-2.500z"/></symbol><symbol id="i-voll" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-farbe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17" /><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></symbol><symbol id="i-sichern" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3"/></symbol><symbol id="i-laut" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/></symbol></defs></svg>
 <section id="tor" hidden><img src="symbol-512.png" alt=""><h2>Klavierzimmer</h2><p id="tortext"></p><a id="torlink">In MIDIWeb öffnen</a><button id="torweiter">Hier ohne Klavier weiter</button></section>
 <script>
 { // Safari kann kein MIDI: dort nur weiterleiten. Vom Home-Bildschirm aus geht es ohne Umweg in den MIDIWeb Browser.
@@ -335,7 +344,7 @@ dialog p{margin:8px 0}
   <div id="auftrag" class="tafel" hidden><div><span id="auftragtext" role="status"></span><div class="balken"><i></i></div></div><button id="abbruch">Abbrechen</button></div>
   <section data-tab="heute"><p class="datum" id="datum"></p><h1>Heute</h1>
     <div class="held tafel" id="held"></div>
-    <div class="zwei"><div class="tafel" id="plan"></div><div class="woche tafel"><h2 id="wochentitel"></h2><p id="wochentext"></p><div id="tage"></div></div></div>
+    <div class="zwei"><div class="tafel" id="plan"></div><div class="woche tafel"><h2 id="wochentitel"></h2><p id="wochentext"></p><div id="tage"></div><div class="serien"><button id="stagk"></button><button id="swochek"></button></div></div></div>
     <div class="tafel" id="sihinweis" hidden><p>Deine Stücke, Notizen und Aufnahmen liegen nur auf diesem iPad. <span id="sialt"></span></p><button id="sijetzt">Jetzt sichern</button></div></section>
   <section data-tab="stuecke" hidden><div class="titelz"><h1>Stücke</h1><button id="einlesen" class="haupt">Hinzufügen</button></div>
     <div class="reihe"><input type="search" id="suche" placeholder="Titel oder Komponist" aria-label="Stücke suchen">
@@ -344,6 +353,8 @@ dialog p{margin:8px 0}
     <div id="ordner" role="group" aria-label="Ordner" hidden></div>
     <div id="karten"></div></section>
   <section data-tab="technik" id="technik" hidden><h1>Technik</h1>
+    <div class="tafel" id="daumenk"><div class="reihe"><h2>Daumen-Schule</h2><div class="stufe" role="group" aria-label="Stufe">Stufe<button data-b="-1" aria-label="Leichter">−</button><output id="dstufe"></output><button data-b="1" aria-label="Schwerer">+</button></div></div>
+      <h3 id="duebung"></h3><p id="dtipp"></p><div class="klav" id="dtasten" aria-hidden="true"></div><div id="dstand"></div><button class="haupt" id="dlos">Üben</button></div>
     <div class="tafel" id="tonk"><div class="reihe"><h2 id="tontitel"></h2><div class="seg" id="wmoll" role="group" aria-label="Tongeschlecht"><button data-v="Dur">Dur</button><button data-v="Moll">Moll</button></div></div>
       <div id="toene" class="klav" role="group" aria-label="Grundton wählen"></div>
       <div class="reihe"><div class="knoepfe"><div class="seg" id="wart" role="group" aria-label="Übung"><button data-v="leiter">Tonleiter</button><button data-v="drei">Dreiklang</button></div>
@@ -367,7 +378,7 @@ dialog p{margin:8px 0}
 <header>
   <button id="zurueck" class="symb" aria-label="Zur Startseite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-links"/></svg></button><button id="bib" aria-haspopup="dialog"><span id="bibt">Stück wählen</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-runter"/></svg></button>
   <span class="weit"></span>
-  <button id="stpille" class="pille" hidden></button><button id="apille" class="pille" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-auswendig"/></svg><span></span></button><button id="planweiter" class="pille" hidden></button>
+  <button id="stpille" class="pille" hidden></button><button id="kpille" class="pille" hidden></button><button id="apille" class="pille" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-auswendig"/></svg><span></span></button><button id="planweiter" class="pille" hidden></button>
   <button id="midi" aria-label="Klavier verbinden"><span id="miditext">Klavier verbinden</span></button>
   <div class="seg" id="ansicht" role="group" aria-label="Darstellung"><button data-v="noten">Noten</button><button data-v="fallend">Fallend</button></div>
   <div class="seg" id="groesse" role="group" aria-label="Notengröße"><button id="kleiner" aria-label="Noten kleiner, mehr Takte pro Zeile">−</button><button id="normal" aria-label="Zurück auf 100 Prozent">100 %</button><button id="groesser" aria-label="Noten größer, weniger Takte pro Zeile">+</button></div>
@@ -416,7 +427,7 @@ dialog p{margin:8px 0}
   <div class="lkopf"><label class="lschalter"><h2>Leichtere Griffe</h2><input type="checkbox" id="gan"></label><p id="gtext" role="status"></p><button class="haupt" data-leistezu>Fertig</button></div>
   <div class="lreihe" id="gwerte"><div class="lfeld"><span>Ich greife höchstens eine</span><div class="seg" id="gweit" role="group" aria-label="Größter Griff"><button data-v="7">Quinte</button><button data-v="9">Sexte</button><button data-v="11">Septime</button><button data-v="12">Oktave</button></div></div>
     <div class="lfeld"><span>Zu weite Töne</span><div class="seg" id="gart" role="group" aria-label="Zu weite Töne"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Nacheinander</button></div></div>
-    <label class="lschalter" id="gteilz"><span id="gteilt"></span><input type="checkbox" id="gteil"></label><label class="lschalter" id="gfigz"><span>Auch Arpeggios</span><input type="checkbox" id="gfig"></label><label class="lschalter"><span>Bei neuen Stücken gleich so</span><input type="checkbox" id="gauto"></label></div>
+    <label class="lschalter" id="gteilz"><span id="gteilt"></span><input type="checkbox" id="gteil"></label><label class="lschalter" id="gfigz"><span>Auch Arpeggios</span><input type="checkbox" id="gfig"></label><label class="lschalter"><span>Bei neuen Stücken gleich so</span><input type="checkbox" id="gauto"></label><button id="gecht" hidden></button></div>
   <div class="lreihe" id="geinzeln"><div class="lblatt"><button class="symb" id="gzurueck" aria-label="Voriger Griff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><output id="gzahl"></output><button class="symb" id="gvor" aria-label="Nächster Griff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div id="gstelle" role="status"></div><button id="ghoeren">Vergleich anhören</button><div class="seg" id="gdieser" role="group" aria-label="Nur dieser Griff"><button data-v="auto">Anpassen</button><button data-v="weg">Weglassen</button><button data-v="arpeggio">Nacheinander</button><button data-v="orig">Original</button></div></div></section>
 <section id="fingerleiste" class="leiste einst" aria-label="Fingersatz"><div class="lkopf"><h2>Fingersatz</h2><p>Ein berechneter Vorschlag. Gedruckte Zahlen bleiben stehen.</p><button class="haupt" data-leistezu>Fertig</button></div>
@@ -462,9 +473,16 @@ dialog p{margin:8px 0}
   <div id="erkopf"><div id="ering"></div><div style="flex:1"><div id="estreifen"></div><p id="etext"></p></div></div>
   <div class="seg teile" id="eteile" role="group" aria-label="Auswertung"><button data-v="ueber">Überblick</button><button data-v="rhythmus">Rhythmus</button><button data-v="laut">Lautstärke</button></div>
   <div id="eueber"><div id="eplatz"></div></div><div id="eausw" hidden></div>
-  <div class="fuss"><button id="eraus">Zur Übersicht</button><button id="eneu">Neue Zeile</button><button id="egriff" class="rein">Leichtere Griffe</button><button id="ebehalten">Aufnahme behalten</button><button id="enochmal">Nochmal spielen</button><button id="eschwer">Schwierige Stelle üben</button><button id="eplan"></button></div></dialog>
-<dialog id="dziel"><div class="dk"><h2>Geschafft!</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="ztext"></p><div class="gruppe" id="zliste"></div>
+  <div class="fuss"><button id="eraus">Zur Übersicht</button><button id="eneu">Neue Zeile</button><button id="eecht"></button><button id="egriff" class="rein">Leichtere Griffe</button><button id="ebehalten">Aufnahme behalten</button><button id="enochmal">Nochmal spielen</button><button id="eschwer">Schwierige Stelle üben</button><button id="eplan"></button></div></dialog>
+<dialog id="dziel"><div class="dk"><h2 id="ztitel">Geschafft!</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="ztext"></p><div class="gruppe" id="zliste"></div>
   <div class="fuss"><button id="zraus">Zur Übersicht</button><button id="znochmal">Nochmal dieselbe Stelle</button><button id="zplan" class="haupt">Weiter im Übeplan</button></div></dialog>
+<dialog id="dserie"><div class="dk"><h2>Deine Streak</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>
+  <div class="gross"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flamme"/></svg><b id="rtag"></b><small id="rtagt"></small></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-woche"/></svg><b id="rwoche"></b><small id="rwochet"></small></div></div>
+  <p id="rtext"></p><div class="etappe"><i id="retappe"></i></div>
+  <div id="rkal"><div class="kopfz"><button class="symb" id="rzur" aria-label="Voriger Monat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-links"/></svg></button><b id="rmonat"></b><button class="symb" id="rvor" aria-label="Nächster Monat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button></div><div id="rgitter"></div></div>
+  <div class="rleg"><span><i style="background:var(--pri)"></i>Tagesziel geschafft</span><span><i style="background:color-mix(in srgb,var(--zeiger) 32%,var(--fl))"></i>geübt</span><span><i style="box-shadow:inset 0 0 0 1.500px var(--mut)"></i>Ruhetag</span></div>
+  <div class="gruppe"><div class="zeile umbruch"><span>Eine Woche zählt ab</span><div class="seg" id="rwt" role="group" aria-label="Übetage pro Woche"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="7">7</button></div><span>Übetagen</span></div>
+    <label class="zeile"><span>Ein Ruhetag pro Woche ist erlaubt<br><small class="leise">Er zählt nicht mit, beendet die Streak aber auch nicht.</small></span><input type="checkbox" id="rruhe"></label></div><p id="rges" class="leise"></p></dialog>
 <div id="lager" hidden><div id="spieler" role="group" aria-label="Aufnahme abspielen"><canvas id="rolle" aria-hidden="true"></canvas>
   <div id="spreg"><output id="spjetzt">0:00</output><input type="range" id="spzeit" min="0" max="1000" value="0" aria-label="Stelle in der Aufnahme"><output id="spganz">0:00</output></div>
   <div id="spknopf"><div id="spmitte">
@@ -504,7 +522,7 @@ dialog p{margin:8px 0}
 {
 const $=i=>document.getElementById(i), jetzt=()=>performance.now();
 const NAMEN=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
-const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,runden:3,zusammen:'locker',ansicht:'noten',akkorde:false,punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1'};
+const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,runden:3,zusammen:'locker',ansicht:'noten',akkorde:false,punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1',wochentage:3,ruhetag:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem('kz-einst')||'{}'))}catch{}
 if(!S.v5){S.v5=true;S.welt='apfel'} // neues Aussehen einmalig als Standard
 if(S.welt==='ultra')S.welt='apfel';
@@ -798,7 +816,7 @@ function griffText(){
   const e=E().griff,l=griffListe(),ds=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
   $('gan').checked=!!e;$('gwerte').hidden=!e;ds('gweit',e?.max??S.griffMax);ds('gart',e?e.art==='brechen'?'auto':e.art:S.griffArt);$('gauto').checked=S.griffAuto;$('gfigz').hidden=!e||!griffe.some(g=>g.figur);$('gfig').checked=e?.figuren!==false;
   const s=E().schleife;$('gteilz').hidden=!e||!s&&e.von==null;$('gteil').checked=e?.von!=null;const v=e?.von!=null?[e.von,e.bis]:s;if(v)$('gteilt').textContent=v[0]===v[1]?`Nur Takt ${takte[v[0]].n}`:`Nur Takt ${takte[v[0]].n}–${takte[v[1]].n}`;
-  $('geinzeln').hidden=!l.length;const okt=griffe.filter(g=>g.weit>=12&&!g.figur).length,n=l.filter(g=>griffArt(e,g)!=='orig').length;
+  const ec=echtReif()[0];$('gecht').hidden=!ec;if(ec)$('gecht').textContent=`Takt ${takte[ec.t].n} mit echten Noten versuchen`;$('geinzeln').hidden=!l.length;const okt=griffe.filter(g=>g.weit>=12&&!g.figur).length,n=l.filter(g=>griffArt(e,g)!=='orig').length;
   $('gtext').textContent=!e?`Du siehst das Original.${okt?` ${okt===1?'Ein Griff ist':okt+' Griffe sind'} so weit wie eine Oktave oder weiter.`:''}`:l.length?`${n===1?'1 Stelle ist':n+' Stellen sind'} jetzt leichter und in den Noten farbig. Das Original bleibt gespeichert.`:'In diesem Stück ist kein Griff weiter. Hier ändert sich nichts.';
   if(!l.length)return;griffNr=Math.max(0,Math.min(l.length-1,griffNr));const g=l[griffNr],w=g.wahl,a=griffArt(e,g),na=x=>x.map(n=>n.name).join('–');
   const jetztN=g.figur?'':w&&a!=='orig'?w.arpeggio?na(g.noten)+' nacheinander':[...g.noten.filter(n=>w.bleibt.some(b=>b.id===n.id)).map(n=>[n.p,n.name]),...w.um.map(u=>[u.p,g.noten.find(n=>n.id===u.n.id).name])].sort((a,b)=>a[0]-b[0]).map((x,_,l)=>l.length>1||g.noten.filter(n=>n.name===x[1]).length<2?x[1]:`nur das ${g.hand==='l'?'tiefe':'hohe'} ${x[1]}`).join('–')+(w.hin.length?`, ${w.hin.map(h=>g.noten.find(n=>n.id===h.id).name).join('–')} spielt die ${g.hand==='l'?'rechte':'linke'} Hand`:''):na(g.noten)+' wie gedruckt';
@@ -925,17 +943,17 @@ function rundeFertig(){
   if(lauf.art!=='vor')t=`Runde ${runde}: ${quote} % richtig`+(schlimm?`. Am meisten hakt Takt ${takte[schlimm[0]].n}.`:'. Fehlerfrei!');
   if(E().schleife){
     if(lauf.art==='mit'&&S.steigern&&quote>=90){E().bpm=Math.min(240,Math.round(E().bpm*1.05)+0);t+=` Neues Tempo: ${E().bpm}.`;zeigeStand()}
-    if(stellenRunde(quote)||zielRunde(quote))return;if(stellen&&lauf.art!=='vor')t+=stellen.sauber?' Noch eine saubere Runde.':'';else if(rein.n)t+=S.runden-rein.n===1?' Noch eine saubere Runde.':` Noch ${S.runden-rein.n} saubere Runden.`;t+=am;
+    if(kursRunde(quote)||stellenRunde(quote)||zielRunde(quote))return;if(stellen&&lauf.art!=='vor')t+=stellen.sauber?' Noch eine saubere Runde.':'';else if(rein.n)t+=S.runden-rein.n===1?' Noch eine saubere Runde.':` Noch ${S.runden-rein.n} saubere Runden.`;t+=am;
     if(t)meldung(t,am?5000:3500);runde++;zeigerAuf(startQ());lauf.warte=setTimeout(()=>lauf&&beginne(0),lauf.art==='warten'?450:60);erwartet=null;zeigeTasten();
   }else{stopp();letzt={q:-1,k:0};zeigerAuf(startQ());if(art!=='vor'&&ges)ergebnis(quote,schlimm,am)}
 }
 
 /* Wann ist eine Schleife geschafft? Nach genug sauberen Runden hintereinander, Fehler setzen die Zählung zurück */
 let rein={key:'',n:0};
-function zielStand(){const e=E(),s=e.schleife,key=s?[stueck.id,s,e.hand,e.modus,S.steigern?'':e.bpm].join('|'):'';if(rein.key!==key)rein={key,n:0};
+function zielStand(){const e=E(),s=kursDa()&&kurs.passt()?null:e.schleife,key=s?[stueck.id,s,e.hand,e.modus,S.steigern?'':e.bpm].join('|'):'';if(rein.key!==key)rein={key,n:0};
   const z=$('spunkte'),an=!!s&&!stellen&&S.runden>0&&e.modus!=='vor';z.hidden=!an;if(!an)return;z.innerHTML=S.runden>5?`${rein.n}/${S.runden}`:Array.from({length:S.runden},(_,i)=>`<i class="${i<rein.n?'da':''}"></i>`).join('');z.title=`${rein.n} von ${S.runden} sauberen Runden`}
 function zielRunde(quote){
-  const e=E(),a=e.ausw;if(lauf.art==='vor'||stellen||!S.runden||a&&a.auto!==false&&!auswBereich().every(i=>a.weg.includes(i))||S.steigern&&lauf.art==='mit'&&e.bpm<stueck.grund)return false;
+  const e=E(),a=e.ausw;if(lauf.art==='vor'||stellen||kursDa()&&kurs.passt()||!S.runden||a&&a.auto!==false&&!auswBereich().every(i=>a.weg.includes(i))||S.steigern&&lauf.art==='mit'&&e.bpm<stueck.grund)return false;
   zielStand();rein.n=quote>=95?rein.n+1:0;zielStand();if(rein.n<S.runden)return false;
   const n=rein.n;stopp();rein.n=0;zielStand();letzt={q:-1,k:0};stelleAuf(startQ());zielFenster(n);return true}
 function zielFenster(n){
@@ -945,9 +963,8 @@ function zielFenster(n){
   if(zweiHaende&&e.hand!=='b')tu('Mit beiden Händen',los({hand:'b',modus:'warten'}));
   if(b+1<takte.length){const y=Math.min(takte.length-1,b+l);tu(`Weiter mit ${nr(b+1,y)}`,los({schleife:[b+1,y],modus:'warten'}))}
   const liegt=(stueck.stellen||[]).some(s=>s.h===e.hand&&s.a<=b&&s.b>=a);if(!istTechnik(stueck.id)&&!liegt)tu('Morgen noch einmal vorlegen',()=>{neueStelle(a,Math.min(b,a+7),e.hand,inTagen(1));merkeStueck();meldung('Morgen findest du die Stelle unter „Schwere Stellen“.',4000)});
-  $('ztext').textContent=`${nr(a,b)}: ${n} saubere Runden hintereinander. Das reicht. Morgen kurz auffrischen bringt mehr, als es jetzt noch öfter zu wiederholen.${liegt?' Die Stelle liegt dafür schon unter „Schwere Stellen“.':''}`;
-  $('zliste').innerHTML='';for(const[t,f]of reihe){const k=document.createElement('button');k.className='breit';k.textContent=t;k.onclick=()=>{$('dziel').close();f()};$('zliste').append(k)}$('zliste').hidden=!reihe.length;
-  $('zplan').hidden=$('planweiter').hidden;zeig($('dziel'))}
+  const echt=echtReif().find(x=>x.t>=a&&x.t<=b);if(echt)reihe.unshift([`Takt ${takte[echt.t].n} mit den echten Noten`,()=>echtProbe(echt)]);
+  zielZeig('Geschafft!',`${nr(a,b)}: ${n} saubere Runden hintereinander. Das reicht. Morgen kurz auffrischen bringt mehr, als es jetzt noch öfter zu wiederholen.${liegt?' Die Stelle liegt dafür schon unter „Schwere Stellen“.':''}`,reihe,'Nochmal dieselbe Stelle')}
 $('zraus').onclick=()=>{$('dziel').close();$('zurueck').click()};$('znochmal').onclick=()=>{$('dziel').close();setTimeout(start,60)};$('zplan').onclick=()=>{$('dziel').close();setTimeout(()=>$('planweiter').click(),60)};
 
 /* Warten */
@@ -1094,6 +1111,29 @@ function stellenRunde(quote){ // zwei saubere Runden am Stück, dann ist die Ste
 $('mstelle').onclick=()=>{menueZu();stelleMerken()};
 function stelleMerken(){const s=E().schleife,i=Math.max(0,takte.findLastIndex(x=>x.q<=aktQ+1e-3)),[a,b]=s||[i,i];const x=neueStelle(a,Math.min(b,a+7),E().hand,heute());merkeStueck();meldung(`${taktVon(stueck,x)} liegt jetzt bei den schweren Stellen.`)}
 
+/* ---------- Zurück zum Original: Sitzt eine vereinfachte Stelle, bietet die App Takt für Takt wieder die echten Noten an ---------- */
+const leichteTakte=()=>{const e=E()?.griff,m=new Map();if(e&&!pr)for(const g of betroffen(e))if(griffArt(e,g)!=='orig'){const k=g.hand+g.takt;m.has(k)||m.set(k,{k,h:g.hand,t:g.takt,l:[]});m.get(k).l.push(g)}return m};
+function merkeLeicht(){const m=leichteTakte();if(!m.size)return;const z=stueck.leicht||={}; // zählt saubere Durchgänge je vereinfachtem Takt und Hand
+  for(const[k,x]of m){if(E().hand!=='b'&&E().hand!==x.h)continue;const g=lauf.gutTakt.get(x.t)||0,f=lauf.proTakt.get(x.t)||0;if(!g&&!f)continue;const y=z[k]||={n:0};y.n=f?Math.max(0,y.n-1):y.n+1}}
+// Gleiche Takte kommen zusammen zurück: gleiche Hand, gleiche weite Töne an gleicher Stelle im Takt
+function echtReif(){
+  const m=new Map(),z=stueck.leicht||{};for(const x of leichteTakte().values()){const k=x.h+x.l.map(g=>(g.q-takte[x.t].q).toFixed(2)+':'+g.noten.map(n=>n.p)).join(' ');m.has(k)||m.set(k,[]);m.get(k).push(x)}
+  return[...m.values()].filter(l=>(E().hand==='b'||E().hand===l[0].h)&&l.reduce((s,x)=>s+(z[x.k]?.n||0),0)>=3&&l.some(x=>z[x.k]?.n>=2)&&l.every(x=>!z[x.k]?.ab||z[x.k].ab<=heute())).map(l=>({...l[0],alle:l,w:Math.max(...l[0].l.map(g=>g.weit))})).sort((a,b)=>a.w-b.w||a.t-b.t)}
+async function echtNoten(x,orig){const e={...E().griff?.einzeln};for(const g of x.alle.flatMap(y=>y.l))if(orig)e[g.k]='orig';else delete e[g.k];await setzeGriff({einzeln:e})}
+async function echtProbe(x){
+  stopp();const e=E(),alt={schleife:e.schleife,hand:e.hand,modus:e.modus,bpm:e.bpm},id=stueck.id,nr=takte[x.t].n,gleich=x.alle.length-1;await echtNoten(x,true);let gut=0,mal=0;
+  const zurueck=()=>{Object.assign(E(),alt);kursEnde();blass();lagen();letzteZeile=-1;stelleAuf(startQ());merkeStueck();zeigeStand()};
+  const leichter=async()=>{stopp();for(const y of x.alle)(stueck.leicht||={})[y.k]={n:0,ab:inTagen(2)};zurueck();await echtNoten(x,false);meldung(`Takt ${nr} ist wieder einfacher. In zwei Tagen fragt die App noch einmal.`,4500)};
+  kurs={art:'echt',id,passt:()=>E().schleife?.[0]===x.t&&E().schleife[1]===x.t,schild:()=>`<span>Echte Noten</span>${punkte2(gut)}<b>Wieder einfacher</b>`,tippen:leichter,
+    runde(quote){mal++;gut=quote>=95?gut+1:0;kursPille();
+      if(gut>=2){const b=stueck.stand?.b;for(const y of x.alle){delete stueck.leicht?.[y.k];if(b?.[y.t]>.7)b[y.t]=.7}stopp();zurueck();const nx=echtReif()[0],rest=leichteTakte().size;
+        zielZeig(`Takt ${nr} wie im Original`,(gleich?`${gleich===1?'Ein gleicher Takt ist':gleich+' gleiche Takte sind'} auch wieder original. `:'')+(rest?`${rest===1?'Ein Takt ist':rest+' Takte sind'} noch vereinfacht.`:'Damit spielst du das ganze Stück mit den echten Noten.'),nx?[[`Auch Takt ${takte[nx.t].n} mit den echten Noten`,()=>echtProbe(nx)]]:[],'Weiter üben');return true}
+      if(mal>=4&&!gut){mal=0;stopp();zielZeig('Noch etwas früh?',`Takt ${nr} hakt mit den echten Noten noch. Du kannst ihn wieder einfacher machen, dann fragt die App in zwei Tagen noch einmal.`,[['Wieder einfacher machen',leichter]],'Weiter versuchen');return true}
+      return false}};
+  kursLos({schleife:[x.t,x.t],hand:zweiHaende?x.h:'b',modus:'warten',bpm:Math.max(20,Math.round(stueck.grund*.6))},`Takt ${nr}, ${HAND[x.h]}: Jetzt mit den echten Noten${gleich?`, danach gilt es auch für ${gleich===1?'einen gleichen Takt':gleich+' gleiche Takte'}`:''}.`)}
+$('eecht').onclick=()=>{const x=echtReif()[0];$('derg').close();if(x)setTimeout(()=>echtProbe(x),60)};
+$('gecht').onclick=()=>{const x=echtReif()[0];leisteZu();if(x)echtProbe(x)};
+
 /* ---------- Bedienung ---------- */
 function merkeStueck(){if(stueck&&!pr)return sichere(stueck)}
 function zeigeStand(){
@@ -1149,7 +1189,7 @@ let breite=0,bT;new ResizeObserver(()=>{const w=$('blatt').clientWidth;if(w!==br
 
 /* Auswahl als Reihe von Knöpfen: Auf dem iPad klappt so keine Systemliste über die App */
 const knopfwahl=(id,feld,tu)=>{const stand=()=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(S[feld])));$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[feld]=typeof S[feld]==='number'?+b.dataset.v:b.dataset.v;merke();stand();tu?.()};stand()};
-knopfwahl('ziel','ziel');
+knopfwahl('ziel','ziel');knopfwahl('rwt','wochentage',()=>serieZeig());$('rruhe').checked=S.ruhetag;$('rruhe').onchange=e=>{S.ruhetag=e.target.checked;merke();serieZeig()};
 $('mpruefen').onclick=()=>{menueZu();pruefen()};
 $('akkorde').checked=S.akkorde;$('akkorde').onchange=async e=>{S.akkorde=e.target.checked;merke();if(stueck)await neuLaden()};
 for(const k of['metro','steigern','hilfe','punkte','namen','voll']){$(k).checked=S[k];$(k).onchange=e=>{S[k]=e.target.checked;merke();zeigeTasten();darstellung();if(stueck){lagen();ebene()}}}
@@ -1194,12 +1234,12 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if
 /* ---------- Lernstand ---------- */
 const heute=(v=0)=>{const d=new Date();d.setDate(d.getDate()-v);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let tage={};try{tage=JSON.parse(localStorage.getItem('kz-tage')||'{}')}catch{}
-function uebezeit(ms){if(ms<2000)return;planZeit(ms/1000);tage[heute()]=(tage[heute()]||0)+ms/1000;try{localStorage.setItem('kz-tage',JSON.stringify(tage))}catch{}}
+function uebezeit(ms){if(ms<2000)return;planZeit(ms/1000);const vor=tage[heute()]||0;tage[heute()]=vor+ms/1000;try{localStorage.setItem('kz-tage',JSON.stringify(tage))}catch{}if(vor<60&&tage[heute()]>=60)serieJubel()}
 // Pro Hand und Takt ein Wert von 0 bis 1, die letzte Runde zählt am meisten
 function werte(){
   if(!lauf||lauf.art==='vor'||!stueck||lauf.gewertet||!lauf.gutTakt)return;lauf.gewertet=true;
   if(!lauf.gutTakt.size&&!lauf.proTakt.size)return;
-  merkeStellen();const h=E().hand,st=stueck.stand||={},b=st[h]||={};
+  merkeStellen();merkeLeicht();const h=E().hand,st=stueck.stand||={},b=st[h]||={};
   for(const t of new Set([...lauf.gutTakt.keys(),...lauf.proTakt.keys()])){const g=lauf.gutTakt.get(t)||0,f=lauf.proTakt.get(t)||0;if(g+f<1)continue;const w=g/(g+f);b[t]=b[t]==null?w:b[t]*.4+w*.6}
   lauf.gutTakt=new Map();
 }
@@ -1223,13 +1263,40 @@ const schild=o=>{const m=!o.komponist&&!istTechnik(o.id)&&/^(.{3,40}?) [-–] (.
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let filter='alle',imHeim=true,suche='',tab='heute';
 const istTechnik=id=>/^(technik|blatt)-/.test(id),istBlattId=id=>id.startsWith('blatt-'),istBlatt=()=>!!stueck&&istBlattId(stueck.id),lieder=async()=>(await alle()).filter(o=>!istTechnik(o.id));
-function serie(){ // Wochen in Folge, in denen geübt wurde
-  const d=new Date();d.setHours(12);d.setDate(d.getDate()-(d.getDay()+6)%7);const tag=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
-  const woche=()=>{let s=0;const x=new Date(d);for(let i=0;i<7;i++){s+=tage[tag(x)]||0;x.setDate(x.getDate()+1)}return s>=60};
-  let n=woche()?1:0;for(;;){d.setDate(d.getDate()-7);if(!woche())return n;n++}
+/* Streak: Tage und Wochen hintereinander. Ein Tag zählt ab einer Minute, eine Woche ab der gewählten Zahl von Übetagen */
+const ETAPPEN=[3,7,14,21,30,50,75,100,150,200,250,300,365];
+function serien(){
+  const da=Object.keys(tage).filter(k=>tage[k]>=60).sort(),r={tag:0,tagMax:0,woche:0,wocheMax:0,ruhe:new Set(),dieseWoche:0,heute:(tage[heute()]||0)>=60};if(!da.length)return r;
+  const d=new Date(da[0]+'T12:00'),ende=heute(),kurz=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  d.setDate(d.getDate()-(d.getDay()+6)%7);let offen=null; // offen: ein Ruhetag, der erst zählt, wenn danach wieder geübt wurde
+  for(;;){
+    let n=0,frei=S.ruhetag;
+    for(let i=0;i<7;i++){const k=kurz(d);d.setDate(d.getDate()+1);if(k>ende)continue;
+      if((tage[k]||0)>=60){if(!r.tag)frei=S.ruhetag;n++;r.tag++;r.tagMax=Math.max(r.tagMax,r.tag);if(offen){r.ruhe.add(offen);offen=null}}
+      else if(k!==ende){if(r.tag&&frei&&!offen){frei=false;offen=k}else{r.tag=0;offen=null}}}
+    const laeuft=kurz(d)>ende;if(n>=S.wochentage){r.woche++;r.wocheMax=Math.max(r.wocheMax,r.woche)}else if(!laeuft)r.woche=0;
+    if(laeuft){r.dieseWoche=n;return r}}
 }
+const mz=(n,e,m)=>`${n} ${n===1?e:m}`;
+function serieKarte(){const s=serien(),k=(id,z,n,t,an)=>{$(id).innerHTML=ic(z)+`<span><b>${n}</b><small>${t}</small></span>`;$(id).classList.toggle('an',an)};
+  k('stagk','flamme',mz(s.tag,'Tag','Tage'),s.tag&&!s.heute?'Heute noch offen':'Streak',s.heute);k('swochek','woche',mz(s.woche,'Woche','Wochen'),s.dieseWoche>=S.wochentage?'Diese Woche geschafft':`Diese Woche ${s.dieseWoche} von ${S.wochentage} Tagen`,s.dieseWoche>=S.wochentage)}
+let rMonat=0;
+function serieZeig(){
+  const s=serien(),ziel=ETAPPEN.find(x=>x>s.tag)||(Math.floor(s.tag/100)+1)*100,vor=ETAPPEN.findLast(x=>x<=s.tag)||0;
+  $('rtag').textContent=s.tag;$('rtagt').innerHTML=`${s.tag===1?'Tag':'Tage'} in Folge<br>Rekord: ${s.tagMax}`;$('rwoche').textContent=s.woche;$('rwochet').innerHTML=`${s.woche===1?'Woche':'Wochen'} in Folge<br>Rekord: ${s.wocheMax}`;
+  const fehlt=S.wochentage-s.dieseWoche;$('rtext').textContent=(s.heute?'Heute hast du schon geübt. ':s.tag?`Übe heute mindestens eine Minute, dann sind es ${s.tag+1} Tage. `:'Übe heute mindestens eine Minute, dann beginnt deine Streak. ')+`Noch ${mz(ziel-s.tag,'Tag','Tage')} bis zur Etappe ${ziel}. `+(fehlt>0?`Für diese Woche fehlen noch ${mz(fehlt,'Übetag','Übetage')}.`:'Diese Woche ist geschafft.');
+  $('retappe').style.width=Math.max(3,100*(s.tag-vor)/(ziel-vor))+'%';
+  const h=new Date(),m=new Date(h.getFullYear(),h.getMonth()+rMonat,1,12),n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),tk_=heute(),vorne=(m.getDay()+6)%7,pre=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-';
+  $('rmonat').textContent=m.toLocaleDateString('de-DE',{month:'long',year:'numeric'});$('rvor').disabled=rMonat>=0;$('rzur').disabled=!Object.keys(tage).some(k=>k<pre+'01');
+  $('rgitter').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map(t=>`<span>${t}</span>`).join('')+'<i></i>'.repeat(vorne)+Array.from({length:n},(_,i)=>{const k=pre+String(i+1).padStart(2,'0'),x=tage[k]||0,c=x>=S.ziel*60?'voll':x>=60?'da':s.ruhe.has(k)?'ruhe':k>tk_?'spaeter':'';return`<i class="${c}${k===tk_?' jetzt':''}" title="${Math.round(x/60)} Minuten">${i+1}</i>`}).join('');
+  const alleT=Object.values(tage).filter(x=>x>=60),min=Math.round(alleT.reduce((a,b)=>a+b,0)/60);$('rges').textContent=alleT.length?`Insgesamt ${min>=120?mz(Math.floor(min/60),'Stunde','Stunden'):mz(min,'Minute','Minuten')} an ${mz(alleT.length,'Tag','Tagen')} geübt.`:'';
+}
+for(const k of['stagk','swochek'])$(k).onclick=()=>{rMonat=0;serieZeig();zeig($('dserie'))};
+$('rzur').onclick=()=>{rMonat--;serieZeig()};$('rvor').onclick=()=>{rMonat++;serieZeig()};$('dserie').addEventListener('close',()=>{if(imHeim)serieKarte()});
+function serieJubel(){const s=serien(),et=ETAPPEN.includes(s.tag),w=s.dieseWoche===S.wochentage; // einmal am Tag, sobald der Tag zählt
+  setTimeout(()=>meldung((et?`${s.tag} Tage in Folge! Das ist eine neue Etappe.`:s.tag>1?`Tag ${s.tag} deiner Streak.`:'Der erste Tag deiner Streak.')+(w?` Und die Woche ist geschafft, ${mz(s.woche,'Woche','Wochen')} in Folge.`:''),5000),900)}
 async function zeigeHeim(){
-  stopp();stellenEnde();menueZu();schleifeZu();leisteZu();andockZu();taktungZu();imHeim=true;$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;
+  stopp();stellenEnde();menueZu();schleifeZu();leisteZu();andockZu();taktungZu();imHeim=true;kursEnde();$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;
   const vorher=stueck;let neuGeladen=false;for(const o of await alle())if(!o.anzahl){try{await ladeStueck(o);o.bild&&await sichere(o);neuGeladen=true}catch{}}
   if(neuGeladen&&vorher)await ladeStueck(vorher);
   const l=(await lieder()).sort((a,b)=>(b.zuletzt||b.neu||0)-(a.zuletzt||a.neu||0)),w=l.find(o=>o.id===stueck?.id)||l[0];
@@ -1237,11 +1304,11 @@ async function zeigeHeim(){
   document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
   $('datum').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
   $('held').innerHTML=`<div><h2>${esc(schild(w).titel)}</h2>${streifen(w)}<p>${schild(w).komponist?esc(schild(w).komponist)+'<br>':''}${w.stand?.b?`${n} von ${z} Takten sitzen mit beiden Händen.`:'Noch nicht mit beiden Händen gespielt.'}</p><div class="knoepfe"><button id="weiterueben" class="haupt">${w.zuletzt?'Weiter üben':'Loslegen'}</button>${schwer?'<button id="schwer">Schwierige Stelle</button>':''}</div></div><div class="bild">${w.bild?`<img alt="" src="${w.bild}">`:''}</div>`;
-  blattText();hoerText();zeigeStellen(l);zeigePlan(l,w);const eigene=l.filter(o=>!o.id.startsWith('beispiel')).length,seit=S.sicher?Math.floor((Date.now()-S.sicher)/864e5):null;
+  blattText();daumenText();hoerText();zeigeStellen(l);zeigePlan(l,w);const eigene=l.filter(o=>!o.id.startsWith('beispiel')).length,seit=S.sicher?Math.floor((Date.now()-S.sicher)/864e5):null;
   $('sihinweis').hidden=!eigene||(seit!=null&&seit<14);$('sialt').textContent=seit==null?'Es gibt noch keine Sicherung.':`Die letzte Sicherung ist ${seit} Tage alt.`;
   $('weiterueben').onclick=()=>oeffne(w);if(schwer)$('schwer').onclick=async()=>{if(await oeffne(w))uebeSchwierige()};
   const min=v=>Math.round((tage[heute(v)]||0)/60),wt=(new Date().getDay()+6)%7,summe=Array.from({length:wt+1},(_,i)=>min(i)).reduce((a,b)=>a+b,0),hm=min(0);
-  $('wochentitel').textContent=`${summe} ${summe===1?'Minute':'Minuten'} diese Woche`;const sr=serie();$('wochentext').textContent=(hm>=S.ziel?`Heute ${hm} Minuten. Dein Tagesziel ist geschafft.`:`Heute ${hm} von ${S.ziel} Minuten.`)+(sr>1?` ${sr} Wochen in Folge geübt.`:'');
+  $('wochentitel').textContent=`${summe} ${summe===1?'Minute':'Minuten'} diese Woche`;serieKarte();$('wochentext').textContent=hm>=S.ziel?`Heute ${hm} Minuten. Dein Tagesziel ist geschafft.`:`Heute ${hm} von ${S.ziel} Minuten.`;
   const mx=Math.max(S.ziel,...Array.from({length:wt+1},(_,i)=>min(i)));
   $('tage').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map((t,i)=>{const m=i<=wt?min(wt-i):0;return`<div class="${i===wt?'heute':''}"><i class="${m?'':'leer'}" style="height:${m/mx*72}%" title="${m} Minuten"></i>${t}</div>`}).join('');
   $('filter').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===filter));
@@ -1274,7 +1341,7 @@ function stueckMenue(o,ueben){
     await loesche(o.id);await loesche('bilder-'+o.id);d.close();if(stueck?.id===o.id){stueck=null;await ladeStueck((await lieder())[0])}zeigeHeim()};
   zeig(d);
 }
-async function oeffne(o,inStellen){if(!inStellen)stellenEnde();hoer=null;try{if(stueck?.id!==o.id)await ladeStueck(o);imHeim=false;$('heim').hidden=true;document.body.classList.remove('pruefen');planKnopf();stellenKnopf();neuSatz();zeigeStand();return true}catch(e){meldung(e.message||'Die Datei ließ sich nicht öffnen.',6000);return false}}
+async function oeffne(o,inStellen){if(!inStellen)stellenEnde();kursEnde();hoer=null;try{if(stueck?.id!==o.id)await ladeStueck(o);imHeim=false;$('heim').hidden=true;document.body.classList.remove('pruefen');planKnopf();stellenKnopf();neuSatz();zeigeStand();return true}catch(e){meldung(e.message||'Die Datei ließ sich nicht öffnen.',6000);return false}}
 
 /* ---------- Einlesen: PDF und Foto ---------- */
 let auftrag=null;
@@ -1372,12 +1439,12 @@ $('sidatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 let plan=null,planNr=null;try{plan=JSON.parse(localStorage.getItem('kz-plan'))}catch{}
 const planMerke=()=>{try{localStorage.setItem('kz-plan',JSON.stringify(plan))}catch{}},planDa=x=>x.s>=x.min*60-5;
 function bauePlan(l,w){
-  const z=S.ziel,a=Math.max(1,Math.round(z*.15)),bl=Ueb?Math.max(1,Math.round(z*.13)):0,c=Math.max(1,Math.round(z*.25)),kann=l.filter(o=>o.status==='kann'&&o.id!==w.id).at(-1);
-  plan={tag:heute(),ziel:z,v:2,p:[{art:'leiter',ton:w.ton||'C-Dur',min:a,s:0},...(bl?[{art:'blatt',min:bl,s:0}]:[]),{art:'stelle',id:w.id,min:Math.max(1,z-a-c-bl),s:0},{art:'ganz',id:(kann||w).id,kann:!!kann,min:c,s:0}]};planMerke()}
+  const z=S.ziel,dm=daumen().fertig?0:2,a=dm&&daumen().stufe<6?0:Math.max(1,Math.round(z*.15)),bl=Ueb?Math.max(1,Math.round(z*.13)):0,c=Math.max(1,Math.round(z*.25)),kann=l.filter(o=>o.status==='kann'&&o.id!==w.id).at(-1);
+  plan={tag:heute(),ziel:z,v:3,p:[...(dm?[{art:'daumen',min:dm,s:0}]:[]),...(a?[{art:'leiter',ton:w.ton||'C-Dur',min:a,s:0}]:[]),...(bl?[{art:'blatt',min:bl,s:0}]:[]),{art:'stelle',id:w.id,min:Math.max(1,z-a-c-bl-dm),s:0},{art:'ganz',id:(kann||w).id,kann:!!kann,min:c,s:0}]};planMerke()}
 function zeigePlan(l,w){
   if(plan?.tag!==heute()||(plan.ziel!==S.ziel&&!plan.p.some(x=>x.s))||plan.p.some(x=>x.id&&!l.some(o=>o.id===x.id)))bauePlan(l,w);
-  if(plan.v!==2&&Ueb){plan.v=2;plan.p.splice(1,0,{art:'blatt',min:Math.max(1,Math.round(S.ziel*.13)),s:0});planMerke()}
-  const na=x=>{if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id);return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(schild(o).titel),x.art==='stelle'?faellige(l).length?`${faellige(l).length===1?'Eine schwere Stelle wartet':faellige(l).length+' schwere Stellen warten'}`:(o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
+  if(plan.v!==3){if(plan.p.some(x=>x.s)){plan.v=3;plan.p.splice(0,plan.p[0].art==='leiter'&&!plan.p[0].s?1:0,{art:'daumen',min:2,s:0});planMerke()}else bauePlan(l,w)}
+  const na=x=>{if(x.art==='daumen')return[`Daumen-Schule, Stufe ${daumen().stufe}`,DAUMEN[daumen().stufe-1].t];if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id);return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(schild(o).titel),x.art==='stelle'?faellige(l).length?`${faellige(l).length===1?'Eine schwere Stelle wartet':faellige(l).length+' schwere Stellen warten'}`:(o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
   const n=plan.p.findIndex(x=>!planDa(x)),sum=plan.p.reduce((s,x)=>s+x.min,0);
   $('plan').innerHTML=`<div class="kopfz"><h2>Übeplan, ${sum} Minuten</h2>${n<0?'':`<button class="haupt" data-i="${n}">${plan.p.some(x=>x.s)?'Weiter':'Starten'}</button>`}</div>`+plan.p.map((x,i)=>{const[a,b]=na(x),d=planDa(x);return`<button class="punkt" data-i="${i}"><span class="ring${d?' da':''}" style="--q:${Math.min(100,x.s/x.min/.6)}%">${d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>':''}</span><span><b>${a}</b><span>${b}</span></span><span class="min">${d?'geschafft':x.min+' Min.'}</span></button>`}).join('');
 }
@@ -1386,7 +1453,8 @@ async function planLos(i){
   const x=plan.p[i];let ok=true;stopp();
   const f=x.art==='stelle'?faellige(await lieder()):[];
   if(f.length){ok=await stellenLos(f);if(ok){planNr=i;planKnopf()}return}
-  if(x.art==='leiter')ok=await uebeTechnik(x.ton,'leiter',S.wokt);
+  if(x.art==='daumen')ok=await daumenLos();
+  else if(x.art==='leiter')ok=await uebeTechnik(x.ton,'leiter',S.wokt);
   else if(x.art==='blatt')ok=await blattLos(!!(blatt().tag===heute()&&blatt().gewertet));
   else{ok=await oeffne((stueck?.id===x.id?stueck:await tx1(x.id)));if(!ok)return;
     if(x.art==='stelle'){const s=schwierigeStelle(),st=stueck.stand?.[E().hand]||{};let a=takte.findIndex((_,k)=>st[k]==null);if(a<0)a=0;E().schleife=s||[a,Math.min(takte.length-1,a+3)];E().modus='warten';E().bpm=Math.max(20,Math.round(stueck.grund*.7))}
@@ -1612,15 +1680,72 @@ function technikXml(ton,art,okt){
   const stufen=moll?[0,2,3,5,7,8,11]:[0,2,4,5,7,9,11],tonNr=(k,o)=>{const o7=Math.floor(k/7),s=k%7,b=i0+s,st=BU[b%7],ok=o+o7+Math.floor(b/7);return{st,ok,al:HT[i0]+a0+stufen[s]-HT[b%7]-12*Math.floor(b/7)}};
   const auf=art==='drei'?(okt===1?[0,2,4,7]:[0,2,4,7,9,11,14]):Array.from({length:7*okt+1},(_,k)=>k),folge=[...auf,...auf.slice(0,-1).reverse()];
   // Länge: Tonleiter 1 Oktave und Dreiklang in Vierteln, 2 Oktaven Tonleiter in Achteln; der letzte Ton füllt den Takt
-  const kurz=art==='leiter'&&okt===2?1:2,voll=8,summe=(folge.length-1)*kurz,rest=voll-summe%voll,WERT={1:'eighth',2:'quarter',4:'half',8:'whole'};
-  const vzTon=st=>vz>0&&'FCGDAEB'.indexOf(st)<vz?1:vz<0&&'BEADGCF'.indexOf(st)<-vz?-1:0,ZEICHEN={'-2':'flat-flat','-1':'flat',0:'natural',1:'sharp',2:'double-sharp'};
-  const reihe=(o,fing,staff)=>{const takt=[];let t=0;const zul={};
-    folge.forEach((k,i)=>{const d=i===folge.length-1?rest:kurz,n=Math.floor(t/voll),x=tonNr(k,o),sch=n+x.st+x.ok,war=zul[sch]??vzTon(x.st),akz=war!==x.al?`<accidental>${ZEICHEN[x.al]}</accidental>`:'';zul[sch]=x.al;
-      const f=art==='leiter'?(k===7*okt&&okt===1&&staff===1?fing[14]:fing[k]):'',b=kurz===1&&d===1?`<beam number="1">${t%4===0?'begin':t%4===3?'end':'continue'}</beam>`:'';
-      (takt[n]||=[]).push(`<note><pitch><step>${x.st}</step>${x.al?`<alter>${x.al}</alter>`:''}<octave>${x.ok}</octave></pitch><duration>${d}</duration><voice>${staff===1?1:5}</voice><type>${WERT[d]}</type>${akz}<staff>${staff}</staff>${b}${f?`<notations><technical><fingering placement="${staff===1?'above':'below'}">${f}</fingering></technical></notations>`:''}</note>`);t+=d});return takt};
-  const R=reihe(lage,fr,1),L=reihe(lage-1,fl,2);
-  return `<?xml version="1.0" encoding="UTF-8"?><score-partwise version="4.0"><part-list><score-part id="P1"><part-name></part-name></score-part></part-list><part id="P1">${R.map((r,i)=>`<measure number="${i+1}">${i?'':`<attributes><divisions>2</divisions><key><fifths>${vz}</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><direction><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>80</per-minute></metronome></direction-type><sound tempo="80"/></direction>`}${r.join('')}<backup><duration>8</duration></backup>${L[i].join('')}</measure>`).join('')}</part></score-partwise>`;
+  const kurz=art==='leiter'&&okt===2?1:2,rest=8-(folge.length-1)*kurz%8;
+  const reihe=(o,fing,rechts)=>folge.map((k,i)=>({...tonNr(k,o),d:i===folge.length-1?rest:kurz,f:art==='leiter'?(k===7*okt&&okt===1&&rechts?fing[14]:fing[k]):''}));
+  return technikBlatt(vz,reihe(lage,fr,true),reihe(lage-1,fl,false),80);
 }
+function technikBlatt(vz,rechts,links,bpm){ // Töne {st,ok,al,d,f}: Stufe, Oktave, Vorzeichen, Dauer in Achteln, Finger. Vier-Viertel-Takt
+  const voll=8,WERT={1:'eighth',2:'quarter',4:'half',8:'whole'},ZEICHEN={'-2':'flat-flat','-1':'flat',0:'natural',1:'sharp',2:'double-sharp'};
+  const reihe=(l,staff)=>{const takt=[],zul={};let t=0;
+    for(const x of l){const n=Math.floor(t/voll),sch=n+x.st+x.ok,akz=(zul[sch]??vzTon(vz,x.st))!==x.al?`<accidental>${ZEICHEN[x.al]}</accidental>`:'';zul[sch]=x.al;
+      const b=x.d===1?`<beam number="1">${t%4===0?'begin':t%4===3?'end':'continue'}</beam>`:'';
+      (takt[n]||=[]).push(`<note><pitch><step>${x.st}</step>${x.al?`<alter>${x.al}</alter>`:''}<octave>${x.ok}</octave></pitch><duration>${x.d}</duration><voice>${staff===1?1:5}</voice><type>${WERT[x.d]}</type>${akz}<staff>${staff}</staff>${b}${x.f?`<notations><technical><fingering placement="${staff===1?'above':'below'}">${x.f}</fingering></technical></notations>`:''}</note>`);t+=x.d}return takt};
+  const R=reihe(rechts,1),L=reihe(links,2);
+  return `<?xml version="1.0" encoding="UTF-8"?><score-partwise version="4.0"><part-list><score-part id="P1"><part-name></part-name></score-part></part-list><part id="P1">${R.map((r,i)=>`<measure number="${i+1}">${i?'':`<attributes><divisions>2</divisions><key><fifths>${vz}</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><direction><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm}"/></direction>`}${r.join('')}<backup><duration>8</duration></backup>${L[i].join('')}</measure>`).join('')}</part></score-partwise>`;
+}
+const vzTon=(vz,st)=>vz>0&&'FCGDAEB'.indexOf(st)<vz?1:vz<0&&'BEADGCF'.indexOf(st)<-vz?-1:0;
+
+/* ---------- Kurse: kleine Schritte, die von selbst weiterführen. art: daumen, weg oder echt ---------- */
+let kurs=null;
+const kursDa=()=>!!kurs&&!!stueck&&kurs.id===stueck.id,kursEnde=()=>{kurs=null;kursPille()};
+const punkte2=(n,z=2)=>`<span class="fach">${Array.from({length:z},(_,i)=>`<i class="${i<n?'da':''}"></i>`).join('')}</span>`;
+function kursPille(){const b=$('kpille');b.hidden=!kursDa()||imHeim;if(b.hidden)return;b.innerHTML=kurs.schild();zielStand()}
+$('kpille').onclick=()=>kurs?.tippen?.();
+function kursRunde(quote){if(!kursDa()||lauf.art==='vor'||!kurs.passt())return false;return kurs.runde(quote)}
+function kursLos(neu,text){ // nächsten Schritt einstellen und nach kurzer Pause weiterspielen
+  Object.assign(E(),neu);blass();verstecke();lagen();letzteZeile=-1;letzt={q:-1,k:0};stelleAuf(startQ());merkeStueck();zeigeStand();kursPille();if(!text)return;
+  meldung(text,2600);const k=kurs;clearTimeout(k.uhr);k.uhr=setTimeout(()=>{if(kurs===k&&!lauf&&!imHeim&&!document.querySelector('dialog[open]'))start()},1800)}
+function zielZeig(titel,text,reihe,nochmal){ // Fenster nach einem geschafften Schritt
+  $('ztitel').textContent=titel;$('ztext').textContent=text;$('zliste').innerHTML='';
+  for(const[t,f]of reihe){const k=document.createElement('button');k.className='breit';k.textContent=t;k.onclick=()=>{$('dziel').close();f()};$('zliste').append(k)}
+  $('zliste').hidden=!reihe.length;$('znochmal').textContent=nochmal;$('zplan').hidden=$('planweiter').hidden;zeig($('dziel'))}
+
+/* ---------- Daumen-Schule: Untersetzen in kleinen Schritten ---------- */
+// s und f: Stufen und Finger der rechten Hand. Die linke spielt gespiegelt nach unten, also mit denselben Fingern, außer ls und lf sagen etwas anderes
+const DAUMEN=[
+  {t:'Der Daumen taucht unter dem Zeigefinger durch',h:'Schieb den Daumen schon unter die Hand, während der Zeigefinger noch spielt.',s:[0,1,2,1,0,1,2,1,0],f:'121212121'},
+  {t:'Der Daumen taucht unter dem Mittelfinger durch',h:'Die Hand wandert ruhig weiter, der Ellenbogen bleibt locker und klappt nicht nach außen.',s:[0,1,2,3,2,1,0],f:'1231321',mal:2},
+  {t:'Der Daumen taucht unter dem Ringfinger durch',h:'Der Weg ist etwas weiter. Lass den Daumen früh los und führe ihn gleich mit.',s:[0,1,2,3,4,3,2,1,0],f:'123414321'},
+  {t:'Nach dem Daumen geht es sofort weiter',h:'Nach dem Untersetzen liegt die Hand neu. Der Zeigefinger ist gleich bereit.',s:[0,1,2,3,4,3,2,1,0],f:'123121321'},
+  {t:'Eine ganze Oktave am Stück',h:'Man soll nicht hören, wo der Daumen untersetzt. Spiel alle Töne gleich laut.',s:[0,1,2,3,4,5,6,7,6,5,4,3,2,1,0],f:'123123454321321'},
+  {t:'Dreiklang mit Untersetzen',h:'Hier ist der Weg weit. Die Hand rückt nach, der Daumen muss sich nicht strecken.',s:[0,2,4,7,4,2,0],f:'1231321',ls:[0,3,5,7,5,3,0],lf:'1241421',mal:2},
+  {t:'Dreiklang, der weiterläuft',h:'Wie in vielen Begleitungen: Nach dem Daumen folgt gleich der nächste Ton.',s:[0,2,4,7,9,7,4,2,0],f:'123121321',ls:[0,3,5,7,10,7,5,3,0],lf:'124121421'},
+  {t:'Arpeggio über zwei Oktaven',h:'Beide Hände laufen jetzt in dieselbe Richtung. Erst langsam, dann fließend.',s:[0,2,4,7,9,11,14,11,9,7,4,2,0],f:'1231235321321',ls:[0,2,4,7,9,11,14,11,9,7,4,2,0],lf:'5421421241245',moll:true,d:1,mal:2}];
+const DHAND={r:'Rechts',l:'Links',b:'Zusammen'},daumen=()=>S.daumen||={stufe:1,r:0,l:0,b:0};
+const daumenLage=n=>{if(DAUMEN[n-1].moll)return['A',0,3,1];const t=new Date().getDay()%3;return[['C',0,4,3],['G',1,4,3],['D',2,4,3]][t]}; // jeden Tag eine andere Lage
+function daumenToene(n,links){
+  const u=DAUMEN[n-1],[g,vz,or,ol]=daumenLage(n),BU='CDEFGAB',i0=BU.indexOf(g),s=links&&u.ls||u.s,f=links&&u.lf||u.f,um=links&&!u.moll?-1:1,d=u.d||2,o=links?ol:or;
+  const eine=s.map((k,i)=>{const b=i0+k*um,st=BU[(b%7+7)%7];return{st,ok:o+Math.floor(b/7),al:vzTon(vz,st),d:i<s.length-1?d:8-(s.length-1)*d%8,f:f[i]}});
+  return Array.from({length:u.mal||1},()=>eine).flat()}
+function daumenText(){
+  const d=daumen(),u=DAUMEN[d.stufe-1],l=daumenToene(d.stufe,false).slice(0,u.s.indexOf(Math.max(...u.s))+1),nr=x=>12*(x.ok+1)+[0,2,4,5,7,9,11]['CDEFGAB'.indexOf(x.st)]+x.al;
+  $('dstufe').textContent=d.stufe;$('daumenk').querySelectorAll('[data-b]').forEach(k=>k.disabled=k.dataset.b<0?d.stufe<=1:d.stufe>=DAUMEN.length);$('duebung').textContent=u.t;$('dtipp').textContent=u.h;
+  klaviatur($('dtasten'),nr(l[0]),nr(l.at(-1))+(SCHW.includes((nr(l.at(-1))+1)%12)?2:1));$('dtasten').querySelectorAll('[data-p]').forEach(e=>{e.textContent='';const x=l.find(y=>nr(y)===+e.dataset.p);if(x){e.textContent=x.f;e.className=x.f==='1'?'daum':'fing'}});
+  const dran=['r','l','b'].find(h=>d[h]<2);$('dstand').innerHTML=['r','l','b'].map(h=>`<span class="${h===dran?'dran':''}">${DHAND[h]} ${punkte2(d[h])}</span>`).join('');
+}
+$('daumenk').onclick=e=>{const v=+e.target.dataset.b;if(v){S.daumen={stufe:Math.max(1,Math.min(DAUMEN.length,daumen().stufe+v)),r:0,l:0,b:0};merke();daumenText()}};
+async function daumenLos(gleich){
+  const d=daumen(),n=d.stufe,u=DAUMEN[n-1],[g,vz]=daumenLage(n),id=`technik-daumen-${n}-${g}`,alt=await tx1(id).catch(()=>null);
+  if(!await oeffne({...alt,id,titel:`Daumen-Schule, Stufe ${n}`,neu:0,grundFest:60,daten:new TextEncoder().encode(technikBlatt(vz,daumenToene(n,false),daumenToene(n,true),60)).buffer}))return false;
+  kurs={art:'daumen',id,passt:()=>daumen().stufe===n&&!!E().schleife,schild:()=>`<span>${DHAND[E().hand]}</span>${punkte2(daumen()[E().hand])}`,tippen:()=>meldung(u.h,6000),
+    runde(quote){const d=daumen(),h=E().hand;if(quote<95)return false;d[h]=Math.min(2,d[h]+1);merke();kursPille();if(d[h]<2)return false;
+      const nx=['r','l','b'].find(x=>d[x]<2);stopp();
+      if(nx){kursLos({hand:nx},nx==='b'?'Sitzt. Jetzt beide Hände zusammen.':`Sitzt. Jetzt die ${HAND[nx]}.`);return true}
+      const letzte=n>=DAUMEN.length;S.daumen=letzte?{...d,r:0,l:0,b:0,fertig:true}:{stufe:n+1,r:0,l:0,b:0};merke();kursEnde();
+      zielZeig(`Stufe ${n} geschafft`,letzte?'Das war die letzte Stufe. Du kannst jetzt über zwei Oktaven untersetzen.':`Als Nächstes: ${DAUMEN[n].t}. Für heute reicht das, wenn die Hand müde wird.`,letzte?[]:[[`Weiter mit Stufe ${n+1}`,()=>daumenLos(true)]],'Noch einmal');return true}};
+  kursLos({schleife:[0,takte.length-1],hand:['r','l','b'].find(h=>d[h]<2)||'b',modus:'warten',bpm:60,ausw:null});if(gleich)setTimeout(()=>!lauf&&start(),300);else meldung(u.h,6000);return true}
+$('dlos').onclick=()=>daumenLos();
+
 const GRUND={Dur:['C-Dur','Des-Dur','D-Dur','Es-Dur','E-Dur','F-Dur','Fis-Dur','G-Dur','As-Dur','A-Dur','B-Dur','H-Dur'],Moll:['c-Moll','cis-Moll','d-Moll','es-Moll','e-Moll','f-Moll','fis-Moll','g-Moll','gis-Moll','a-Moll','b-Moll','h-Moll']};
 const toene_=()=>{const art=/Moll/.test(S.ton)?'Moll':'Dur';let h='',w=0;GRUND[art].forEach((n,p)=>{const an=`data-v="${n}" aria-pressed="${n===S.ton}" aria-label="${n}"`,k=n.split('-')[0];if(SCHW.includes(p)){h+=`<button class="s" ${an} style="left:${(w-.31)*100/7}%;width:${62/7}%">${k}</button>`}else{h+=`<button class="w" ${an}>${k}</button>`;w++}});$('toene').innerHTML=h;
   $('wmoll').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===art));$('tontitel').textContent=S.ton;$('wlos').textContent=`${S.ton} üben`};toene_();
@@ -1794,6 +1919,7 @@ function ergebnis(quote,schlimm,zusatz=''){
   $('etext').textContent=schlimm?`richtig gespielt. Am meisten hakt es in Takt ${takte[schlimm[0]].n}.`:'richtig gespielt, ganz ohne Fehler.';
   const bl=istBlatt();$('eneu').hidden=!bl;if(bl)$('etext').textContent+=blattWertung(quote);$('etext').textContent+=zusatz;$('eteile').hidden=!Ueb||band.length<8;ergTeil('ueber');$('eschwer').hidden=bl||!schwierigeStelle();$('egriff').hidden=!!E().griff||!griffe.some(g=>g.weit>=12&&meine(g));$('ebehalten').hidden=$('eplatz').hidden=!band.length;$('ebehalten').disabled=false;$('ebehalten').textContent='Aufnahme behalten';letzteQuote=quote;
   if(bl)$('egriff').hidden=$('ebehalten').hidden=true;
+  const ec=bl?null:echtReif()[0];$('eecht').hidden=!ec;if(ec)$('eecht').textContent=`Takt ${takte[ec.t].n} mit echten Noten`;
   $('eplan').hidden=$('planweiter').hidden;$('eplan').textContent='Weiter im Übeplan';const vorn=['eplan','eschwer','eraus'].find(i=>!$(i).hidden);['eplan','eschwer','eraus'].forEach(i=>$(i).classList.toggle('haupt',i===vorn));
   zeig($('derg'));if(band.length)spLade(band,'eplatz');
 }
