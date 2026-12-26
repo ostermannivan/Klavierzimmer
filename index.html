@@ -104,6 +104,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 #auftrag .balken i{display:block;height:100%;width:0;background:var(--pri);transition:width .4s}
 #toene{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:8px 0 22px}
 #toene button{padding:0 4px;border-radius:14px;min-height:52px}#toene button[aria-pressed=true]{background:var(--pri);color:var(--prit)}
+#blattk{margin-top:18px}#blattk p{color:var(--mut);margin:12px 0 18px}#technik #blattk .reihe{justify-content:space-between}
+#tonwahl{display:flex;align-items:center;gap:14px;background:var(--fl);border-radius:20px;padding:16px 18px;margin:8px 0 4px}#tonwahl div{flex:1;text-align:center}#tonwahl b{display:block;font-size:28px;letter-spacing:-.02em}#tonwahl span{color:var(--mut)}#tonwahl .symb{font-size:24px}
+#werkzeug button[aria-pressed=true]{background:var(--pri);color:var(--prit)}
 #technik h3{margin:0;font-size:15px;color:var(--mut);font-weight:600}#technik .reihe{padding:0;justify-content:space-between}
 @media(max-width:760px){#heim{padding-bottom:120px}#heim .kopf{grid-template-columns:1fr auto;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}#heim h1{font-size:34px}#tabs{position:fixed;z-index:4;left:50%;translate:-50%;bottom:max(16px,env(safe-area-inset-bottom));background:var(--glas);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 6px 28px #0003;border-radius:30px;padding:5px}#tabs button{min-height:50px;border-radius:25px}
   body.schleifen #pult .gr:not(:first-child){display:none}#sbar{gap:8px 12px}
@@ -274,7 +277,9 @@ dialog p{margin:8px 0}
     <div class="tafel"><h3>Dur</h3><div id="toene"></div>
       <div class="reihe"><div class="knoepfe"><div class="seg" id="wart" role="group" aria-label="Übung"><button data-v="leiter">Tonleiter</button><button data-v="drei">Dreiklang</button></div>
       <div class="seg" id="wokt" role="group" aria-label="Umfang"><button data-v="1">1 Oktave</button><button data-v="2">2 Oktaven</button></div></div>
-      <button class="haupt" id="wlos"></button></div></div></section>
+      <button class="haupt" id="wlos"></button></div></div>
+    <div class="tafel" id="blattk"><div class="reihe"><h2>Blattspiel</h2><div class="stufe" role="group" aria-label="Stufe">Stufe<button data-b="-1" aria-label="Leichter">−</button><output id="bstufe"></output><button data-b="1" aria-label="Schwerer">+</button></div></div>
+      <p id="btext"></p><div class="knoepfe"><button class="haupt" id="blos">Zeile von heute</button><button id="bneu">Noch eine neue Zeile</button></div></div></section>
   <input type="file" id="datei" multiple hidden><input type="file" id="sidatei" hidden>
 </section>
 
@@ -322,6 +327,7 @@ dialog p{margin:8px 0}
 <section id="werkzeug" class="leiste" aria-label="Noten prüfen"><p id="wtext" role="status"></p>
   <button data-t="hoch">Ton höher</button><button data-t="tief">Ton tiefer</button><button data-t="kreuz" aria-label="Kreuz">♯</button><button data-t="auf" aria-label="Auflösungszeichen">♮</button><button data-t="b" aria-label="B-Vorzeichen">♭</button><button data-t="weg">Löschen</button>
   <span data-t class="gr">Finger</span><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button>
+  <span data-t class="gr">Wiederholung</span><button data-t="wa">ab diesem Takt</button><button data-t="we">bis zu diesem Takt</button><button data-t="k1">1. Klammer</button><button data-t="k2">2. Klammer</button>
   <button id="wzweifel">Nächster markierter Takt</button><button id="wzurueck">Rückgängig</button><button class="haupt" id="wfertig">Fertig</button></section>
 <section id="stifte" class="leiste" aria-label="In die Noten schreiben">
   <div class="seg" id="geraet" role="group" aria-label="Werkzeug"><button data-v="stift">Stift</button><button data-v="marker">Marker</button><button data-v="text">Text</button><button data-v="radierer">Radierer</button></div>
@@ -347,6 +353,11 @@ dialog p{margin:8px 0}
     <label class="zeile">Linker Rand<input type="range" id="vl" min="0" max="1000" value="0"></label><label class="zeile">Rechter Rand<input type="range" id="vr" min="0" max="1000" value="1000"></label><label class="zeile">Oberkante<input type="range" id="vo" min="0" max="1000" value="750"></label><label class="zeile">Unterkante<input type="range" id="vu" min="0" max="1000" value="980"></label></div>
   <div class="knoepfe"><button id="vtief">Eine Oktave tiefer</button><button id="vhoch">Eine Oktave höher</button><button id="vselbst">Selbst ausrichten</button></div>
   <div class="fuss"><button class="haupt" id="vlos">Noten auslesen</button></div></dialog>
+<dialog id="dfinger"><div class="dk"><h2>Fingersatz</h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gruppe liste" id="fliste"></div>
+  <div class="gruppe"><div class="zeile">Deine Hand<div class="seg" id="fhand" role="group" aria-label="Größe deiner Hand"><button data-v="klein">Klein</button><button data-v="normal">Mittel</button><button data-v="gross">Groß</button></div></div></div>
+  <p class="leise">Das ist ein berechneter Vorschlag. Gedruckte Fingersätze bleiben stehen, und die App richtet sich danach. Eigene Zahlen trägst du unter „Noten prüfen“ ein.</p><div class="fuss"><button class="haupt" data-zu>Fertig</button></div></dialog>
+<dialog id="dton"><div class="dk"><h2>Andere Tonart</h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="tonwahl"><button class="symb" id="tontief" aria-label="Einen Halbton tiefer">−</button><div role="status"><b id="tonname"></b><span id="tontext"></span></div><button class="symb" id="tonhoch" aria-label="Einen Halbton höher">+</button></div>
+  <h3>Mit wenigen Vorzeichen</h3><div class="gruppe liste" id="tonliste"></div><p class="leise" id="tonwarn"></p><div class="fuss"><button id="tonorig">Original</button><button class="haupt" data-zu>Fertig</button></div></dialog>
 <dialog id="dgriff"><div class="dk"><h2>Leichtere Griffe</h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="gtext"></p>
   <div class="gruppe liste" id="gliste"></div>
   <div class="gruppe"><div class="zeile">Zu weite Töne<div class="seg" id="gart" role="group" aria-label="Zu weite Töne"><button data-v="weg">Weglassen</button><button data-v="brechen">Nacheinander</button></div></div>
@@ -355,7 +366,7 @@ dialog p{margin:8px 0}
 <dialog id="derg" aria-labelledby="etitel"><div class="dk"><h2 id="etitel"></h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="erkopf"><div id="ering"></div><div style="flex:1"><div id="estreifen"></div><p id="etext"></p></div></div>
   <div id="eplatz"></div>
-  <div class="fuss"><button id="egriff" class="rein">Leichtere Griffe</button><button id="ebehalten">Aufnahme behalten</button><button id="enochmal">Nochmal spielen</button><button class="haupt" id="eschwer">Schwierige Stelle üben</button></div></dialog>
+  <div class="fuss"><button id="eneu">Neue Zeile</button><button id="egriff" class="rein">Leichtere Griffe</button><button id="ebehalten">Aufnahme behalten</button><button id="enochmal">Nochmal spielen</button><button class="haupt" id="eschwer">Schwierige Stelle üben</button></div></dialog>
 <div id="lager" hidden><div id="spieler" role="group" aria-label="Aufnahme abspielen"><canvas id="rolle" aria-hidden="true"></canvas>
   <div id="spreg"><output id="spjetzt">0:00</output><input type="range" id="spzeit" min="0" max="1000" value="0" aria-label="Stelle in der Aufnahme"><output id="spganz">0:00</output></div>
   <div id="spknopf"><div id="spmitte">
@@ -368,7 +379,7 @@ dialog p{margin:8px 0}
 <dialog id="dband"><div class="dk"><h2>Meine Aufnahmen</h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="bplatz"></div><div id="bliste"></div></dialog>
 <dialog id="dtext"><div class="dk"><h2>Notiz in den Noten</h2></div><input type="text" id="ntext" aria-label="Notiz" maxlength="80" style="width:100%"><div class="fuss"><button id="nweg" class="weg">Löschen</button><button id="nab">Abbrechen</button><button class="haupt" id="nok">Speichern</button></div></dialog>
 <dialog id="dmehr"><div class="dk"><h2>Einstellungen</h2><button class="symb" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div id="mstueck" class="gruppe"><button class="breit" id="mgriff">Leichtere Griffe</button><button class="breit" id="mbaender">Meine Aufnahmen</button><button class="breit" id="mpruefen">Noten prüfen, korrigieren, Fingersatz eintragen</button></div>
+  <div id="mstueck" class="gruppe"><label class="zeile" id="mwdhz">Wiederholungen mitspielen<input type="checkbox" id="mwdh"></label><button class="breit" id="mfinger">Fingersatz vorschlagen</button><button class="breit" id="mton">Andere Tonart</button><button class="breit" id="mgriff">Leichtere Griffe</button><button class="breit" id="mbaender">Meine Aufnahmen</button><button class="breit" id="mpruefen">Noten prüfen, korrigieren, Fingersatz eintragen</button></div>
   <h3>Üben</h3><div class="gruppe">
   <label class="zeile">Einzählen beim Mitspielen<select id="einz"><option value="0">gar nicht</option><option value="1">1 Takt</option><option value="2">2 Takte</option></select></label>
   <label class="zeile">Metronom beim Mitspielen und Vorspielen<input type="checkbox" id="metro"></label>
@@ -519,7 +530,7 @@ const E=()=>stueck.einst;
 const STUFEN=[8,6,5,4,3,2,1],GROSS=62; // GROSS: größter Maßstab bei 100 %, damit einfache Stücke nicht riesig werden
 let mei=null,weiten=[],kopfW=0;
 const normal=()=>$('blatt').clientWidth&&$('blatt').clientWidth<600?2:4,proZeile=()=>S.zeile||normal();
-const grund=()=>({header:'none',footer:'none',mnumInterval:1,pageHeight:60000,adjustPageHeight:true});
+const grund=()=>({header:'none',footer:'none',mnumInterval:1,pageHeight:60000,adjustPageHeight:true,expandNever:true});
 function zeilen(n){ // Taktnummern, mit denen eine Zeile beginnt; ein Auftakt zählt nicht mit
   const l=taktart[0]*4/taktart[1],auf=takte.length>1&&takte[0].ende-takte[0].q<l-.01?1:0,z=[0];for(let i=n+auf;i<takte.length;i+=n)z.push(i);return z}
 function massstab(n){const b=$('blatt').clientWidth-20;
@@ -540,15 +551,34 @@ function setze(){ // Zeilenumbrüche eintragen und neu setzen
   tk.loadData(new XMLSerializer().serializeToString(mei));satzMass=sc;
 }
 let satzMass=50;
+let Ueb=null,folge=[]; // Ueb: Reihenfolge, Fingersatz und Blattspiel aus lesen/ueben.js
+function findeFolge(){ // Reihenfolge der Takte mit Wiederholungen, Klammern, da capo und dal segno
+  if(!Ueb)return takte.map((_,i)=>i);const m=new Map([...mei.querySelectorAll('measure')].map(x=>[x.getAttribute('xml:id'),x]));
+  const T=takte.map(k=>{const x=m.get(k.id),l=x?.getAttribute('left')||'',r=x?.getAttribute('right')||'',e=x?.closest('ending')?.getAttribute('n'),s=[...x?.querySelectorAll('dir,repeatMark')||[]].map(d=>(d.getAttribute('func')||'')+' '+d.textContent).join(' ');
+    const a=/(\d+)\s*[-–]\s*(\d+)/.exec(e||''),kl=a?Array.from({length:a[2]-a[1]+1},(_,i)=>+a[1]+i):(e?.match(/\d+/g)||[]).map(Number);
+    return{anfang:/rptstart|rptboth/.test(l),davor:/rptend|rptboth/.test(l),ende:/rptend|rptboth/.test(r),beides:/rptboth/.test(r),klammer:kl.length?kl:null,fine:/\bfine\b/i.test(s)&&!/al\s+fine/i.test(s),dc:/\bD\.\s?C\.|da\s?capo/i.test(s),ds:/\bD\.\s?S\.|dal\s?segno/i.test(s),segno:/segno|\uE047/i.test(s)&&!/dal\s?segno/i.test(s),zurCoda:/(to|zur?)\s?coda/i.test(s),coda:/coda|\uE048/i.test(s)&&!/(to|zur?|al)\s?coda/i.test(s)}});
+  T.forEach((x,i)=>{if(x.davor&&i)T[i-1].ende=true});const c=T.filter(x=>x.coda);if(c.length>1&&!T.some(x=>x.zurCoda)){c[0].zurCoda=true;c[0].coda=false}
+  return Ueb.reihenfolge(T);
+}
+/* Fingersatz: als normale Fingerzahlen in den Notentext, dann setzt Verovio sie ohne Überschneidungen */
+function setzeFinger(art,ton){
+  if(!Ueb)return;const NS='http://www.music-encoding.org/ns/mei',nach=new Map([...mei.querySelectorAll('note')].map(n=>[n.getAttribute('xml:id'),n])),fest=new Map();
+  mei.querySelectorAll('fing[startid]').forEach(f=>{const z=parseInt(f.textContent);if(z>0&&z<6)fest.set(f.getAttribute('startid').slice(1),z)});
+  for(const h of['r','l']){const g=schritte.map(s=>({t:s.q,noten:s.noten.filter(n=>n.hand===h)})).filter(s=>s.noten.length).map(s=>({t:s.t,bis:s.t+Math.max(...s.noten.map(n=>n.dauer)),noten:s.noten.map(n=>({id:n.id,p:n.p,f:fest.get(n.id)}))}));
+    const m=Ueb.fingersatz(g,h,{klein:.86,gross:1.14}[S.handgr]||1,ton);
+    for(const s of g)for(const n of[...s.noten].sort((a,b)=>h==='r'?a.p-b.p:b.p-a.p)){const x=m.get(n.id);if(!x||fest.has(n.id)||art==='wichtig'&&!x.wichtig)continue;const e=nach.get(n.id),mm=e?.closest('measure');if(!mm)continue;
+      const f=mei.createElementNS(NS,'fing');f.setAttribute('startid','#'+n.id);f.setAttribute('staff',e.closest('staff').getAttribute('n'));f.setAttribute('place',h==='r'?'above':'below');f.textContent=x.f;mm.append(f)}}
+}
 async function ladeStueck(o){
   stopp();
-  tk.setOptions({...grund(),scale:100,pageWidth:60000,breaks:'none'});
+  tk.setOptions({...grund(),scale:100,pageWidth:60000,breaks:'none',transpose:!pr&&o.einst?.transp?String(o.einst.transp):''});
   const b=new Uint8Array(o.daten),zip=b[0]===0x50&&b[1]===0x4b;
   const kod=b[0]===0xFF&&b[1]===0xFE?'utf-16le':b[0]===0xFE&&b[1]===0xFF?'utf-16be':'utf-8';
   const ok=zip?tk.loadZipDataBuffer(o.daten):tk.loadData(new TextDecoder(kod).decode(b));
+  tk.setOptions({transpose:''});
   if(!ok||!tk.getPageCount())throw Error('Diese Datei enthält keine lesbaren Noten.');
   const id=e=>e.getAttribute('xml:id');let bpm=0;
-  const lies=()=>{bpm=0;mei=new DOMParser().parseFromString(tk.getMEI(),'text/xml');
+  const lies=()=>{bpm=0;mei=new DOMParser().parseFromString(tk.getMEI(),'text/xml');mei.querySelectorAll('expansion').forEach(x=>x.remove());
   const staffs=[...new Set([...mei.querySelectorAll('staff')].map(s=>+s.getAttribute('n')))].sort((a,b)=>a-b);
   zweiHaende=staffs.length>1;const re=zweiHaende?staffs.at(-2):staffs[0],li=zweiHaende?staffs.at(-1):-1;
   const info=new Map();
@@ -575,8 +605,9 @@ async function ladeStueck(o){
   schritte=[...s.values()].sort((a,b)=>a.q-b.q)};
   lies();griffe=findeGriffe();
   if(o.einst?.griff&&!pr&&erleichtere(o.einst.griff)){tk.setOptions({...grund(),scale:100,pageWidth:60000,breaks:'none'});tk.loadData(new XMLSerializer().serializeToString(mei));lies()}
-  o.ton=tonartVon();
+  o.ton=tonartVon(o);folge=findeFolge();
   o.einst=Object.assign({hand:'b',modus:'warten',bpm:Math.round(o.grundFest||bpm||90),schleife:null,griff:null},o.einst);
+  if(!pr&&o.einst.finger)setzeFinger(o.einst.finger,o.tonP);
   o.grund=o.grundFest||Math.round(bpm||90);
   if(!zweiHaende)o.einst.hand='b';
   if(o.einst.schleife&&o.einst.schleife[1]>=takte.length)o.einst.schleife=null;
@@ -663,13 +694,31 @@ async function setzeGriff(max,art,teil){ // zeigt sofort die geänderten Noten
   stueck.einst.griff=max?{max,art:art||alt?.art||S.griffArt||'weg',...(teil&&s?{von:s[0],bis:s[1]}:{})}:null;
   const q=aktQ;await ladeStueck(stueck);stelleAuf(q);merkeStueck();griffText();
 }
+/* ---------- Fingersatz, Tonart, Wiederholungen ---------- */
+$('mwdh').onchange=e=>{letzt={q:-1,k:0};aendere(()=>E().wdh=e.target.checked)};
+async function neuLaden(){const q=aktQ;await ladeStueck(stueck);stelleAuf(q);await merkeStueck()}
+const HAKEN='<svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+function fingerText(){const a=E().finger||'';$('fliste').innerHTML=[['','Aus','Nur gedruckte und eigene Fingerzahlen'],['wichtig','An wichtigen Stellen','Wo die Hand wandert, der Daumen untersetzt oder ein Akkord kommt'],['alle','An jeder Note','Hilfreich bei langsamen, neuen Stellen']].map(([v,t,s])=>`<button data-v="${v}" aria-pressed="${a===v}"><span><b>${t}</b><small>${s}</small></span>${a===v?HAKEN:''}</button>`).join('');
+  $('fhand').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.handgr||'normal')))}
+$('mfinger').onclick=()=>{$('dmehr').close();fingerText();zeig($('dfinger'))};
+$('fliste').onclick=async e=>{const b=e.target.closest('button');if(b){E().finger=b.dataset.v;fingerText();await neuLaden()}};
+$('fhand').onclick=async e=>{const v=e.target.dataset.v;if(v){S.handgr=v;merke();fingerText();if(E().finger)await neuLaden()}};
+const tonName=(p,moll=stueck.moll)=>moll?['c','cis','d','es','e','f','fis','g','gis','a','b','h'][p]+'-Moll':['C','Des','D','Es','E','F','Fis','G','As','A','B','H'][p]+'-Dur';
+const vzZahl=(p,moll)=>[0,5,2,3,4,1,6,1,4,3,2,5][moll?(p+3)%12:p],halb=n=>n?`${Math.abs(n)} ${Math.abs(n)===1?'Halbton':'Halbtöne'} ${n>0?'höher':'tiefer'}`:'wie gedruckt',vzText=n=>n?n===1?'1 Vorzeichen':n+' Vorzeichen':'keine Vorzeichen';
+function tonText(){const s=E().transp||0,p0=((stueck.tonP-s)%12+12)%12;$('tonname').textContent=tonName(stueck.tonP);$('tontext').textContent=`${halb(s)}, ${vzText(vzZahl(stueck.tonP,stueck.moll))}`;
+  $('tontief').disabled=s<=-6;$('tonhoch').disabled=s>=6;$('tonorig').disabled=!s;
+  $('tonliste').innerHTML=Array.from({length:13},(_,i)=>i-6).map(n=>({n,p:(p0+n+12)%12})).sort((a,b)=>vzZahl(a.p,stueck.moll)-vzZahl(b.p,stueck.moll)||Math.abs(a.n)-Math.abs(b.n)).filter((x,i,l)=>l.findIndex(y=>y.p===x.p)===i).slice(0,3).map(x=>`<button data-n="${x.n}" aria-pressed="${x.n===s}"><span><b>${tonName(x.p)}</b><small>${halb(x.n)}, ${vzText(vzZahl(x.p,stueck.moll))}</small></span>${x.n===s?HAKEN:''}</button>`).join('');
+  const t=Math.min(...noten.map(n=>n.p)),h=Math.max(...noten.map(n=>n.p));$('tonwarn').textContent=t<21||h>108?'In dieser Tonart liegen einzelne Töne außerhalb der Klaviatur.':'Das Original bleibt gespeichert. Aufnahmen passen nur zu der Tonart, in der du sie gespielt hast.'}
+async function setzeTon(n){E().transp=Math.max(-6,Math.min(6,n));await neuLaden();tonText()}
+$('mton').onclick=()=>{$('dmehr').close();tonText();zeig($('dton'))};$('tontief').onclick=()=>setzeTon((E().transp||0)-1);$('tonhoch').onclick=()=>setzeTon((E().transp||0)+1);$('tonorig').onclick=()=>setzeTon(0);
+$('tonliste').onclick=e=>{const b=e.target.closest('button');if(b)setzeTon(+b.dataset.n)};
 function griffAuf(){stopp();griffText();zeig($('dgriff'))}
 $('mgriff').onclick=()=>{$('dmehr').close();griffAuf()};$('egriff').onclick=()=>{$('derg').close();griffAuf()};
 $('gliste').onclick=e=>{const b=e.target.closest('button');if(b)setzeGriff(+b.dataset.m,null,$('gteil').checked)};
 $('gart').onclick=e=>{const v=e.target.dataset.v;if(v)setzeGriff(E().griff?.max||0,v,$('gteil').checked)};
 $('gteil').onchange=e=>setzeGriff(E().griff?.max||0,null,e.target.checked);
-function tonartVon(){ // Name der Tonart für die passende Tonleiter; Moll, wenn der letzte Bass auf der sechsten Stufe steht
-  const k=mei.querySelector('keySig[sig]')?.getAttribute('sig')||mei.querySelector('[*|key\\.sig]')?.getAttribute('key.sig')||'0',v=(parseInt(k)||0)*(/f/.test(k)?-1:1),l=schritte.at(-1).noten,b=Math.min(...l.map(n=>n.p))%12,moll=(v*7+9+144)%12===b;
+function tonartVon(o){ // Name der Tonart für die passende Tonleiter; Moll, wenn der letzte Bass auf der sechsten Stufe steht
+  const k=mei.querySelector('keySig[sig]')?.getAttribute('sig')||mei.querySelector('[*|key\\.sig]')?.getAttribute('key.sig')||'0',v=(parseInt(k)||0)*(/f/.test(k)?-1:1),l=schritte.at(-1).noten,b=Math.min(...l.map(n=>n.p))%12,moll=(v*7+9+144)%12===b;if(o)o.tonP=(v*7+144+(moll?9:0))%12,o.moll=moll,o.vzn=Math.abs(v);
   const n=Object.keys(LEITERN).filter(x=>/Moll/.test(x)===moll);return n.find(x=>LEITERN[x][1]===v)||n.find(x=>(LEITERN[x][1]-v)%12===0)||'C-Dur';
 }
 
@@ -685,7 +734,7 @@ function baueTasten(){
   $('tasten').innerHTML=h;tasten=new Map([...$('tasten').children].map(k=>[+k.dataset.p,k]));
 }
 function zeigeTasten(){
-  const dran=new Map();if(S.hilfe&&erwartet)erwartet.forEach(n=>{if(!n.da)dran.set(n.p,n)});
+  const dran=new Map();if(S.hilfe&&!istBlatt()&&erwartet)erwartet.forEach(n=>{if(!n.da)dran.set(n.p,n)});
   tasten.forEach((k,p)=>{const o=dran.get(p),h=o?.hand,an=gedrueckt.get(p);
     k.className=(an?'an '+an:h==='l'?'l':h?'r':'').trim();
     k.textContent=o?o.name:an?NAMEN[p%12]:p%12?'':'C'});
@@ -701,27 +750,37 @@ const meine=n=>n.hand!=='x'&&(E().hand==='b'||n.hand===E().hand);
 const startQ=()=>E().schleife?takte[E().schleife[0]].q:0;
 const stoppQ=()=>E().schleife?takte[E().schleife[1]].ende:endeQ;
 const qms=()=>60000/E().bpm;
+/* Weg durch das Stück: Takte in der Reihenfolge, in der sie gespielt werden. v zählt die Viertel seit dem Anfang des Weges, q ist die Stelle im Notenblatt. */
+let letzt={q:-1,k:0};
+function route(){const s=E().schleife,l=s?Array.from({length:s[1]-s[0]+1},(_,i)=>s[0]+i):E().wdh===false?takte.map((_,i)=>i):folge,da=new Set();let v=0;
+  return l.map(i=>{const t=takte[i],x={i,a:t.q,b:t.ende,v,nochmal:da.has(i)};da.add(i);v+=t.ende-t.q;return x})}
+const zuV=(r,q)=>{const ab=letzt.q===q?letzt.k:0,in_=x=>q>=x.a-1e-3&&q<x.b-1e-3;let k=r.findIndex((x,j)=>j>=ab&&in_(x));if(k<0)k=r.findIndex(in_);return k<0?null:r[k].v+q-r[k].a};
+const vonV=(r,v)=>{const k=Math.max(0,r.findLastIndex(x=>x.v<=v+1e-3)),x=r[k];return{k,i:x.i,q:x.a+Math.max(0,Math.min(v-x.v,x.b-x.a))}};
+const laufV=()=>lauf.von+(jetzt()-lauf.t0)/lauf.ms;
+function betritt(k){ // neuer Takt auf dem Weg: war er schon dran, zählen seine Noten noch einmal
+  while(lauf.k<k){const x=lauf.r[++lauf.k];if(x.nochmal){noten.forEach(n=>{if(n.takt===x.i){n.da=n.weg=false;farbe(n)}});if(x.i<=lauf.r[lauf.k-1]?.i)meldung('Wiederholung ab Takt '+takte[x.i].n,1800)}}}
 const farbe=(n,k)=>{const e=elemente.get(n.id);if(e){e.classList.remove('gut','fehl','jetzt-r','jetzt-l');k&&e.classList.add(k)}};
 const saeubern=()=>noten.forEach(n=>{n.da=false;n.weg=false;farbe(n)});
 let mTimer;function meldung(t,ms=3200){const m=$('meldung');clearTimeout(mTimer);$('hinweis').classList.toggle('oben',imHeim);m.hidden=!t;m.textContent=t||'';if(t&&ms)mTimer=setTimeout(()=>m.hidden=true,ms)}
 
-function stelleAuf(q){ // zeigt den nächsten Schritt, ohne zu starten
+function stelleAuf(q){if(Math.abs(q-letzt.q)>1e-6)letzt={q:-1,k:0}; // zeigt den nächsten Schritt, ohne zu starten
   saeubern();erwartet=null;zeigerAuf(q);zeigeTasten();
 }
 function start(){
   if(!stueck)return;tonAn();schleifeZu();
-  let q=aktQ;if(q<startQ()-1e-3||q>=stoppQ()-1e-3||!schritte.some(s=>s.q>=q-1e-3&&s.q<stoppQ()-1e-3&&s.noten.some(meine)))q=startQ();
-  runde=1;lauf={art:E().modus,seit:jetzt()};stueck.zuletzt=Date.now();band=[];try{navigator.wakeLock?.request('screen').then(w=>wach=w).catch(()=>{})}catch{}
-  meldung('');document.body.classList.add('spielt');beginne(q);zeigeStand();
+  const r=route(),alle=r.flatMap((x,k)=>schritte.filter(s=>s.q>=x.a-1e-3&&s.q<x.b-1e-3).map(s=>({...s,v:x.v+s.q-x.a,k})));
+  let v=zuV(r,aktQ);if(v==null||!alle.some(s=>s.v>=v-1e-3&&s.noten.some(meine)))v=0;
+  runde=1;lauf={art:E().modus,seit:jetzt(),r,alle,ziel:r.at(-1).v+r.at(-1).b-r.at(-1).a,k:-1};stueck.zuletzt=Date.now();band=[];try{navigator.wakeLock?.request('screen').then(w=>wach=w).catch(()=>{})}catch{}
+  meldung('');document.body.classList.add('spielt');beginne(v);zeigeStand();
 }
 function stopp(){
-  if(!lauf)return;werte();if(lauf.art!=='vor')uebezeit(jetzt()-lauf.seit);cancelAnimationFrame(lauf.raf);clearInterval(lauf.takt);clearTimeout(lauf.warte);lauf=null;stille();document.body.classList.remove('spielt');
+  if(!lauf)return;werte();if(lauf.art!=='vor')uebezeit(jetzt()-lauf.seit);cancelAnimationFrame(lauf.raf);clearInterval(lauf.takt);clearTimeout(lauf.warte);letzt={q:aktQ,k:Math.max(0,lauf.k)};lauf=null;stille();document.body.classList.remove('spielt');
   try{wach?.release()}catch{}wach=null;erwartet=null;
   if(stueck){merkeStueck();zeigeStand();zeigeTasten();lagen()}
 }
-function beginne(q){
-  saeubern();lauf.von=q;lauf.treffer=0;lauf.fehler=0;lauf.verpasst=0;lauf.proTakt=new Map();lauf.gutTakt=new Map();lauf.gewertet=false;if(runde>1)band=[];
-  lauf.art==='warten'?warteStart(q):zeitStart(q);
+function beginne(v){
+  saeubern();lauf.von=v;lauf.k=vonV(lauf.r,v).k-1;lauf.treffer=0;lauf.fehler=0;lauf.verpasst=0;lauf.proTakt=new Map();lauf.gutTakt=new Map();lauf.gewertet=false;if(runde>1)band=[];
+  lauf.art==='warten'?warteStart(v):zeitStart(v);
 }
 const zaehleFehler=t=>lauf.proTakt.set(t,(lauf.proTakt.get(t)||0)+1);
 function rundeFertig(){
@@ -731,19 +790,20 @@ function rundeFertig(){
   if(lauf.art!=='vor')t=`Runde ${runde}: ${quote} % richtig`+(schlimm?`. Am meisten hakt Takt ${takte[schlimm[0]].n}.`:'. Fehlerfrei!');
   if(E().schleife){
     if(lauf.art==='mit'&&S.steigern&&quote>=90){E().bpm=Math.min(240,Math.round(E().bpm*1.05)+0);t+=` Neues Tempo: ${E().bpm}.`;zeigeStand()}
-    if(t)meldung(t,3500);runde++;zeigerAuf(startQ());lauf.warte=setTimeout(()=>lauf&&beginne(startQ()),lauf.art==='warten'?450:60);erwartet=null;zeigeTasten();
-  }else{stopp();zeigerAuf(startQ());if(art!=='vor'&&ges)ergebnis(quote,schlimm)}
+    if(t)meldung(t,3500);runde++;zeigerAuf(startQ());lauf.warte=setTimeout(()=>lauf&&beginne(0),lauf.art==='warten'?450:60);erwartet=null;zeigeTasten();
+  }else{stopp();letzt={q:-1,k:0};zeigerAuf(startQ());if(art!=='vor'&&ges)ergebnis(quote,schlimm)}
 }
 
 /* Warten */
-function warteStart(q){
-  lauf.schritte=schritte.filter(s=>s.q>=q-1e-3&&s.q<stoppQ()-1e-3&&s.noten.some(meine));lauf.i=-1;lauf.frueh=new Set();
+function warteStart(v){
+  lauf.schritte=lauf.alle.filter(s=>s.v>=v-1e-3&&s.noten.some(meine));lauf.i=-1;lauf.frueh=new Set();
   if(!lauf.schritte.length){stopp();meldung('In diesem Abschnitt hat die gewählte Hand Pause.');return}
-  begleite(q,lauf.schritte[0].q);weiter();
+  begleite(v,lauf.schritte[0].v);weiter();
 }
 function weiter(){
   lauf.i++;const s=lauf.schritte[lauf.i];
   if(!s){rundeFertig();return}
+  betritt(s.k);
   erwartet=s.noten.filter(meine);
   erwartet.forEach(n=>{farbe(n,'jetzt-'+n.hand);if(lauf.frueh.has(n.p))nimm(n)});lauf.frueh.clear();
   zeigerAuf(s.q);zeigeTasten();
@@ -751,15 +811,15 @@ function weiter(){
 }
 const nimm=n=>{n.da=true;farbe(n,'gut');lauf.treffer++;lauf.gutTakt.set(n.takt,(lauf.gutTakt.get(n.takt)||0)+1)};
 function fertigSchritt(){
-  const a=lauf.schritte[lauf.i].q,b=lauf.schritte[lauf.i+1]?.q??stoppQ();begleite(a,b);weiter();
+  const a=lauf.schritte[lauf.i].v,b=lauf.schritte[lauf.i+1]?.v??lauf.ziel;begleite(a,b);weiter();
 }
 function begleite(a,b){
   clearTimeout(lauf.beg);if(!S.laut)return;const t=jetzt()+5;
-  noten.forEach(n=>{if(!meine(n)&&n.q>=a-1e-3&&n.q<b-1e-3)klang(n.p,t+(n.q-a)*qms(),n.dauer*qms(),S.laut/150)});
+  lauf.alle.forEach(s=>{if(s.v>=a-1e-3&&s.v<b-1e-3)s.noten.forEach(n=>{if(!meine(n))klang(n.p,t+(s.v-a)*qms(),n.dauer*qms(),S.laut/150)})});
 }
 function druck(p,v=.6){
   if(imHeim||pr)return;
-  let ton=null;if(lauf&&lauf.art!=='vor')band.push(ton={p,v,t:jetzt(),g:true,q:lauf.art==='mit'?Math.max(lauf.von,lauf.von+(jetzt()-lauf.t0)/lauf.ms):aktQ,m:Math.max(0,takte.findLastIndex(x=>x.q<=aktQ+1e-3))});
+  let ton=null;if(lauf&&lauf.art!=='vor'){const o=lauf.art==='mit'?vonV(lauf.r,Math.max(lauf.von,laufV())):{q:aktQ,i:Math.max(0,takte.findLastIndex(x=>x.q<=aktQ+1e-3))};band.push(ton={p,v,t:jetzt(),g:true,q:o.q,m:o.i})}
   if(!lauf||lauf.art==='vor'){gedrueckt.set(p,' ');zeigeTasten();return}
   let gut=false;
   if(lauf.art==='warten'){
@@ -771,10 +831,10 @@ function druck(p,v=.6){
     else if(erwartet.some(x=>x.da)&&n?.noten.some(x=>meine(x)&&x.p===p)){lauf.frueh.add(p);gut=true}
     else{lauf.fehler++;zaehleFehler(s.takt)}
   }else{
-    const t=jetzt(),k=lauf.soll.filter(x=>x.n.p===p&&!x.n.da&&!x.n.weg&&Math.abs(x.t-t)<=FENSTER).sort((a,b)=>Math.abs(a.t-t)-Math.abs(b.t-t));
-    if(k.length){gut=true;k.filter(x=>x.t===k[0].t).forEach(x=>nimm(x.n))}
+    const t=jetzt(),k=lauf.soll.filter(x=>x.n.p===p&&!x.da&&!x.weg&&Math.abs(x.t-t)<=FENSTER).sort((a,b)=>Math.abs(a.t-t)-Math.abs(b.t-t));
+    if(k.length){gut=true;k.filter(x=>x.t===k[0].t).forEach(x=>{x.da=true;nimm(x.n)})}
     else if(t<lauf.t0-FENSTER)gut=true;
-    else{const q=lauf.von+(t-lauf.t0)/lauf.ms,m=Math.max(0,takte.findLastIndex(x=>x.q<=q+1e-3));if(vorschlag.has(m+':'+p))gut=true;else{lauf.fehler++;zaehleFehler(m)}}
+    else{const m=vonV(lauf.r,laufV()).i;if(vorschlag.has(m+':'+p))gut=true;else{lauf.fehler++;zaehleFehler(m)}}
   }
   if(ton)ton.g=gut;gedrueckt.set(p,gut?'g':'f');zeigeTasten();
 }
@@ -783,26 +843,26 @@ function los(p){const x=band.findLast(x=>x.p===p&&!x.d);if(x)x.d=jetzt()-x.t;ged
 /* Mitspielen und Vorspielen: feste Zeit */
 const FENSTER=220;
 function zeitStart(q){
-  const ms=lauf.ms=qms(),bis=stoppQ(),sch=4/taktart[1],vorz=lauf.art==='mit'?taktart[0]*(runde===1?S.einz:Math.min(1,S.einz)):S.metro&&runde===1?taktart[0]:0;
+  const ms=lauf.ms=qms(),bis=lauf.ziel,sch=4/taktart[1],vorz=lauf.art==='mit'?taktart[0]*(runde===1?S.einz:Math.min(1,S.einz)):S.metro&&runde===1?taktart[0]:0;
   const n0=jetzt()+120;lauf.t0=n0+vorz*sch*ms;lauf.ende=lauf.t0+(bis-q)*ms;
   const zeit=x=>lauf.t0+(x-q)*ms,plan=[];
   for(let i=0;i<vorz;i++)plan.push([n0+i*sch*ms,t=>klick(t,!(i%taktart[0]))]);
   if(vorz&&runde===1)meldung(`Einzählen: ${vorz} Schläge`,vorz*sch*ms);
-  if(S.metro)takte.forEach((t,i)=>{if(t.ende<=q||t.q>=bis)return;const auf=i===0&&t.ende-t.q<taktart[0]*sch-1e-3;for(let x=t.q,k=0;x<t.ende-1e-3;x+=sch,k++)if(x>=q-1e-3)plan.push([zeit(x),(b=>w=>klick(w,b))(!k&&!auf)])});
-  const im=noten.filter(n=>n.q>=q-1e-3&&n.q<bis-1e-3);
-  im.forEach(n=>{const spiel=lauf.art==='vor'?(meine(n)||(n.hand==='x'&&S.laut)):(!meine(n)&&S.laut);if(spiel)plan.push([zeit(n.q),t=>klang(n.p,t,n.dauer*ms,lauf&&lauf.art==='vor'?.55:S.laut/150)])});
+  if(S.metro)lauf.r.forEach(x=>{const l=x.b-x.a;if(x.v+l<=q||x.v>=bis)return;const auf=x.i===0&&l<taktart[0]*sch-1e-3;for(let y=x.v,k=0;y<x.v+l-1e-3;y+=sch,k++)if(y>=q-1e-3)plan.push([zeit(y),(b=>w=>klick(w,b))(!k&&!auf)])});
+  const im=lauf.alle.filter(s=>s.v>=q-1e-3).flatMap(s=>s.noten.map(n=>({n,v:s.v})));
+  im.forEach(({n,v})=>{const spiel=lauf.art==='vor'?(meine(n)||(n.hand==='x'&&S.laut)):(!meine(n)&&S.laut);if(spiel)plan.push([zeit(v),t=>klang(n.p,t,n.dauer*ms,lauf&&lauf.art==='vor'?.55:S.laut/150)])});
   plan.sort((a,b)=>a[0]-b[0]);let k=0;
-  lauf.soll=lauf.art==='mit'?im.filter(meine).map(n=>({n,t:zeit(n.q)})):[];
-  lauf.anz=schritte.filter(s=>s.q>=q-1e-3&&s.q<bis-1e-3&&s.noten.some(meine));lauf.j=-1;
-  erwartet=lauf.art==='mit'&&lauf.anz[0]?lauf.anz[0].noten.filter(meine):null;zeigerAuf(q);zeigeTasten();
+  lauf.soll=lauf.art==='mit'?im.filter(x=>meine(x.n)).map(x=>({n:x.n,t:zeit(x.v)})):[];
+  lauf.anz=lauf.alle.filter(s=>s.v>=q-1e-3&&s.noten.some(meine));lauf.j=-1;
+  erwartet=lauf.art==='mit'&&lauf.anz[0]?lauf.anz[0].noten.filter(meine):null;zeigerAuf(vonV(lauf.r,q).q);zeigeTasten();
   clearInterval(lauf.takt);
   lauf.takt=setInterval(()=>{while(k<plan.length&&plan[k][0]<jetzt()+130){plan[k][1](plan[k][0]);k++}},25);
   const bild=()=>{
     if(!lauf)return;const t=jetzt();
-    let neu=false;while(lauf.anz[lauf.j+1]&&zeit(lauf.anz[lauf.j+1].q)<=t){
+    let neu=false;while(lauf.anz[lauf.j+1]&&zeit(lauf.anz[lauf.j+1].v)<=t){
       lauf.anz[lauf.j]?.noten.forEach(n=>!n.da&&!n.weg&&farbe(n));lauf.j++;neu=true}
-    if(neu){const s=lauf.anz[lauf.j];zeigerAuf(s.q);s.noten.filter(meine).forEach(n=>!n.da&&farbe(n,'jetzt-'+n.hand));erwartet=s.noten.filter(meine);zeigeTasten()}
-    lauf.soll.forEach(x=>{if(!x.n.da&&!x.n.weg&&t>x.t+FENSTER){x.n.weg=true;lauf.verpasst++;zaehleFehler(x.n.takt);farbe(x.n,'fehl')}});
+    if(neu){const s=lauf.anz[lauf.j];betritt(s.k);zeigerAuf(s.q);s.noten.filter(meine).forEach(n=>!n.da&&farbe(n,'jetzt-'+n.hand));erwartet=s.noten.filter(meine);zeigeTasten()}
+    lauf.soll.forEach(x=>{if(!x.da&&!x.weg&&t>x.t+FENSTER){x.weg=x.n.weg=true;lauf.verpasst++;zaehleFehler(x.n.takt);farbe(x.n,'fehl')}});
     if(t>lauf.ende+(lauf.art==='mit'?FENSTER+30:0)){clearInterval(lauf.takt);rundeFertig();return}
     lauf.raf=requestAnimationFrame(bild)};
   cancelAnimationFrame(lauf.raf);lauf.raf=requestAnimationFrame(bild);
@@ -826,7 +886,7 @@ $('bpm').onchange=e=>stueck&&aendere(()=>E().bpm=Math.max(10,Math.round(stueck.g
 $('tempo100').onclick=()=>stueck&&aendere(()=>E().bpm=stueck.grund);
 const zeigLaut=()=>{$('laut').value=S.laut;fuell($('laut'));$('lautw').textContent=S.laut?S.laut+' %':'aus'};zeigLaut();$('laut').oninput=e=>{S.laut=+e.target.value;zeigLaut();merke()};
 $('start').onclick=()=>lauf?stopp():start();
-$('anfang').onclick=()=>{if(!stueck)return;const l=!!lauf;stopp();letzteZeile=-1;stelleAuf(startQ());if(l)start()};
+$('anfang').onclick=()=>{if(!stueck)return;const l=!!lauf;stopp();letzteZeile=-1;letzt={q:-1,k:0};stelleAuf(startQ());if(l)start()};
 /* Schleife einstellen: Die Leiste bleibt offen, jeder weitere Tipp auf einen Takt verlängert oder verkürzt */
 $('schleife').onclick=()=>{if(stueck)wahl?schleifeZu():schleifeAuf()};
 function schleifeAuf(){
@@ -850,7 +910,7 @@ $('blatt').addEventListener('click',ev=>{
   if(!stueck||malt)return;if(pr)return prTippe(ev);const o=$('noten').getBoundingClientRect(),x=ev.clientX-o.left,y=ev.clientY-o.top;
   const i=takte.findIndex((_,k)=>{const f=taktFlaeche(k);return f&&x>=f.l&&x<=f.l+f.w&&y>=f.t-14&&y<=f.t+f.h+14});if(i<0)return;
   if(wahl)return schleifeTipp(i);if(document.body.classList.contains('anhoeren'))return;
-  const s=E().schleife;if(s&&(i<s[0]||i>s[1]))return;const l=!!lauf;stopp();stelleAuf(takte[i].q);if(l)start();
+  const s=E().schleife;if(s&&(i<s[0]||i>s[1]))return;const l=!!lauf;stopp();letzt={q:-1,k:0};stelleAuf(takte[i].q);if(l)start();
 });
 function zoomStand(){const n=proZeile(),i=STUFEN.indexOf(n);$('normal').textContent=Math.round(100*normal()/n)+' %';$('normal').classList.toggle('ab',n!==normal());$('kleiner').disabled=i<=0;$('groesser').disabled=i>=STUFEN.length-1}
 const zoom=n=>{S.zeile=n===normal()?0:n;merke();neuSatz();meldung(n===1?'1 Takt pro Zeile':n+' Takte pro Zeile',1600)};
@@ -880,7 +940,7 @@ function eigeneFarben(dunkel){
 function darstellung(){const dk=S.dunkel==='an'||(S.dunkel==='auto'&&nacht.matches);document.documentElement.dataset.farbe=S.welt;eigeneFarben(dk);document.querySelector('meta[name=theme-color]').content=dk?'#000000':'#f2f2f7';$('farbwelt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.welt));document.documentElement.toggleAttribute('data-dunkel',dk);document.body.classList.toggle('voll',S.voll)}
 darstellung();
 $('klang').value=S.klang;$('klang').onchange=e=>{S.klang=e.target.value;merke();if(S.klang==='klavier'&&!ausgang())meldung('Noch kein Klavier verbunden. Bis dahin spielt dieses Gerät.')};
-$('mehr').onclick=$('mehr2').onclick=()=>{stopp();$('mstueck').hidden=imHeim;$('mstueck').hidden||($('mgriff').textContent=E().griff?'Leichtere Griffe: an':'Leichtere Griffe');siText();zeig($('dmehr'))};
+$('mehr').onclick=$('mehr2').onclick=()=>{stopp();$('mstueck').hidden=imHeim;$('mstueck').hidden||($('mwdhz').hidden=folge.length===takte.length,$('mwdh').checked=E().wdh!==false,$('mfinger').textContent=E().finger?'Fingersatz: an':'Fingersatz vorschlagen',$('mton').textContent=E().transp?'Andere Tonart: '+tonName(stueck.tonP):'Andere Tonart',$('mgriff').textContent=E().griff?'Leichtere Griffe: an':'Leichtere Griffe');siText();zeig($('dmehr'))};
 $('midi2').onclick=()=>$('midi').click();
 $('midi').onclick=()=>{zeigeMidi();if(!(midi&&echte(midi.inputs).length))midiAn(true)};
 $('verbinden').onclick=()=>midiAn();
@@ -918,7 +978,7 @@ function uebeSchwierige(){
 const schild=o=>{const m=!o.komponist&&!istTechnik(o.id)&&/^(.{3,40}?) [-–] (.+)$/.exec(o.titel);return m?{titel:m[2],komponist:m[1]}:{titel:o.titel,komponist:o.komponist||''}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let filter='alle',imHeim=true,suche='',tab='heute';
-const istTechnik=id=>id.startsWith('technik-'),lieder=async()=>(await alle()).filter(o=>!istTechnik(o.id));
+const istTechnik=id=>/^(technik|blatt)-/.test(id),istBlatt=()=>!!stueck?.id.startsWith('blatt-'),lieder=async()=>(await alle()).filter(o=>!istTechnik(o.id));
 function serie(){ // Wochen in Folge, in denen geübt wurde
   const d=new Date();d.setHours(12);d.setDate(d.getDate()-(d.getDay()+6)%7);const tag=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   const woche=()=>{let s=0;const x=new Date(d);for(let i=0;i<7;i++){s+=tage[tag(x)]||0;x.setDate(x.getDate()+1)}return s>=60};
@@ -933,7 +993,7 @@ async function zeigeHeim(){
   document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
   $('datum').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
   $('held').innerHTML=`<div><h2>${esc(schild(w).titel)}</h2>${streifen(w)}<p>${schild(w).komponist?esc(schild(w).komponist)+'<br>':''}${w.stand?.b?`${n} von ${z} Takten sitzen mit beiden Händen.`:'Noch nicht mit beiden Händen gespielt.'}</p><div class="knoepfe"><button id="weiterueben" class="haupt">${w.zuletzt?'Weiter üben':'Loslegen'}</button>${schwer?'<button id="schwer">Schwierige Stelle</button>':''}</div></div><div class="bild">${w.bild?`<img alt="" src="${w.bild}">`:''}</div>`;
-  zeigePlan(l,w);const eigene=l.filter(o=>!o.id.startsWith('beispiel')).length,seit=S.sicher?Math.floor((Date.now()-S.sicher)/864e5):null;
+  blattText();zeigePlan(l,w);const eigene=l.filter(o=>!o.id.startsWith('beispiel')).length,seit=S.sicher?Math.floor((Date.now()-S.sicher)/864e5):null;
   $('sihinweis').hidden=!eigene||(seit!=null&&seit<14);$('sialt').textContent=seit==null?'Es gibt noch keine Sicherung.':`Die letzte Sicherung ist ${seit} Tage alt.`;
   $('weiterueben').onclick=()=>oeffne(w);if(schwer)$('schwer').onclick=async()=>{if(await oeffne(w))uebeSchwierige()};
   const min=v=>Math.round((tage[heute(v)]||0)/60),wt=(new Date().getDay()+6)%7,summe=Array.from({length:wt+1},(_,i)=>min(i)).reduce((a,b)=>a+b,0),hm=min(0);
@@ -1068,11 +1128,12 @@ $('sidatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 let plan=null,planNr=null;try{plan=JSON.parse(localStorage.getItem('kz-plan'))}catch{}
 const planMerke=()=>{try{localStorage.setItem('kz-plan',JSON.stringify(plan))}catch{}},planDa=x=>x.s>=x.min*60-5;
 function bauePlan(l,w){
-  const z=S.ziel,a=Math.max(1,Math.round(z*.2)),c=Math.max(1,Math.round(z*.3)),kann=l.filter(o=>o.status==='kann'&&o.id!==w.id).at(-1);
-  plan={tag:heute(),ziel:z,p:[{art:'leiter',ton:w.ton||'C-Dur',min:a,s:0},{art:'stelle',id:w.id,min:Math.max(1,z-a-c),s:0},{art:'ganz',id:(kann||w).id,kann:!!kann,min:c,s:0}]};planMerke()}
+  const z=S.ziel,a=Math.max(1,Math.round(z*.15)),bl=Ueb?Math.max(1,Math.round(z*.13)):0,c=Math.max(1,Math.round(z*.25)),kann=l.filter(o=>o.status==='kann'&&o.id!==w.id).at(-1);
+  plan={tag:heute(),ziel:z,v:2,p:[{art:'leiter',ton:w.ton||'C-Dur',min:a,s:0},...(bl?[{art:'blatt',min:bl,s:0}]:[]),{art:'stelle',id:w.id,min:Math.max(1,z-a-c-bl),s:0},{art:'ganz',id:(kann||w).id,kann:!!kann,min:c,s:0}]};planMerke()}
 function zeigePlan(l,w){
   if(plan?.tag!==heute()||(plan.ziel!==S.ziel&&!plan.p.some(x=>x.s))||plan.p.some(x=>x.id&&!l.some(o=>o.id===x.id)))bauePlan(l,w);
-  const na=x=>{const o=l.find(o=>o.id===x.id);return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(schild(o).titel),x.art==='stelle'?(o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
+  if(plan.v!==2&&Ueb){plan.v=2;plan.p.splice(1,0,{art:'blatt',min:Math.max(1,Math.round(S.ziel*.13)),s:0});planMerke()}
+  const na=x=>{if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id);return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(schild(o).titel),x.art==='stelle'?(o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
   const n=plan.p.findIndex(x=>!planDa(x)),sum=plan.p.reduce((s,x)=>s+x.min,0);
   $('plan').innerHTML=`<div class="kopfz"><h2>Übeplan, ${sum} Minuten</h2>${n<0?'':`<button class="haupt" data-i="${n}">${plan.p.some(x=>x.s)?'Weiter':'Starten'}</button>`}</div>`+plan.p.map((x,i)=>{const[a,b]=na(x),d=planDa(x);return`<button class="punkt" data-i="${i}"><span class="ring${d?' da':''}" style="--q:${Math.min(100,x.s/x.min/.6)}%">${d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>':''}</span><span><b>${a}</b><span>${b}</span></span><span class="min">${d?'geschafft':x.min+' Min.'}</span></button>`}).join('');
 }
@@ -1080,6 +1141,7 @@ $('plan').onclick=e=>{const b=e.target.closest('[data-i]');if(b)planLos(+b.datas
 async function planLos(i){
   const x=plan.p[i];let ok=true;stopp();
   if(x.art==='leiter')ok=await uebeTechnik(x.ton,'leiter',S.wokt);
+  else if(x.art==='blatt')ok=await blattLos(!!(blatt().tag===heute()&&blatt().gewertet));
   else{ok=await oeffne((stueck?.id===x.id?stueck:await tx1(x.id)));if(!ok)return;
     if(x.art==='stelle'){const s=schwierigeStelle(),st=stueck.stand?.[E().hand]||{};let a=takte.findIndex((_,k)=>st[k]==null);if(a<0)a=0;E().schleife=s||[a,Math.min(takte.length-1,a+3)];E().modus='warten';E().bpm=Math.max(20,Math.round(stueck.grund*.7))}
     else{E().schleife=null;E().hand='b'}
@@ -1181,7 +1243,7 @@ function prStand(){
   if(!pr)return;const n=pr.wahl&&noten.find(x=>x.id===pr.wahl);
   document.querySelectorAll('g.note.gewaehlt').forEach(e=>e.classList.remove('gewaehlt'));if(pr.wahl)elemente.get(pr.wahl)?.classList.add('gewaehlt');
   $('wtext').textContent=n?`${n.name} in Takt ${takte[n.takt].n}, ${n.hand==='l'?'linke Hand':n.hand==='r'?'rechte Hand':'andere Stimme'}`:pr.zweifel.size?`${pr.zweifel.size===1?'Ein Takt ist':pr.zweifel.size+' Takte sind'} orange markiert: Dort passen die Notenwerte nicht zur Taktart. Tippe eine falsche Note an, um sie zu ändern.`:'Vergleiche die Noten kurz mit dem Original. Tippe eine falsche Note an, um sie zu ändern.';
-  $('werkzeug').querySelectorAll('[data-t]').forEach(b=>b.hidden=!n);$('wzweifel').hidden=!!n||!pr.zweifel.size;$('wzurueck').disabled=!pr.zurueck.length;
+  $('werkzeug').querySelectorAll('[data-t]').forEach(b=>b.hidden=!n);if(n){const x=[...pr.doc.querySelectorAll('note')].find(x=>x.getAttribute('id')===pr.wahl),z=x?prZeichen(x.closest('measure')):{};for(const k of['wa','we','k1','k2'])$('werkzeug').querySelector(`[data-t=${k}]`).setAttribute('aria-pressed',!!z[k])}$('wzweifel').hidden=!!n||!pr.zweifel.size;$('wzurueck').disabled=!pr.zurueck.length;
 }
 let zz=-1;
 function naechsterZweifel(){const l=[...pr.zweifel].sort((a,b)=>a-b);const i=l.find(x=>x>zz)??l[0];zz=i;const f=taktFlaeche(i);if(f)$('blatt').scrollTo({top:Math.max(0,f.t-30),behavior:'smooth'});originalZu(i)}
@@ -1191,6 +1253,7 @@ function prTippe(ev){
   elemente.forEach((e,id)=>{const r=(e.querySelector('.notehead')||e).getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-ev.clientX,r.top+r.height/2-ev.clientY);if(d<ab){ab=d;best=id}});
   pr.wahl=best&&noten.some(n=>n.id===best)?best:null;prStand();if(pr.wahl){tonAn();const n=noten.find(n=>n.id===pr.wahl);klang(n.p,jetzt(),600);originalZu(n.takt)}
 }
+const prZeichen=m=>({wa:!!m.querySelector(':scope>barline[location=left]>repeat'),we:!!m.querySelector(':scope>barline[location=right]>repeat'),k1:!!m.querySelector(':scope>barline>ending[number="1"]'),k2:!!m.querySelector(':scope>barline>ending[number="2"]')});
 async function prTu(t){
   const n=[...pr.doc.querySelectorAll('note')].find(x=>x.getAttribute('id')===pr.wahl);if(!n)return;
   pr.zurueck.push(new XMLSerializer().serializeToString(pr.doc));
@@ -1203,8 +1266,11 @@ async function prTu(t){
   if(t==='weg'){ // Akkordton entfernen, einzelne Note wird zur Pause
     const n2=n.nextElementSibling,folge=n2?.tagName==='note'&&n2.querySelector('chord');
     if(n.querySelector('chord'))n.remove();else if(folge){n2.querySelector('chord').remove();n.remove()}else{p.replaceWith(neu('rest'));n.querySelectorAll('accidental,notations,stem,beam,tie').forEach(e=>e.remove())}pr.wahl=null}
+  if(/^(wa|we|k[12])$/.test(t)){const m=n.closest('measure'),strich=ort=>{let b=m.querySelector(`:scope>barline[location=${ort}]`);if(!b){b=neu('barline');b.setAttribute('location',ort);ort==='left'?m.prepend(b):m.append(b)}return b},leer=b=>{if(!b.children.length)b.remove()};
+    if(t[0]==='w'){const b=strich(t==='wa'?'left':'right'),x=b.querySelector('repeat');if(x)x.remove();else{const y=neu('repeat');y.setAttribute('direction',t==='wa'?'forward':'backward');b.append(y)}leer(b)}
+    else{const nr=t[1],war=prZeichen(m)[t];for(const[ort,art]of[['left','start'],['right','stop']]){const b=strich(ort);b.querySelectorAll('ending').forEach(x=>x.remove());if(!war){const y=neu('ending');y.setAttribute('number',nr);y.setAttribute('type',art);const w=b.querySelector('repeat');w?w.before(y):b.append(y)}leer(b)}}}
   if(/^[1-5]$/.test(t)){let no=n.querySelector('notations');if(!no){no=neu('notations');const l=n.querySelector('lyric');l?l.before(no):n.append(no)}let te=no.querySelector('technical');if(!te){te=neu('technical');no.append(te)}const f=te.querySelector('fingering');if(f?.textContent===t)f.remove();else if(f)f.textContent=t;else te.append(neu('fingering',t));if(!te.children.length)te.remove();if(!no.children.length)no.remove()}
-  await prNeu();const x=noten.find(n=>n.id===pr.wahl);if(x&&!/^[1-5]$/.test(t))klang(x.p,jetzt(),600);
+  await prNeu();const x=noten.find(n=>n.id===pr.wahl);if(x&&!/^([1-5]|w.|k.)$/.test(t))klang(x.p,jetzt(),600);
 }
 function tonartWert(n,s){let q=0;const teil=n.closest('part');for(const k of teil.querySelectorAll('key fifths')){if(k.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)q=+k.textContent}
   return q>0&&'FCGDAEB'.indexOf(s)<q?1:q<0&&'BEADGCF'.indexOf(s)<-q?-1:0}
@@ -1220,7 +1286,7 @@ const feld=t=>{const f=taktFlaeche(t);if(f&&f.n==null){const o=$('noten').getBou
 const ort=(t,x,y)=>{const f=feld(t);return f&&[f.n+x*(f.l+f.w-f.n),f.t+16+y*satzMass/100]};
 function ebene(){
   let h='';
-  if(S.namen&&stueck){const o=$('noten').getBoundingClientRect(),gr=Math.max(11,Math.min(20,satzMass*.23)),spalten=new Map();
+  if(S.namen&&stueck&&!istBlatt()){const o=$('noten').getBoundingClientRect(),gr=Math.max(11,Math.min(20,satzMass*.23)),spalten=new Map();
     noten.forEach(n=>{const k=n.q.toFixed(3)+n.hand;spalten.has(k)||spalten.set(k,[]);spalten.get(k).push(n)});
     spalten.forEach(l=>l.forEach(n=>{const e=elemente.get(n.id),r=(e?.querySelector('.notehead')||e)?.getBoundingClientRect();if(!r)return;
       const x=r.left-o.left,y=r.top-o.top,neben=l.length>1;
@@ -1318,6 +1384,21 @@ async function uebeTechnik(ton,art,okt){
 }
 $('wlos').onclick=()=>uebeTechnik(S.ton,S.wart,S.wokt);
 
+/* ---------- Blattspiel: jeden Tag eine neue Zeile ---------- */
+const blatt=()=>S.blatt||={stufe:3};
+function blattText(){const b=blatt(),da=b.tag===heute()&&b.gewertet;$('bstufe').textContent=b.stufe;$('blattk').hidden=!Ueb;if(!Ueb)return;$('btext').textContent=`${Ueb.STUFEN[b.stufe-1]}. ${da?`Heute schon gespielt, ${b.quote} % richtig.`:'Du spielst eine unbekannte Zeile direkt mit, ohne Tastenhilfe. Die Stufe passt sich an.'}`;
+  $('blattk').querySelectorAll('[data-b]').forEach(k=>k.disabled=k.dataset.b<0?b.stufe<=1:b.stufe>=8)}
+$('blattk').onclick=e=>{const d=+e.target.dataset.b;if(d){blatt().stufe=Math.max(1,Math.min(8,blatt().stufe+d));merke();blattText()}};
+async function blattLos(neu){
+  const b=blatt(),t=heute();if(neu||b.tag!==t){b.nr=b.tag===t?(b.nr||0)+1:0;b.tag=t;b.gewertet=null;b.zeile=b.stufe}else if(!b.gewertet)b.zeile=b.stufe;merke();
+  const id=`blatt-${t}-${b.nr}-${b.zeile}`,alt=await tx1(id).catch(()=>null);if(alt)return oeffne(alt);
+  for(const o of await alle())if(o.id.startsWith('blatt-'))await loesche(o.id);
+  try{U_=await umsetzer()}catch{meldung('Das Blattspiel ließ sich nicht laden. Prüfe die Internetverbindung.');return false}
+  const g=Ueb.blattspiel(b.zeile,t+'-'+b.nr);return oeffne({id,titel:`Blattspiel, Stufe ${b.zeile}`,neu:0,grundFest:g.bpm,einst:{modus:'mit',bpm:g.bpm},daten:new TextEncoder().encode(U_.baueXml(g.l,{bpm:g.bpm,takt:g.takt,vz:g.vz})).buffer});
+}
+$('blos').onclick=()=>blattLos();$('bneu').onclick=()=>blattLos(true);$('eneu').onclick=()=>{$('derg').close();blattLos(true)};
+function blattWertung(q){const b=blatt();if(b.gewertet===stueck.id)return'';b.gewertet=stueck.id;b.quote=q;const alt=b.stufe;b.stufe=Math.max(1,Math.min(8,b.zeile+(q>=90?1:q<60?-1:0)));merke();return b.stufe>alt?` Die nächste Zeile kommt aus Stufe ${b.stufe}.`:b.stufe<alt?` Die nächste Zeile wird etwas leichter, Stufe ${b.stufe}.`:''}
+
 /* ---------- Fallende Noten ---------- */
 const fc=$('fall').getContext('2d');let fallQ=0;
 function ansicht(){document.body.classList.toggle('fallend',S.ansicht==='fallend');for(const g of['ansicht','ansicht2'])$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ansicht))}
@@ -1325,15 +1406,16 @@ for(const g of['ansicht','ansicht2'])$(g).onclick=e=>{const v=e.target.dataset.v
 function malFall(){
   requestAnimationFrame(malFall);if(!document.body.classList.contains('fallend')||imHeim||!stueck||!noten.length)return;
   const c=$('fall'),b=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(b*r)||c.height!==Math.round(h*r)){c.width=Math.round(b*r);c.height=Math.round(h*r)}
-  let q=aktQ;if(lauf&&lauf.art!=='warten'&&lauf.t0)q=lauf.von+(jetzt()-lauf.t0)/lauf.ms;
+  const weg=lauf?.r||route();let q=lauf?lauf.art!=='warten'?lauf.t0?laufV():lauf.von:lauf.schritte?.[lauf.i]?.v??lauf.von:zuV(weg,aktQ)??0;
   fallQ=lauf&&lauf.art!=='warten'||Math.abs(fallQ-q)>6?q:fallQ+(q-fallQ)*.2;
   const px=h/Math.max(4,Math.min(8,taktart[0]*4/taktart[1]*1.6));fc.setTransform(r,0,0,r,0,0);const st=getComputedStyle(document.documentElement),fb=k=>st.getPropertyValue(k).trim(),fz=fb('--zeiger'),fr=fb('--r'),fl=fb('--l'),fo=fb('--ok'),fx=fb('--bad'),li=fb('--line'),mu=fb('--mut');fc.fillStyle=fb('--papier');fc.fillRect(0,0,b,h);
   const l0=$('tasten').getBoundingClientRect().left;
   tasten.forEach((k,p)=>{if(p%12===0||p%12===5){fc.fillStyle=li;fc.fillRect(k.getBoundingClientRect().left-l0,0,1,h)}});
-  takte.forEach(t=>{const y=h-(t.q-fallQ)*px;if(y>0&&y<=h){fc.fillStyle=li;fc.fillRect(0,y,b,1);fc.fillStyle=mu;fc.font='14px system-ui';fc.textAlign='left';fc.fillText(t.n,6,y-5)}});
+  const hierK=lauf?lauf.k:vonV(weg,q).k,sicht=weg.map((x,k)=>({...x,k})).filter(x=>x.v+x.b-x.a>fallQ-8&&(x.v-fallQ)*px<h);
+  sicht.forEach(x=>{const t=takte[x.i],y=h-(x.v-fallQ)*px;if(y>0&&y<=h){fc.fillStyle=li;fc.fillRect(0,y,b,1);fc.fillStyle=mu;fc.font='14px system-ui';fc.textAlign='left';fc.fillText(t.n,6,y-5)}});
   fc.textAlign='center';
-  for(const n of noten){const y=h-(n.q-fallQ)*px,hh=Math.max(14,n.dauer*px-3);if(y<0||y-hh>h)continue;const k=tasten.get(n.p);if(!k)continue;
-    const f=k.getBoundingClientRect(),x=f.left-l0+1,w=f.width-2,m=meine(n);fc.globalAlpha=m?1:.25;fc.fillStyle=n.da?fo:n.weg?fx:n.hand==='l'?fl:n.hand==='r'?fr:mu;
+  for(const x0 of sicht)for(const n of noten){if(n.takt!==x0.i)continue;const y=h-(x0.v+n.q-x0.a-fallQ)*px,spaeter=x0.k>hierK&&x0.nochmal,hh=Math.max(14,n.dauer*px-3);if(y<0||y-hh>h)continue;const k=tasten.get(n.p);if(!k)continue;
+    const f=k.getBoundingClientRect(),x=f.left-l0+1,w=f.width-2,m=meine(n);fc.globalAlpha=m?1:.25;fc.fillStyle=n.da&&!spaeter?fo:n.weg&&!spaeter?fx:n.hand==='l'?fl:n.hand==='r'?fr:mu;
     fc.beginPath();fc.roundRect(x,y-hh,w,hh,Math.min(7,w/2));fc.fill();if(m&&w>16){fc.fillStyle=document.documentElement.hasAttribute('data-dunkel')?'#161d33':'#fff';fc.font='600 13px system-ui';fc.fillText(n.name,x+w/2,y-5)}}
   fc.globalAlpha=1;fc.fillStyle=fz;fc.fillRect(0,h-2,b,2);
 }
@@ -1402,15 +1484,15 @@ function ergebnis(quote,schlimm){
   $('etitel').textContent=quote>=98?'Das sitzt!':quote>=85?'Fast geschafft':quote>=60?'Guter Anfang':'Dranbleiben lohnt sich';
   $('ering').textContent=quote+' %';$('ering').style.setProperty('--q',quote+'%');$('ering').style.setProperty('--rf',quote>=85?'var(--ok)':'#e59a2f');$('estreifen').innerHTML=streifen(stueck);
   $('etext').textContent=schlimm?`richtig gespielt. Am meisten hakt es in Takt ${takte[schlimm[0]].n}.`:'richtig gespielt, ganz ohne Fehler.';
-  $('eschwer').hidden=!schwierigeStelle();$('egriff').hidden=!!E().griff||!griffe.some(g=>g.weit>=12&&meine(g));$('ebehalten').hidden=$('eplatz').hidden=!band.length;$('ebehalten').disabled=false;$('ebehalten').textContent='Aufnahme behalten';letzteQuote=quote;
-  zeig($('derg'));if(band.length)spLade(band,'eplatz');
+  const bl=istBlatt();$('eneu').hidden=!bl;if(bl)$('etext').textContent+=blattWertung(quote);$('eschwer').hidden=bl||!schwierigeStelle();$('egriff').hidden=!!E().griff||!griffe.some(g=>g.weit>=12&&meine(g));$('ebehalten').hidden=$('eplatz').hidden=!band.length;$('ebehalten').disabled=false;$('ebehalten').textContent='Aufnahme behalten';letzteQuote=quote;
+  if(bl)$('egriff').hidden=$('ebehalten').hidden=true;zeig($('derg'));if(band.length)spLade(band,'eplatz');
 }
 $('eschwer').onclick=()=>{$('derg').close();setTimeout(uebeSchwierige,60)};$('enochmal').onclick=()=>{$('derg').close();setTimeout(start,60)}; // erst nach dem Schließen, das alles still macht
 addEventListener('keydown',e=>{if(e.code==='Space'&&!imHeim&&!pr&&!document.querySelector('dialog[open]')&&!/INPUT|BUTTON/.test(e.target.tagName)){e.preventDefault();$('start').click()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopp();spPause()}});
 
 async function los_gehts(){
-  tk=new verovio.toolkit();await oeffneDB();
+  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?1',location.href).href)}catch(e){console.warn(e)}
   const da=new Set((await alle()).map(o=>o.id));
   for(const o of await alle())if(o.id==='beispiel-menuett'&&!o.komponist||o.id==='beispiel-freude'&&!o.komponist){o.titel=o.titel.replace(/ \((Petzold|Beethoven)\)$/,(_,k)=>{o.komponist=k;return''});if(o.komponist)await sichere(o)}
   for(const[id,titel,f,komponist]of BEISPIELE)if(!da.has(id))await sichere({id,titel,komponist,daten:new TextEncoder().encode(f()).buffer,neu:0});
