@@ -107,6 +107,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 #wliste{padding:6px 18px}.wzeile{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,50px);align-items:center;min-height:56px}.wzeile+.wzeile{border-top:1px solid var(--line)}.wzeile>span{line-height:1.25}.wzeile small{display:block;color:var(--mut);font-size:14px}.wzeile>em{font-style:normal;font-size:12px;color:var(--mut);text-align:center;line-height:1.15}.wzeile.kopf{min-height:44px}
 .wzeile button{width:50px;height:46px;min-height:0;padding:0;background:transparent;display:grid;place-items:center}.wzeile button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 24%,transparent);display:grid;place-items:center}.wzeile button .ic{width:15px;height:15px;stroke-width:3.200}.wzeile .da i{background:var(--ok);box-shadow:none;color:#fff}:root[data-dunkel] .wzeile .da i{color:#000}.wzeile .dran i{box-shadow:inset 0 0 0 7px var(--pri)}
 @media(max-width:700px){.wzeile{grid-template-columns:minmax(0,1fr) repeat(6,36px)}.wzeile button{width:36px}.wzeile>em{font-size:10px}#wliste{padding:6px 12px}.wegkopf{flex-wrap:wrap}}
+#dfrei{width:min(640px,95vw)}#freil h3{margin:18px 0 8px}#freil h3:first-child{margin-top:4px}#freil .stueck{display:flex;align-items:center;gap:16px;min-height:74px;padding:10px 0}#freil .stueck+.stueck{border-top:1px solid var(--line)}#freil .stueck>span{flex:1;min-width:0}#freil b{display:block;font-weight:600}#freil small{display:block;color:var(--mut);font-size:15px}#freil .stueck button{flex:none;min-width:112px}#dfrei a{color:var(--prix)}@media(max-width:560px){#freil .stueck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}#freil .stueck>span{display:contents}#freil .stueck>span>div{grid-column:1}#freil .stueck>span>small{grid-column:1/-1;grid-row:2}#freil .stueck button{grid-column:2;grid-row:1}}
 #dfrueh{width:min(720px,95vw)}#ftab{width:100%;border-collapse:collapse;margin:14px 0 4px;font-variant-numeric:tabular-nums}#ftab th{font-weight:500;color:var(--mut);text-align:left}#ftab td,#ftab th{padding:9px 4px;border-top:1px solid var(--line)}#ftab tr:first-child>*{border:0;color:var(--ink);font-weight:650}#ftab td{text-align:right}#fsatz{margin:0 0 14px}#fwahl{margin-bottom:14px}#fseg{margin-bottom:14px}
 #pedanz{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:22px;background:var(--fl);box-shadow:0 2px 14px #0003;font-size:15px;font-weight:600;color:var(--mut);transition:background .12s,color .12s;pointer-events:none}#pedanz[hidden]{display:none}#pedanz.an{background:var(--pri);color:var(--prit)}#pedanz.dran{outline:3px solid var(--akz);outline-offset:2px}#pedanz.an .ic{transform:translateY(2px)}
 #pstand{display:flex;align-items:center;gap:10px;min-height:44px}#pstand::before{content:"";width:12px;height:12px;border-radius:50%;background:#e59a2f;flex:none}#pstand.da::before{background:var(--ok)}#pedalleiste .ltext{margin:0;color:var(--mut);max-width:760px}
@@ -475,11 +476,14 @@ dialog p{margin:8px 0}
   <div class="fuss"><button class="haupt" id="sfertig">Fertig</button></div></dialog>
 <dialog id="dneu"><div class="dk"><h2>Stück hinzufügen</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>
   <div class="gruppe liste">
+    <button data-w="frei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM13.500 5l4-1 3.500 15-4 1z"/></svg><span><b>Klassiker</b><small>Freie Noten, zum Beispiel Mondscheinsonate und Für Elise.</small></span></button>
     <button data-w="noten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span><b>PDF oder Foto</b><small>Die App liest gedruckte Noten.</small></span></button>
     <button data-w="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-3.500v9L15 13z"/></svg><span><b>Video mit farbigen Balken oder Tasten</b><small>Zum Beispiel eine Bildschirmaufnahme. Ton ist nicht nötig, die Klaviatur muss ganz zu sehen sein.</small></span></button>
     <button data-w="musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg><span><b>Musikaufnahme</b><small>Nur Klavier, ohne Gesang und andere Instrumente. Das Ergebnis ist ein Entwurf.</small></span></button>
     <button data-w="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span><b>MIDI- oder MusicXML-Datei</b><small>Wird ohne Umweg zu Noten.</small></span></button></div>
   <p class="leise">Alles wird auf diesem Gerät ausgewertet und nirgendwohin geschickt. YouTube-Links kann die App nicht selbst laden.</p></dialog>
+<dialog id="dfrei"><div class="dk"><h2>Klassiker</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div id="freil"></div>
+  <p class="leise">Diese Werke sind nicht mehr geschützt, die Notendateien sind frei. <a href="https://github.com/ostermannivan/Klavierzimmer/tree/main/noten" target="_blank" rel="noopener">Herkunft und Korrekturen</a></p></dialog>
 <dialog id="dvideo"><div class="dk"><h2>Klaviatur im Video</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><canvas id="vbild"></canvas><p id="vtext"></p>
   <div class="gruppe" id="vhand" hidden><label class="zeile">Klaviatur<select id="vart"><option value="21-108">88 Tasten</option><option value="28-103">76 Tasten</option><option value="36-96">61 Tasten</option><option value="36-84">49 Tasten</option></select></label>
     <label class="zeile">Linker Rand<input type="range" id="vl" min="0" max="1000" value="0"></label><label class="zeile">Rechter Rand<input type="range" id="vr" min="0" max="1000" value="1000"></label><label class="zeile">Oberkante<input type="range" id="vo" min="0" max="1000" value="750"></label><label class="zeile">Unterkante<input type="range" id="vu" min="0" max="1000" value="980"></label></div>
@@ -784,6 +788,8 @@ async function ladeStueck(o){
   zweiHaende=staffs.length>1;const re=zweiHaende?staffs.at(-2):staffs[0],li=zweiHaende?staffs.at(-1):-1;
   const info=new Map();
   mei.querySelectorAll('note').forEach(n=>{const s=+n.closest('staff')?.getAttribute('n');info.set(id(n),{ton:n.getAttribute('pname'),hand:s===re?'r':s===li?'l':'x',vor:n.hasAttribute('grace')||!!n.parentElement?.hasAttribute('grace')})});
+  const nachVor=new Map(),vorQ=new Map(); // Hauptnote -> erster Vorschlag davor
+  mei.querySelectorAll('layer').forEach(l=>{let v=null,ziel=null;l.querySelectorAll('note').forEach(n=>{const i=id(n),c=n.closest('chord')||n;if(info.get(i).vor){v||=i;ziel=null}else if(v||c===ziel){if(v){ziel=c;ziel.v=v;v=null}nachVor.set(i,ziel.v)}})});
   const gebunden=new Set([...mei.querySelectorAll('tie')].map(t=>(t.getAttribute('endid')||'').slice(1)));
   mei.querySelectorAll('note[tie="t"],note[tie="m"]').forEach(n=>gebunden.add(id(n)));
   const nummer=new Map([...mei.querySelectorAll('measure')].map(m=>[id(m),m.getAttribute('n')]));
@@ -797,9 +803,11 @@ async function ladeStueck(o){
     (z.off||[]).forEach(i=>{const n=offen.get(i);if(n){n.dauer=z.qstamp-n.q;offen.delete(i)}});
     (z.on||[]).forEach(i=>{const x=info.get(i);if(!x||gebunden.has(i)||offen.has(i)||gesehen.has(i))return;gesehen.add(i);
       const p=tk.getMIDIValuesForElement(i).pitch;if(!p)return;
-      if(x.vor){vorschlag.add((takte.length-1)+':'+p);return}
+      if(x.vor){vorschlag.add((takte.length-1)+':'+p);vorQ.set(i,z.qstamp);return}
       const n={id:i,p,name:name(p,x.ton),hand:x.hand,q:z.qstamp,dauer:.5,takt:takte.length-1};noten.push(n);offen.set(i,n)});
   }
+  // Verovio schiebt die Hauptnote hinter ihre Vorschläge. Gewertet wird sie dort, wo sie steht, also zusammen mit der anderen Hand.
+  noten.forEach(n=>{const q=vorQ.get(nachVor.get(n.id));if(q!==undefined&&n.q>q&&n.q-q<.5&&Math.abs(q*48-Math.round(q*48))<1e-3){n.dauer+=n.q-q;n.q=q}});noten.sort((a,b)=>a.q-b.q);
   if(!noten.length)throw Error('In dieser Datei habe ich keine spielbaren Noten gefunden.');
   endeQ=karte.at(-1).qstamp;takte.forEach((t,i)=>t.ende=takte[i+1]?.q??endeQ);
   const s=new Map();noten.forEach(n=>{const k=n.q.toFixed(4);s.has(k)||s.set(k,{q:n.q,takt:n.takt,noten:[]});s.get(k).noten.push(n)});
@@ -1502,7 +1510,7 @@ async function oeffne(o,inStellen){if(!inStellen)stellenEnde();kursEnde();hoer=n
 let auftrag=null;
 let wunsch='noten';
 $('einlesen').onclick=()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');zeig($('dneu'))};
-$('dneu').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept={noten:'application/pdf,image/*',video:'video/*',musik:'audio/*,video/*',datei:''}[w];$('dneu').close();d.click()};
+$('dneu').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;if(w==='frei'){$('dneu').close();return freiAuf()}wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept={noten:'application/pdf,image/*',video:'video/*',musik:'audio/*,video/*',datei:''}[w];$('dneu').close();d.click()};
 $('datei').onchange=async e=>{const f=[...e.target.files];e.target.value='';if(f.length)await nimmDateien(f)};
 const istPdf=k=>k[0]===0x25&&k[1]===0x50&&k[2]===0x44&&k[3]===0x46;
 async function nimmDateien(f){
@@ -1525,6 +1533,28 @@ async function entpacke(buf){ // .mxl ist ein ZIP mit einer Notendatei darin
       if(/\.(xml|musicxml)$/i.test(n)&&!/^META-INF/i.test(n)){const s=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),d=u.slice(s,s+gr);return art?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer():d.buffer}
       p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}}catch{}
   return buf;
+}
+/* ---------- Klassiker: freie Noten aus dem Ordner noten ---------- */
+let freiListe=null;
+async function freiAuf(){
+  zeig($('dfrei'));if(!freiListe)$('freil').innerHTML='<p>Die Auswahl wird geladen.</p>';
+  try{const r=await fetch(new URL('noten/liste.json',location.href),{cache:'no-cache'});if(!r.ok)throw 0;freiListe=(await r.json()).stuecke}catch{if(!freiListe){$('freil').innerHTML='<p>Die Auswahl lässt sich gerade nicht laden. Prüfe die Internetverbindung.</p>';return}}
+  await freiZeig();
+}
+async function freiZeig(){
+  const da=new Set((await alle()).map(o=>o.id));$('freil').innerHTML='';
+  for(const [n,t] of [[1,'Für den Anfang'],[2,'Mittel'],[3,'Schwer']]){const l=freiListe.filter(x=>x.stufe===n);if(!l.length)continue;
+    const h=document.createElement('h3'),g=document.createElement('div');h.textContent=t;g.className='gruppe';$('freil').append(h,g);
+    for(const x of l){const z=document.createElement('div');z.className='stueck';z.innerHTML=`<span><div><b>${esc(x.titel)}</b><small>${esc(x.komponist)}</small></div><small>${esc(x.text)}</small></span><button></button>`;
+      const k=z.querySelector('button');freiKnopf(k,x,da.has('frei-'+x.id));g.append(z)}}
+}
+function freiKnopf(k,x,da){
+  k.className=da?'':'haupt';k.disabled=false;k.textContent=da?'Öffnen':'Hinzufügen';k.setAttribute('aria-label',`${x.titel} ${da?'öffnen':'hinzufügen'}`);
+  k.onclick=da?async()=>{const o=(await alle()).find(o=>o.id==='frei-'+x.id);$('dfrei').close();if(o)await oeffne(o)}:async()=>{
+    k.disabled=true;k.textContent='Lädt';
+    try{const r=await fetch(new URL(`noten/${x.id}.mxl`,location.href));if(!r.ok)throw 0;
+      await sichere({id:'frei-'+x.id,titel:x.titel,komponist:x.komponist,daten:await entpacke(await r.arrayBuffer()),neu:Date.now()});freiKnopf(k,x,true);if(imHeim)await zeigeHeim()}
+    catch(e){console.warn(e);freiKnopf(k,x,false);meldung('Das Stück lässt sich gerade nicht laden. Prüfe die Internetverbindung.',6000)}};
 }
 /* ---------- Noten aus Video, Musik und MIDI ---------- */
 const umsetzer=()=>import(new URL('lesen/umsetzen.js?1',location.href).href);

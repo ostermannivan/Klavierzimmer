@@ -1,0 +1,10 @@
+{"stuecke":[
+{"id":"bach-praeludium-c","titel":"Präludium C-Dur","komponist":"Johann Sebastian Bach","stufe":1,"text":"Gebrochene Akkorde, ruhige Hände."},
+{"id":"satie-gymnopedie-1","titel":"Gymnopédie Nr. 1","komponist":"Erik Satie","stufe":1,"text":"Sehr langsam, links weite Sprünge."},
+{"id":"beethoven-mondschein-1","titel":"Mondscheinsonate, 1. Satz","komponist":"Ludwig van Beethoven","stufe":2,"text":"Langsam, aber mit weiten Griffen."},
+{"id":"beethoven-fuer-elise","titel":"Für Elise","komponist":"Ludwig van Beethoven","stufe":2,"text":"Der Anfang ist leicht, der Mittelteil schneller."},
+{"id":"chopin-prelude-e","titel":"Prélude e-Moll","komponist":"Frédéric Chopin","stufe":2,"text":"Nur 26 Takte: ruhige Melodie über Akkorden."},
+{"id":"satie-gnossienne-1","titel":"Gnossienne Nr. 1","komponist":"Erik Satie","stufe":2,"text":"Links gleichmäßig, rechts frei. Die Taktstriche sind ergänzt."},
+{"id":"debussy-clair-de-lune","titel":"Clair de Lune","komponist":"Claude Debussy","stufe":3,"text":"Viele Vorzeichen und weite Griffe."},
+{"id":"chopin-nocturne-es","titel":"Nocturne Es-Dur","komponist":"Frédéric Chopin","stufe":3,"text":"Links große Sprünge, rechts viele Verzierungen."}
+]}

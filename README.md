@@ -11,3 +11,5 @@ Bluetooth-Klaviere verbindet die App im MIDIWeb Browser über `window.midiweb.op
 `lesen/ueben.js` enthält die Reihenfolge der Takte bei Wiederholungen, die Fingersatz-Vorschläge, die leichteren Griffe und Arpeggios, die Akkordsymbole, die Zeilen fürs Blattspiel und fürs Gehörtraining sowie die Auswertung von Rhythmus und Lautstärke.
 
 `lesen/hoeren.js` hört über das Mikrofon auf ein akustisches Klavier. Im Warten-Modus sind die nächsten Töne bekannt, deshalb wird nach jedem Anschlag nur geprüft, ob sie im Klang stecken. Der Ton bleibt auf dem Gerät und wird nicht gespeichert.
+
+Der Ordner `noten` enthält freie Klassiker für „Stück hinzufügen“ > „Klassiker“. Herkunft, Lizenz und Korrekturen stehen in [noten/README.md](noten/README.md).
