@@ -93,7 +93,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .an .flamme,.flamme.an{--f1:url(#flammfarbe);--f2:#ffe3b8;filter:drop-shadow(0 2px 6px #f0742666)}.flamme path{transform-origin:16px 36px}
 @media(prefers-reduced-motion:no-preference){.an .flamme .f1,.flamme.an .f1{animation:flackern 2.4s ease-in-out infinite}.an .flamme .f2,.flamme.an .f2{animation:flackern 1.7s ease-in-out infinite reverse}}
 @keyframes flackern{0%,100%{transform:none}30%{transform:scale(1.03,.97) skewX(1.500deg)}65%{transform:scale(.97,1.05) skewX(-2deg)}}
-.titelz .funke{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px 4px 12px;background:var(--fl);box-shadow:var(--schatten);border-radius:24px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.funke .flamme{width:25px;height:30px}
 .serien{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-top:18px}
 .serien button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;text-align:left;border-radius:16px;font-weight:400;white-space:normal;line-height:1.2}.serien .ic{width:26px;height:26px;color:var(--mut)}.serien .an .ic{color:var(--prix)}.serien b{display:block;font-size:19px;font-weight:680}.serien small{color:var(--mut);font-size:14px}
 #dserie .gross{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}#dserie .gross div{background:var(--fl);border-radius:20px;padding:16px 18px}#dserie .gross b{display:block;font-size:44px;line-height:1.05;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#dserie .gross small{color:var(--mut);font-size:15px}#rflamme{float:right}#dserie .gross .ic{float:right;color:var(--prix);width:28px;height:28px}
@@ -363,7 +362,7 @@ dialog p{margin:8px 0}
     <div class="unten"><button id="midi2"><span>Klavier verbinden</span></button><button id="mehr2" aria-label="Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahnrad"/></svg><span>Einstellungen</span></button></div></aside>
   <div id="haupt">
   <div id="auftrag" class="tafel" hidden><div><span id="auftragtext" role="status"></span><div class="balken"><i></i></div></div><button id="abbruch">Abbrechen</button></div>
-  <section data-tab="heute"><p class="datum" id="datum"></p><div class="titelz"><h1>Heute</h1><button class="funke" id="funke"></button></div>
+  <section data-tab="heute"><p class="datum" id="datum"></p><div class="titelz"><h1>Heute</h1></div>
     <div class="held tafel" id="held"></div>
     <div class="zwei"><div class="tafel" id="plan"></div><div class="woche tafel"><h2 id="wochentitel"></h2><p id="wochentext"></p><div id="tage"></div><div class="serien"><button id="stagk"></button><button id="swochek"></button></div></div></div>
     <div class="tafel" id="sihinweis" hidden><p>Deine Stücke, Notizen und Aufnahmen liegen nur auf diesem iPad. <span id="sialt"></span></p><button id="sijetzt">Jetzt sichern</button></div></section>
@@ -1485,7 +1484,7 @@ function serien(){
 const mz=(n,e,m)=>`${n} ${n===1?e:m}`;
 const flamme=an=>`<svg class="flamme${an?' an':''}" viewBox="0 0 32 38" aria-hidden="true"><path class="f1" d="M17.500 1c1.600 7.200 11.500 11 11.500 21.400C29 30.500 23.300 37 16 37S3 30.800 3 23.200c0-5 2.600-8.400 5.200-11.200.6 3.300 1.800 5.200 4 6C12 11.500 13.500 5.500 17.500 1z"/><path class="f2" d="M16.600 18.500c.8 4 5.400 5.600 5.400 10.700 0 3.600-2.700 6.300-6 6.300s-6-2.600-6-6c0-2.600 1.300-4.300 2.700-5.700.4 1.500 1 2.300 2 2.700-.2-3 .4-5.700 1.900-8z"/></svg>`;
 function serieKarte(){const s=serien(),k=(id,z,n,t,an)=>{$(id).innerHTML=(z==='flamme'?flamme(an):ic(z))+`<span><b>${n}</b><small>${t}</small></span>`;$(id).classList.toggle('an',an)};
-  $('funke').innerHTML=flamme(s.heute)+s.tag;$('funke').ariaLabel=`Streak: ${mz(s.tag,'Tag','Tage')}${s.heute?'':', heute noch offen'}`;k('stagk','flamme',mz(s.tag,'Tag','Tage'),s.tag&&!s.heute?'Heute noch offen':'Streak',s.heute);k('swochek','woche',mz(s.woche,'Woche','Wochen'),s.dieseWoche>=S.wochentage?'Diese Woche geschafft':`Diese Woche ${s.dieseWoche} von ${S.wochentage} Tagen`,s.dieseWoche>=S.wochentage)}
+  k('stagk','flamme',mz(s.tag,'Tag','Tage'),s.tag&&!s.heute?'Heute noch offen':'Streak',s.heute);k('swochek','woche',mz(s.woche,'Woche','Wochen'),s.dieseWoche>=S.wochentage?'Diese Woche geschafft':`Diese Woche ${s.dieseWoche} von ${S.wochentage} Tagen`,s.dieseWoche>=S.wochentage)}
 let rMonat=0;
 function serieZeig(){
   const s=serien(),ziel=ETAPPEN.find(x=>x>s.tag)||(Math.floor(s.tag/100)+1)*100,vor=ETAPPEN.findLast(x=>x<=s.tag)||0;
@@ -1497,7 +1496,7 @@ function serieZeig(){
   $('rgitter').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map(t=>`<span>${t}</span>`).join('')+'<i></i>'.repeat(vorne)+Array.from({length:n},(_,i)=>{const k=pre+String(i+1).padStart(2,'0'),x=tage[k]||0,c=x>=S.ziel*60?'voll':x>=60?'da':s.ruhe.has(k)?'ruhe':k>tk_?'spaeter':'';return`<i class="${c}${k===tk_?' jetzt':''}" title="${Math.round(x/60)} Minuten">${i+1}</i>`}).join('');
   const alleT=Object.values(tage).filter(x=>x>=60),min=Math.round(alleT.reduce((a,b)=>a+b,0)/60);$('rges').textContent=alleT.length?`Insgesamt ${min>=120?mz(Math.floor(min/60),'Stunde','Stunden'):mz(min,'Minute','Minuten')} an ${mz(alleT.length,'Tag','Tagen')} geübt.`:'';
 }
-for(const k of['funke','stagk','swochek'])$(k).onclick=()=>{rMonat=0;serieZeig();zeig($('dserie'))};
+for(const k of['stagk','swochek'])$(k).onclick=()=>{rMonat=0;serieZeig();zeig($('dserie'))};
 $('rzur').onclick=()=>{rMonat--;serieZeig()};$('rvor').onclick=()=>{rMonat++;serieZeig()};$('dserie').addEventListener('close',()=>{if(imHeim)serieKarte()});
 function serieJubel(){const s=serien(),et=ETAPPEN.includes(s.tag),w=s.dieseWoche===S.wochentage; // einmal am Tag, sobald der Tag zählt
   setTimeout(()=>meldung((et?`🔥 ${s.tag} Tage in Folge! Das ist eine neue Etappe.`:s.tag>1?`🔥 Tag ${s.tag} deiner Streak.`:'🔥 Der erste Tag deiner Streak.')+(w?` Und die Woche ist geschafft, ${mz(s.woche,'Woche','Wochen')} in Folge.`:''),5000),900)}
