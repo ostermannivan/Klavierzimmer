@@ -280,7 +280,8 @@ dialog p{margin:8px 0}
 .gruppe{background:var(--fl);border-radius:20px;padding:2px 18px;margin:8px 0 18px}
 .zeile{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;border-bottom:1px solid var(--line)}
 .gruppe>:last-child,.gruppe>:has(+[hidden]:last-child){border-bottom:0!important}
-.gruppe .breit{margin:0;padding:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line);min-height:54px;color:var(--prix);font-weight:500;white-space:normal}.gruppe .breit.weg{color:var(--bad)}#fwahl .breit{display:flex;justify-content:space-between;align-items:center}
+.gruppe .breit{margin:0;padding:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line);min-height:54px;color:var(--prix);font-weight:500;white-space:normal}.gruppe .breit.weg{color:var(--bad)}#fwahl .breit,#zliste .breit{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.schwere{display:flex;align-items:center;gap:9px;flex:none;color:var(--mut);font-size:15px;font-weight:450}.schwere i{display:flex;gap:4px}.schwere u{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--ink) 16%,transparent)}.schwere [data-n="1"] u:first-child,.schwere [data-n="2"] u:not(:last-child),.schwere [data-n="3"] u{background:var(--ink)}
 #dmehr .zeile .seg button{min-width:44px;padding:0 13px}.umbruch{flex-wrap:wrap;padding:8px 0}@media(max-width:700px){#dmehr .zeile .seg button{min-width:40px;padding:0 9px}#dmehr .schau{gap:10px}#dmehr .schau i{width:auto;min-width:78px;height:64px;padding:0 10px}#dmehr .zeile .seg{flex:none}#dmehr .schau i{min-width:0!important}#dmehr .schau button{flex:1 1 0;min-width:0;font-size:14px;justify-items:stretch;text-align:center}}
 .schau{display:flex;gap:18px;justify-content:center;padding:18px 0 14px;border-bottom:1px solid var(--line)}.schau button{display:grid;justify-items:center;gap:10px;background:transparent;padding:0;border-radius:14px;font-weight:500;font-size:16px}
 .schau i{--a:#f2f2f7;--b:#fff;--c:#1c1c1e;display:grid;align-content:center;gap:7px;width:112px;height:78px;padding:0 14px;border-radius:14px;background:var(--a);box-shadow:inset 0 0 0 1px #8886}.schau u{height:12px;border-radius:4px;background:var(--b);box-shadow:inset 24px 0 0 -8px var(--pri)}.schau u:first-child{width:60%;height:7px;background:var(--c);box-shadow:none}
@@ -1075,14 +1076,25 @@ function zielRunde(quote){
   const e=E(),a=e.ausw;if(lauf.art==='vor'||stellen||kursDa()&&kurs.passt()||!S.runden||a&&a.auto!==false&&!auswBereich().every(i=>a.weg.includes(i))||S.steigern&&lauf.art==='mit'&&pzVon(e.bpm)<100)return false;
   zielStand();rein.n=quote>=95?rein.n+1:0;zielStand();if(rein.n<S.runden)return false;
   const n=rein.n;stopp();rein.n=0;zielStand();letzt={q:-1,k:0};stelleAuf(startQ());zielFenster(n);return true}
+/* Wie schwer ein nächster Schritt gegenüber der eben geschafften Stelle ist: 1 leicht, 2 mittel, 3 schwer */
+function aufwand(a,b,hand){ // Griffe je Viertel; Zusammenklänge, Sprünge und versetzte Hände zählen mehr
+  const h={l:new Map(),r:new Map()};let w=0;
+  for(const n of noten)if(n.takt>=a&&n.takt<=b&&h[n.hand]&&(hand==='b'||n.hand===hand)){const k=n.q.toFixed(3);h[n.hand].has(k)||h[n.hand].set(k,[]);h[n.hand].get(k).push(n.p)}
+  for(const m of[h.l,h.r]){let vor=null;for(const[k,g]of[...m].sort((x,y)=>x[0]-y[0])){const mitte=(Math.min(...g)+Math.max(...g))/2;w+=1+.35*(g.length-1)+(vor==null?0:Math.min(1.5,Math.max(0,Math.abs(mitte-vor)-5)*.12));vor=mitte;if(h.l.size&&h.r.size&&!(h.l.has(k)&&h.r.has(k)))w+=.3}}
+  return w/Math.max(1,takte[b].ende-takte[a].q)}
+const dichte=(a,b,hand,pz)=>aufwand(a,b,hand)*stueck.grund*pz/6000; // Griffe je Sekunde
+function standVon(a,b,hand){const l=[];for(let i=a;i<=b;i++){const x=stueck.stand?.[hand]?.[i];if(x==null)return null;l.push(x)}return l.reduce((x,y)=>x+y,0)/l.length}
+const schrittMit=(a,b,hand,pz)=>{const d=dichte(a,b,hand,pz);return d<=2.5?1:d<=5?2:3};
+const schrittHaende=(a,b,hand)=>standVon(a,b,'b')>=.9?1:(standVon(a,b,hand==='l'?'r':'l')>=.9?2:3)-(aufwand(a,b,'b')<=1.35*aufwand(a,b,hand)?1:0);
+const schrittWeiter=(a,b,hand,c,d)=>{const s=standVon(c,d,hand);if(s!=null&&(s>=.9||s<.6))return s>=.9?1:3;const v=aufwand(c,d,hand)/Math.max(.1,aufwand(a,b,hand));return v<=.85?1:v<=1.3?2:3};
 function zielFenster(n){
-  const e=E(),[a,b]=e.schleife,l=b-a+1,pz=pzVon(e.bpm),nr=(x,y)=>taktVon(stueck,{a:x,b:y}).replace('–',' bis '),reihe=[],tu=(t,f)=>reihe.push([t,f]),los=neu=>()=>{aendere(()=>Object.assign(e,neu));letzteZeile=-1;stelleAuf(startQ());setTimeout(start,250)};
-  if(e.modus==='warten'){const z=Math.min(pz,70);tu(`Im Takt mitspielen, ${z} % Tempo`,los({modus:'mit',bpm:bpmBei(z)}))}
-  else if(pz<100){const z=pz+5;tu(`Etwas schneller, ${z} % Tempo`,los({bpm:bpmBei(z)}))}
-  if(zweiHaende&&e.hand!=='b')tu('Mit beiden Händen',los({hand:'b',modus:'warten'}));
-  if(b+1<takte.length){const y=Math.min(takte.length-1,b+l);tu(`Weiter mit ${nr(b+1,y)}`,los({schleife:[b+1,y],modus:'warten'}))}
+  const e=E(),[a,b]=e.schleife,l=b-a+1,pz=pzVon(e.bpm),nr=(x,y)=>taktVon(stueck,{a:x,b:y}).replace('–',' bis '),reihe=[],tu=(t,f,w)=>reihe.push([t,f,w]),los=neu=>()=>{aendere(()=>Object.assign(e,neu));letzteZeile=-1;stelleAuf(startQ());setTimeout(start,250)};
+  if(e.modus==='warten'){const z=Math.min(pz,70);tu(`Im Takt mitspielen, ${z} % Tempo`,los({modus:'mit',bpm:bpmBei(z)}),schrittMit(a,b,e.hand,z))}
+  else if(pz<100){const z=pz+5;tu(`Etwas schneller, ${z} % Tempo`,los({bpm:bpmBei(z)}),dichte(a,b,e.hand,z)>5?2:1)}
+  if(zweiHaende&&e.hand!=='b')tu('Mit beiden Händen',los({hand:'b',modus:'warten'}),schrittHaende(a,b,e.hand));
+  if(b+1<takte.length){const y=Math.min(takte.length-1,b+l);tu(`Weiter mit ${nr(b+1,y)}`,los({schleife:[b+1,y],modus:'warten'}),schrittWeiter(a,b,e.hand,b+1,y))}
   const liegt=(stueck.stellen||[]).some(s=>s.h===e.hand&&s.a<=b&&s.b>=a);if(!istTechnik(stueck.id)&&!liegt)tu('Morgen noch einmal vorlegen',()=>{neueStelle(a,Math.min(b,a+7),e.hand,inTagen(1));merkeStueck();meldung('Morgen findest du die Stelle unter „Schwere Stellen“.',4000)});
-  const echt=echtReif().find(x=>x.t>=a&&x.t<=b);if(echt)reihe.unshift([`Takt ${takte[echt.t].n} mit den echten Noten`,()=>echtProbe(echt)]);
+  const echt=echtReif().find(x=>x.t>=a&&x.t<=b);if(echt)reihe.unshift([`Takt ${takte[echt.t].n} mit den echten Noten`,()=>echtProbe(echt),2]);
   zielZeig('Geschafft!',`${nr(a,b)}: ${n} saubere Runden hintereinander. Das reicht. Morgen kurz auffrischen bringt mehr, als es jetzt noch öfter zu wiederholen.${liegt?' Die Stelle liegt dafür schon unter „Schwere Stellen“.':''}`,reihe,'Nochmal dieselbe Stelle')}
 $('zraus').onclick=()=>{$('dziel').close();$('zurueck').click()};$('znochmal').onclick=()=>{$('dziel').close();setTimeout(start,60)};$('zplan').onclick=()=>{$('dziel').close();setTimeout(()=>$('planweiter').click(),60)};
 
@@ -1966,7 +1978,7 @@ function kursLos(neu,text){ // nächsten Schritt einstellen und nach kurzer Paus
   meldung(text,2600);const k=kurs;clearTimeout(k.uhr);k.uhr=setTimeout(()=>{if(kurs===k&&!lauf&&!imHeim&&!document.querySelector('dialog[open]'))start()},1800)}
 function zielZeig(titel,text,reihe,nochmal){ // Fenster nach einem geschafften Schritt
   $('ztitel').textContent=titel;$('ztext').textContent=text;$('zliste').innerHTML='';
-  for(const[t,f]of reihe){const k=document.createElement('button');k.className='breit';k.textContent=t;k.onclick=()=>{$('dziel').close();f()};$('zliste').append(k)}
+  for(const[t,f,w]of reihe){const k=document.createElement('button');k.className='breit';k.textContent=t;const wort=['','Leicht','Mittel','Schwer'][w];if(w)k.ariaLabel=`${t}, Schwierigkeit: ${wort}`,k.insertAdjacentHTML('beforeend',`<span class="schwere">${wort}<i data-n="${w}" aria-hidden="true"><u></u><u></u><u></u></i></span>`);k.onclick=()=>{$('dziel').close();f()};$('zliste').append(k)}
   $('zliste').hidden=!reihe.length;$('znochmal').textContent=nochmal;$('zplan').hidden=$('planweiter').hidden;zeig($('dziel'))}
 
 /* ---------- Daumen-Schule: Untersetzen in kleinen Schritten ---------- */
