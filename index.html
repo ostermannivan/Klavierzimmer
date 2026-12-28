@@ -75,7 +75,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .knoepfe{display:flex;gap:10px;flex-wrap:wrap}
 .streifen{display:flex;gap:3px;height:8px;margin:0 0 10px}
 .streifen i{flex:1;border-radius:3px;background:color-mix(in srgb,var(--ink) 11%,transparent)}
-.streifen .halb{background:color-mix(in srgb,var(--zeiger) 42%,var(--fl))}.streifen .gut{background:var(--zeiger)}
+.streifen .gut{background:color-mix(in srgb,var(--ok) 80%,var(--fl))}.streifen .halb{background:#eeb03c}.streifen .schwach{background:color-mix(in srgb,var(--bad) 80%,var(--fl))}
 .karte .streifen{height:5px;margin:0}
 .zwei{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin:18px 0}
 .woche p{margin:6px 0 16px;color:var(--mut)}
@@ -169,9 +169,11 @@ header>button{background:transparent}header>.symb{color:var(--prix)}header>.symb
 #groesse button{padding:0;width:40px;font-size:20px;color:var(--ink)}#groesse #normal{width:auto;min-width:62px;font-size:15px;font-variant-numeric:tabular-nums;padding:0 4px}
 #groesse #normal.ab{background:var(--akz);color:var(--akzt);font-weight:650}
 header .pille,header .seg{flex:none;white-space:nowrap}
-@media(max-width:1000px){#miditext{display:none}header:has(.pille:not([hidden])) #groesse{display:none}}
-@media(max-width:700px){header #ansicht,header #malen{display:none}header{gap:0;padding:max(4px,env(safe-area-inset-top)) 4px 4px}#groesse button{width:32px}#groesse #normal{min-width:50px;font-size:14px}#groesse{flex:none}#midi{padding:0 6px}header>.symb{width:40px}.pille b,header .pille .ic{display:none}header .pille{padding:0 10px;font-size:13px;min-width:0}#bib{padding:0 2px}}
-body.spielt.voll header{display:none}
+#planuhr{border-radius:20px;padding:0 13px 0 11px;gap:8px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}#planuhr i{width:17px;height:17px;border-radius:50%;background:conic-gradient(var(--ok) var(--q,0%),color-mix(in srgb,var(--ink) 18%,transparent) 0);-webkit-mask:radial-gradient(closest-side,transparent 62%,#000 66%);mask:radial-gradient(closest-side,transparent 62%,#000 66%)}#planuhr.ruht{color:var(--mut)}#planuhr.da i{background:var(--ok)}
+header .kurz{display:none}
+@media(max-width:1000px){header .lang{display:none}header .pille .kurz{display:block}.uebtstellen header #bib,.uebtstellen header #malen{display:none}#miditext{display:none}header:has(.pille:not([hidden])) #groesse{display:none}}
+@media(max-width:700px){.uebtstellen header #bansicht{display:none}header #ansicht,header #malen{display:none}header{gap:0;padding:max(4px,env(safe-area-inset-top)) 4px 4px}#groesse button{width:32px}#groesse #normal{min-width:50px;font-size:14px}#groesse{flex:none}#midi{padding:0 6px}header>.symb{width:40px}.pille b,header .pille .ic{display:none}header .pille{padding:0 10px;font-size:13px;min-width:0}#bib{padding:0 2px}}
+body.spielt.voll:not(.uebung) header{display:none}
 
 /* ---------- Menüs am Knopf ---------- */
 #mdeck{position:fixed;inset:0;z-index:40}
@@ -399,7 +401,7 @@ dialog p{margin:8px 0}
 <header>
   <button id="zurueck" class="symb" aria-label="Zur Startseite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-links"/></svg></button><button id="bib" aria-haspopup="dialog"><span id="bibt">Stück wählen</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-runter"/></svg></button>
   <span class="weit"></span>
-  <button id="stpille" class="pille" hidden></button><button id="kpille" class="pille" hidden></button><button id="apille" class="pille" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-auswendig"/></svg><span></span></button><button id="planweiter" class="pille" hidden></button>
+  <button id="stpille" class="pille" hidden></button><button id="kpille" class="pille" hidden></button><button id="apille" class="pille" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-auswendig"/></svg><span></span></button><span id="planuhr" class="pille" role="timer" hidden><i></i><span></span></span><button id="planweiter" class="pille" hidden></button>
   <button id="midi" aria-label="Klavier verbinden"><span id="miditext">Klavier verbinden</span></button>
   <div class="seg" id="ansicht" role="group" aria-label="Darstellung"><button data-v="noten">Noten</button><button data-v="fallend">Fallend</button></div>
   <div class="seg" id="groesse" role="group" aria-label="Notengröße"><button id="kleiner" aria-label="Noten kleiner, mehr Takte pro Zeile">−</button><button id="normal" aria-label="Zurück auf 100 Prozent">100 %</button><button id="groesser" aria-label="Noten größer, weniger Takte pro Zeile">+</button></div>
@@ -1042,11 +1044,12 @@ function start(){
   if(!stueck)return;tonAn();schleifeZu();leisteZu();let mikHinweis='';if(nurMik()&&E().modus==='mit'){E().modus='warten';mikHinweis='Mit dem Mikrofon prüft die App im Modus „Warten“.'}
   const r=route(),alle=r.flatMap((x,k)=>schritte.filter(s=>s.q>=x.a-1e-3&&s.q<x.b-1e-3).map(s=>({...s,v:x.v+s.q-x.a,k})));
   let v=zuV(r,aktQ);if(v==null||!alle.some(s=>s.v>=v-1e-3&&s.noten.some(meine)))v=0;
-  runde=1;lauf={art:E().modus,seit:jetzt(),r,alle,ziel:r.at(-1).v+r.at(-1).b-r.at(-1).a,k:-1};stueck.zuletzt=Date.now();band=[];try{navigator.wakeLock?.request('screen').then(w=>wach=w).catch(()=>{})}catch{}
+  runde=1;lauf={art:E().modus,seit:jetzt(),zeit:0,tast:jetzt(),r,alle,ziel:r.at(-1).v+r.at(-1).b-r.at(-1).a,k:-1};stueck.zuletzt=Date.now();if(!stellen&&planNr==null)stueck.haupt=stueck.zuletzt;band=[];try{navigator.wakeLock?.request('screen').then(w=>wach=w).catch(()=>{})}catch{}
   meldung(mikHinweis);document.body.classList.add('spielt');beginne(v);zeigeStand();
 }
+const laufZeit=()=>lauf.art==='warten'?lauf.zeit+Math.min(jetzt()-lauf.tast,20000):jetzt()-lauf.seit; // beim Warten zählen Pausen höchstens 20 Sekunden
 function stopp(){
-  if(!lauf)return;ampelZu();werte();if(lauf.art!=='vor')uebezeit(jetzt()-lauf.seit);cancelAnimationFrame(lauf.raf);clearInterval(lauf.takt);clearTimeout(lauf.warte);clearTimeout(lauf.zus);letzt={q:aktQ,k:Math.max(0,lauf.k)};lauf=null;stille();document.body.classList.remove('spielt');
+  if(!lauf)return;ampelZu();werte();if(lauf.art!=='vor')uebezeit(laufZeit());cancelAnimationFrame(lauf.raf);clearInterval(lauf.takt);clearTimeout(lauf.warte);clearTimeout(lauf.zus);letzt={q:aktQ,k:Math.max(0,lauf.k)};lauf=null;stille();document.body.classList.remove('spielt');
   try{wach?.release()}catch{}wach=null;erwartet=null;
   if(stueck){merkeStueck();zeigeStand();zeigeTasten();lagen()}
 }
@@ -1134,6 +1137,7 @@ function begleite(a,b){
 }
 function druck(p,v=.6){
   if(imHeim&&tab==='gehoer')return hoerDruck(p);if(imHeim||pr)return;
+  if(lauf?.art==='warten'){const t=jetzt();lauf.zeit+=Math.min(t-lauf.tast,20000);lauf.tast=t}
   let ton=null;if(lauf&&lauf.art!=='vor'){const o=lauf.art==='mit'?vonV(lauf.r,Math.max(lauf.von,laufV())):{q:aktQ,i:Math.max(0,takte.findLastIndex(x=>x.q<=aktQ+1e-3))};band.push(ton={p,v,t:jetzt(),g:true,q:o.q,m:o.i})}
   if(!lauf||lauf.art==='vor'){gedrueckt.set(p,' ');zeigeTasten();return}
   let gut=false;
@@ -1240,8 +1244,8 @@ async function stellenLos(l){if(!l.length)return false;stellenEnde();stellen={l,
 async function stelleLos(){
   const s=stellen,x=s.l[s.i],o=stueck?.id===x.id?stueck:await tx1(x.id);if(!o||!await oeffne(o,true))return stellenEnde(),false;const e=E();
   s.id=o.id;s.alt={schleife:e.schleife,hand:e.hand,modus:e.modus,bpm:e.bpm,ausw:e.ausw};s.sauber=0;Object.assign(e,{schleife:[x.a,Math.min(x.b,takte.length-1)],hand:zweiHaende?x.h:'b',modus:'warten',bpm:Math.max(20,Math.round(stueck.grund*.7)),ausw:null});
-  verstecke();blass();lagen();letzteZeile=-1;stelleAuf(startQ());zeigeStand();stellenKnopf();return true}
-function stellenKnopf(){$('stpille').hidden=!stellen;if(stellen)$('stpille').innerHTML=`<span>Stelle ${stellen.i+1} von ${stellen.l.length}</span><span class="fach">${[0,1].map(i=>`<i class="${i<stellen.sauber?'da':''}"></i>`).join('')}</span>${stellen.i+1<stellen.l.length?'<b>Überspringen</b>':'<b>Beenden</b>'}`}
+  verstecke();blass();lagen();letzteZeile=-1;stelleAuf(startQ());zeigeStand();stellenKnopf();const nr=s.i;setTimeout(()=>{if(stellen===s&&s.i===nr)vonSelbst()},0);return true}
+function stellenKnopf(){planUhr();$('stpille').hidden=!stellen;if(stellen)$('stpille').innerHTML=`<span>Stelle ${stellen.i+1} von ${stellen.l.length}</span><span class="fach">${[0,1].map(i=>`<i class="${i<stellen.sauber?'da':''}"></i>`).join('')}</span>${stellen.i+1<stellen.l.length?'<b class="lang">Überspringen</b><svg class="ic kurz" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l7 6-7 6zM17 6v12"/></svg>':'<b>Beenden</b>'}`;$('stpille').ariaLabel=stellen?`Stelle ${stellen.i+1} von ${stellen.l.length}, ${stellen.i+1<stellen.l.length?'überspringen':'beenden'}`:''}
 function stellenZurueck(){if(stellen?.alt&&stueck?.id===stellen.id){Object.assign(E(),stellen.alt);merkeStueck()}if(stellen)stellen.alt=null}
 function stellenEnde(){if(!stellen)return;stopp();stellenZurueck();stellen=null;stellenKnopf()}
 async function stelleWeiter(){stopp();stellenZurueck();if(!stellen)return;if(++stellen.i<stellen.l.length)return stelleLos();const n=stellen.gut||0;stellen=null;stellenKnopf();tab='stellen';await zeigeHeim();if(n)meldung(n===1?'Eine Stelle geschafft. Sie kommt später wieder.':`${n} Stellen geschafft. Sie kommen später wieder.`,5000)}
@@ -1359,7 +1363,7 @@ $('bpm').oninput=e=>{fuell(e.target);if(stueck)$('tempo').textContent=`${e.targe
 $('bpm').onchange=e=>stueck&&aendere(()=>E().bpm=bpmBei(+e.target.value));
 for(const[k,d]of[['tminus',-5],['tplus',5]])$(k).onclick=()=>stueck&&aendere(()=>E().bpm=bpmBei(Math.max(30,Math.min(100,pzVon(E().bpm)+d))));
 const zeigLaut=()=>{$('laut').value=S.laut;fuell($('laut'));$('lautw').textContent=S.laut?S.laut+' %':'aus'};zeigLaut();$('laut').oninput=e=>{S.laut=+e.target.value;zeigLaut();merke()};
-$('start').onclick=()=>lauf?stopp():start();
+$('start').onclick=()=>{if(lauf?.selbst&&jetzt()-lauf.selbst<1200)return;lauf?stopp():start()};
 $('anfang').onclick=()=>{if(!stueck)return;const l=!!lauf;stopp();letzteZeile=-1;letzt={q:-1,k:0};stelleAuf(startQ());if(l)start()};
 /* Schleife einstellen: Die Leiste bleibt offen, jeder weitere Tipp auf einen Takt verlängert oder verkürzt */
 $('schleife').onclick=()=>{if(stueck)wahl?schleifeZu():schleifeAuf()};
@@ -1457,7 +1461,7 @@ function werte(){
 const taktStand=(o,i)=>o.stand?.b?.[i];
 const stufe=w=>w==null?'':w>=.9?'gut':w>=.6?'halb':'schwach';
 const sitzen=o=>Array.from({length:o.anzahl||0},(_,i)=>i).filter(i=>taktStand(o,i)>=.9).length;
-const streifen=o=>`<div class="streifen" aria-hidden="true">${Array.from({length:Math.min(o.anzahl||0,48)},(_,i)=>{const n=o.anzahl,k=n>48?Math.floor(i*n/48):i,s=stufe(taktStand(o,k));return`<i class="${s==='schwach'?'halb':s}"></i>`}).join('')}</div>`;
+const streifen=o=>`<div class="streifen" aria-hidden="true">${Array.from({length:Math.min(o.anzahl||0,48)},(_,i)=>{const n=o.anzahl,k=n>48?Math.floor(i*n/48):i,s=stufe(taktStand(o,k));return`<i class="${s}"></i>`}).join('')}</div>`;
 function schwierigeStelle(){ // die schwächsten bis zu vier Takte am Stück
   const st=stueck.stand?.[E().hand]||{};if(!Object.keys(st).length)return null;let best=null;const n=Math.min(4,takte.length);
   for(let a=0;a+n<=takte.length;a++){let s=0,k=0;for(let i=a;i<a+n;i++)if(st[i]!=null){s+=1-st[i];k++}if(k&&s>.02&&(!best||s>best.s))best={a,b:a+n-1,s}}
@@ -1512,11 +1516,15 @@ for(const k of['stagk','swochek'])$(k).onclick=()=>{rMonat=0;serieZeig();zeig($(
 $('rzur').onclick=()=>{rMonat--;serieZeig()};$('rvor').onclick=()=>{rMonat++;serieZeig()};$('dserie').addEventListener('close',()=>{if(imHeim)serieKarte()});
 function serieJubel(){const s=serien(),et=ETAPPEN.includes(s.tag),w=s.dieseWoche===S.wochentage; // einmal am Tag, sobald der Tag zählt
   setTimeout(()=>meldung((et?`🔥 ${s.tag} Tage in Folge! Das ist eine neue Etappe.`:s.tag>1?`🔥 Tag ${s.tag} deiner Streak.`:'🔥 Der erste Tag deiner Streak.')+(w?` Und die Woche ist geschafft, ${mz(s.woche,'Woche','Wochen')} in Folge.`:''),5000),900)}
+/* Das Stück, an dem gerade wirklich gearbeitet wird: zuletzt selbst gewählt oder neu eingelesen. Schwere Stellen und Wiederholungen aus anderen Stücken ändern es nicht. */
+async function hauptStueck(l){
+  for(const o of l)if(o.haupt==null){o.haupt=/^s\d/.test(o.id)?o.zuletzt||o.neu||0:(o.zuletzt||0)/1000;const x=stueck?.id===o.id?stueck:o;x.haupt=o.haupt;await sichere(x)}
+  return l.reduce((a,b)=>b.haupt>a.haupt?b:a,l.find(o=>o.id===stueck?.id)||l[0])}
 async function zeigeHeim(){
-  stopp();stellenEnde();menueZu();schleifeZu();leisteZu();andockZu();taktungZu();imHeim=true;kursEnde();pedalAnz();$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;
+  stopp();stellenEnde();menueZu();schleifeZu();leisteZu();andockZu();taktungZu();imHeim=true;kursEnde();pedalAnz();$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;planUhr();
   const vorher=stueck;let neuGeladen=false;for(const o of await alle())if(!o.anzahl){try{await ladeStueck(o);o.bild&&await sichere(o);neuGeladen=true}catch{}}
   if(neuGeladen&&vorher)await ladeStueck(vorher);
-  const l=(await lieder()).sort((a,b)=>(b.zuletzt||b.neu||0)-(a.zuletzt||a.neu||0)),w=l.find(o=>o.id===stueck?.id)||l[0];
+  const l=(await lieder()).sort((a,b)=>(b.zuletzt||b.neu||0)-(a.zuletzt||a.neu||0)),w=await hauptStueck(l);
   const n=sitzen(w),z=w.anzahl||0,schwer=w.stand&&Object.values(w.stand).some(h=>Object.values(h).some(x=>x<.9));
   document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
   const wegAn=w.weg?.von&&w.weg.n<w.weg.von&&w.weg.n>0;$('datum').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
@@ -1710,28 +1718,41 @@ function bauePlan(l,w){
   plan={tag:heute(),ziel:z,v:3,p:[...(dm?[{art:'daumen',min:dm,s:0}]:[]),...(a?[{art:'leiter',ton:w.ton||'C-Dur',min:a,s:0}]:[]),...(bl?[{art:'blatt',min:bl,s:0}]:[]),{art:'stelle',id:w.id,min:Math.max(1,z-a-c-bl-dm),s:0},{art:'ganz',id:(kann||w).id,kann:!!kann,min:c,s:0}]};planMerke()}
 function zeigePlan(l,w){
   if(plan?.tag!==heute()||(plan.ziel!==S.ziel&&!plan.p.some(x=>x.s))||plan.p.some(x=>x.id&&!l.some(o=>o.id===x.id)))bauePlan(l,w);
+  if(!w.id.startsWith('technik')&&plan.p.some(x=>x.id&&!x.s&&!x.kann&&x.id!==w.id)){plan.p.forEach(x=>{if(x.id&&!x.s&&!x.kann)x.id=w.id});planMerke()} // was noch nicht begonnen ist, folgt dem aktuellen Stück
   if(plan.v!==3){if(plan.p.some(x=>x.s)){plan.v=3;plan.p.splice(0,plan.p[0].art==='leiter'&&!plan.p[0].s?1:0,{art:'daumen',min:2,s:0});planMerke()}else bauePlan(l,w)}
-  const na=x=>{if(x.art==='daumen')return[`Daumen-Schule, Stufe ${daumen().stufe}`,DAUMEN[daumen().stufe-1].t];if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id);return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(vTitel(o)),x.art==='stelle'?faellige(l).length?`${faellige(l).length===1?'Eine schwere Stelle wartet':faellige(l).length+' schwere Stellen warten'}`:(!o.weg?.von?'Lernweg: Abschnitt für Abschnitt':o.weg.text?'Lernweg: '+esc(o.weg.text):o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
+  const na=x=>{if(x.art==='daumen')return[`Daumen-Schule, Stufe ${daumen().stufe}`,DAUMEN[daumen().stufe-1].t];if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id),f=x.art==='stelle'?planStellen(l,x.id):[],eig=f.filter(s=>s.id===x.id).length;if(f.length&&!eig)return['Schwere Stellen',(f.length===1?'Eine Stelle':f.length+' Stellen')+' aus '+(new Set(f.map(s=>s.id)).size>1?'anderen Stücken':'„'+esc(vTitel(f[0].o))+'“')];return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(vTitel(o)),x.art==='stelle'?eig?(eig===1?'Eine schwere Stelle wartet':eig+' schwere Stellen warten')+(f.length>eig?`, danach ${f.length-eig} aus anderen Stücken`:''):(!o.weg?.von?'Lernweg: Abschnitt für Abschnitt':o.weg.text?'Lernweg: '+esc(o.weg.text):o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen, das kannst du schon':'Einmal ganz durchspielen']};
   const n=plan.p.findIndex(x=>!planDa(x)),sum=plan.p.reduce((s,x)=>s+x.min,0);
   $('plan').innerHTML=`<div class="kopfz"><h2>Übeplan, ${sum} Minuten</h2>${n<0?'':`<button class="haupt" data-i="${n}">${plan.p.some(x=>x.s)?'Weiter':'Starten'}</button>`}</div>`+plan.p.map((x,i)=>{const[a,b]=na(x),d=planDa(x);return`<button class="punkt" data-i="${i}"><span class="ring${d?' da':''}" style="--q:${Math.min(100,x.s/x.min/.6)}%">${d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>':''}</span><span><b>${a}</b><span>${b}</span></span><span class="min">${d?'geschafft':x.min+' Min.'}</span></button>`}).join('');
 }
 $('plan').onclick=e=>{const b=e.target.closest('[data-i]');if(b)planLos(+b.dataset.i)};
+const planStellen=(l,id)=>{const f=faellige(l);return[...f.filter(s=>s.id===id),...f.filter(s=>s.id!==id)]}; // zuerst die Stellen aus dem aktuellen Stück
 async function planLos(i){
   const x=plan.p[i];let ok=true;stopp();
-  const f=x.art==='stelle'?faellige(await lieder()):[];
-  if(f.length){ok=await stellenLos(f);if(ok){planNr=i;planKnopf()}return}
+  const f=x.art==='stelle'?planStellen(await lieder(),x.id):[];
+  if(f.length){planNr=i;ok=await stellenLos(f);if(!ok)planNr=null;planKnopf();return}
   if(x.art==='daumen')ok=await daumenLos();
   else if(x.art==='leiter')ok=await uebeTechnik(x.ton,'leiter',S.wokt);
   else if(x.art==='blatt')ok=await blattLos(!!(blatt().tag===heute()&&blatt().gewertet));
   else{ok=await oeffne((stueck?.id===x.id?stueck:await tx1(x.id)));if(!ok)return;
-    if(x.art==='stelle'&&wegStand().offen){wegLos(wegStand().offen);planNr=i;planKnopf();return}
+    if(x.art==='stelle'&&wegStand().offen){wegLos(wegStand().offen);planNr=i;planKnopf();vonSelbst();return}
     if(x.art==='stelle'){const s=schwierigeStelle(),st=stueck.stand?.[E().hand]||{};let a=takte.findIndex((_,k)=>st[k]==null);if(a<0)a=0;E().schleife=s||[a,Math.min(takte.length-1,a+3)];E().modus='warten';E().bpm=Math.max(20,Math.round(stueck.grund*.7))}
     else{E().schleife=null;E().hand='b'}
     blass();lagen();letzteZeile=-1;stelleAuf(startQ());merkeStueck();zeigeStand()}
-  if(ok){planNr=i;planKnopf()}
+  if(ok){planNr=i;planKnopf();if(x.id)vonSelbst()}
 }
-function planZeit(s){if(planNr==null||!plan?.p[planNr])return;const x=plan.p[planNr],vor=planDa(x);x.s+=s;planMerke();if(!vor&&planDa(x))setTimeout(()=>meldung(plan.p.every(planDa)?'Geschafft! Das war dein Übeplan für heute.':'Dieser Teil vom Übeplan ist geschafft. Oben geht es weiter.',6000),50);planKnopf()}
-function planKnopf(){const n=planNr==null?-1:plan.p.findIndex((x,i)=>i!==planNr&&!planDa(x)&&(i>planNr||planDa(plan.p[planNr]))),b=$('planweiter');b.hidden=n<0;b.textContent=`Übeplan: weiter mit Teil ${n+1}`;b.onclick=()=>planLos(n)}
+const planFertig=()=>meldung(plan.p.every((x,i)=>i===planNr||planDa(x))?'Geschafft! Das war dein Übeplan für heute.':'Die Zeit für diesen Teil ist geschafft. Spiel ruhig zu Ende, oben geht es weiter.',6000);
+function planZeit(s){if(planNr==null||!plan?.p[planNr])return;const x=plan.p[planNr],vor=planDa(x);x.s+=s;planMerke();if(!vor&&planDa(x)&&!x.gesagt){x.gesagt=true;setTimeout(planFertig,50)}planKnopf()}
+/* Kleine Uhr in der Kopfzeile: Sie läuft nur mit, solange gespielt wird */
+let planTakt=null;
+function planUhr(){
+  const x=planNr==null||imHeim?null:plan?.p[planNr],u=$('planuhr');u.hidden=!x;document.body.classList.toggle('uebung',!!x||!!stellen);document.body.classList.toggle('uebtstellen',!!stellen); // Uhr und Überspringen bleiben auch beim Spielen sichtbar
+  if(!x){clearInterval(planTakt);planTakt=null;return}
+  planTakt||=setInterval(planUhr,500);const s=x.s+(lauf&&lauf.art!=='vor'?laufZeit()/1000:0),rest=Math.max(0,Math.ceil(x.min*60-s)),da=rest<=0||planDa(x);
+  u.classList.toggle('da',da);u.classList.toggle('ruht',!lauf&&!da);u.style.setProperty('--q',Math.min(100,s/x.min/.6)+'%');u.lastElementChild.textContent=da?'Geschafft':`${Math.floor(rest/60)}:${String(rest%60).padStart(2,'0')}`;
+  u.ariaLabel=da?'Zeit für diesen Teil geschafft':`Noch ${Math.floor(rest/60)} Minuten ${rest%60} Sekunden`;
+  if(da&&lauf&&!x.gesagt){x.gesagt=true;planFertig()}}
+const vonSelbst=()=>{const s=stueck;setTimeout(()=>{if(stueck===s&&!lauf&&!imHeim&&!pr&&E().modus==='warten'&&!document.querySelector('dialog[open]')){start();if(lauf)lauf.selbst=jetzt()}},600)}; // im Modus „Warten“ geht es ohne Tippen los
+function planKnopf(){const n=planNr==null?-1:plan.p.findIndex((x,i)=>i!==planNr&&!planDa(x)&&(i>planNr||planDa(plan.p[planNr]))),b=$('planweiter');b.hidden=n<0;b.innerHTML=`<span><span class="lang">Weiter mit </span>Teil ${n+1}</span><svg class="ic kurz" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg>`;b.ariaLabel=`Übeplan: weiter mit Teil ${n+1}`;b.onclick=()=>planLos(n);planUhr()}
 
 const blobVon=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 async function seitenVon(dateien){ // zählt die Seiten und zeichnet jede erst, wenn sie dran ist
@@ -2207,7 +2228,7 @@ async function los_gehts(){
   for(const[id,titel,f,komponist]of BEISPIELE)if(!da.has(id))await sichere({id,titel,komponist,daten:new TextEncoder().encode(f()).buffer,neu:0});
   let letztes;try{letztes=localStorage.getItem('kz-letztes')}catch{}
   for(const o of await alle())if(!o.anzahl||!o.bild){try{await ladeStueck(o);await sichere(o)}catch(e){console.warn(o.titel,e)}}
-  const l=await lieder(),w=l.find(o=>o.id===letztes)||l.find(o=>o.id==='beispiel-menuett')||l[0];
+  const l=await lieder(),w=l.find(o=>o.id===letztes)||(await hauptStueck(l));
   try{await ladeStueck(w)}catch{await ladeStueck(l.find(o=>o.id==='beispiel-menuett'))}
   ansicht();await zeigeHeim();malFall();nachAbsturz();
   midiAn(true);window.bereit=true;
