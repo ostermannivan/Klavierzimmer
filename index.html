@@ -1093,9 +1093,10 @@ function zielFenster(n){
   else if(pz<100){const z=pz+5;tu(`Etwas schneller, ${z} % Tempo`,los({bpm:bpmBei(z)}),dichte(a,b,e.hand,z)>5?2:1)}
   if(zweiHaende&&e.hand!=='b')tu('Mit beiden Händen',los({hand:'b',modus:'warten'}),schrittHaende(a,b,e.hand));
   if(b+1<takte.length){const y=Math.min(takte.length-1,b+l);tu(`Weiter mit ${nr(b+1,y)}`,los({schleife:[b+1,y],modus:'warten'}),schrittWeiter(a,b,e.hand,b+1,y))}
+  const dann=reihe.find(x=>x[2]<3)||reihe.at(-1); // im Übeplan geht es damit von selbst weiter
   const liegt=(stueck.stellen||[]).some(s=>s.h===e.hand&&s.a<=b&&s.b>=a);if(!istTechnik(stueck.id)&&!liegt)tu('Morgen noch einmal vorlegen',()=>{neueStelle(a,Math.min(b,a+7),e.hand,inTagen(1));merkeStueck();meldung('Morgen findest du die Stelle unter „Schwere Stellen“.',4000)});
   const echt=echtReif().find(x=>x.t>=a&&x.t<=b);if(echt)reihe.unshift([`Takt ${takte[echt.t].n} mit den echten Noten`,()=>echtProbe(echt),2]);
-  zielZeig('Geschafft!',`${nr(a,b)}: ${n} saubere Runden hintereinander. Das reicht. Morgen kurz auffrischen bringt mehr, als es jetzt noch öfter zu wiederholen.${liegt?' Die Stelle liegt dafür schon unter „Schwere Stellen“.':''}`,reihe,'Nochmal dieselbe Stelle')}
+  zielZeig('Geschafft!',`${nr(a,b)}: ${n} saubere Runden hintereinander. Das reicht. Morgen kurz auffrischen bringt mehr, als es jetzt noch öfter zu wiederholen.${liegt?' Die Stelle liegt dafür schon unter „Schwere Stellen“.':''}`,reihe,'Nochmal dieselbe Stelle',[`${nr(a,b)}: ${n} saubere Runden.${dann?` Weiter: ${dann[0]}.`:''}`,dann?.[1]])}
 $('zraus').onclick=()=>{$('dziel').close();$('zurueck').click()};$('znochmal').onclick=()=>{$('dziel').close();setTimeout(start,60)};$('zplan').onclick=()=>{$('dziel').close();setTimeout(()=>$('planweiter').click(),60)};
 
 /* Warten */
@@ -1245,7 +1246,8 @@ async function stelleLos(){
 function stellenKnopf(){planUhr();$('stpille').hidden=!stellen;if(stellen)$('stpille').innerHTML=`<span>Stelle ${stellen.i+1} von ${stellen.l.length}</span><span class="fach">${[0,1].map(i=>`<i class="${i<stellen.sauber?'da':''}"></i>`).join('')}</span>${stellen.i+1<stellen.l.length?'<b class="lang">Überspringen</b><svg class="ic kurz" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l7 6-7 6zM17 6v12"/></svg>':'<b>Beenden</b>'}`;$('stpille').ariaLabel=stellen?`Stelle ${stellen.i+1} von ${stellen.l.length}, ${stellen.i+1<stellen.l.length?'überspringen':'beenden'}`:''}
 function stellenZurueck(){if(stellen?.alt&&stueck?.id===stellen.id){Object.assign(E(),stellen.alt);merkeStueck()}if(stellen)stellen.alt=null}
 function stellenEnde(){if(!stellen)return;stopp();stellenZurueck();stellen=null;stellenKnopf()}
-async function stelleWeiter(){stopp();stellenZurueck();if(!stellen)return;if(++stellen.i<stellen.l.length)return stelleLos();const n=stellen.gut||0;stellen=null;stellenKnopf();tab='stellen';await zeigeHeim();if(n)meldung(n===1?'Eine Stelle geschafft. Sie kommt später wieder.':`${n} Stellen geschafft. Sie kommen später wieder.`,5000)}
+async function stelleWeiter(){stopp();stellenZurueck();if(!stellen)return;if(++stellen.i<stellen.l.length)return stelleLos();const n=stellen.gut||0,war=stellen;stellen=null;stellenKnopf();
+  if(planNr!=null&&n&&!planDa(plan.p[planNr]))return planLos(planNr,n===1?'Eine Stelle geschafft.':`${n} Stellen geschafft.`,new Set(war.l.map(stSch)));tab=planNr!=null?'heute':'stellen';await zeigeHeim();if(n)meldung(n===1?'Eine Stelle geschafft. Sie kommt später wieder.':`${n} Stellen geschafft. Sie kommen später wieder.`,5000)}
 $('stpille').onclick=stelleWeiter;
 function stellenRunde(quote){ // zwei saubere Runden am Stück, dann ist die Stelle für heute geschafft
   if(!stellen||stueck.id!==stellen.id)return false;stellen.sauber=quote>=95?stellen.sauber+1:0;stellenKnopf();if(stellen.sauber<2)return false;
@@ -1295,8 +1297,8 @@ function wegLos(x,gleich){
       stueck.weg.da[x.k]=1;const w=wegStand(),l=w.s,i=l.findIndex(y=>y.k===x.k),nx=l.slice(i+1).find(y=>!stueck.weg.da[y.k])||w.offen;stopp();merkeStueck();
       if(nx&&nx.teil===x.teil&&x.teil>=0){wegLos(nx);kursLos(wegEinst(nx),`Sitzt. Jetzt ${nx.art==='r'||nx.art==='l'?'die ':''}${wegWas(nx)}.`);return true}
       kursEnde();if(x.teil>=0&&x.art!=='ganz'&&!(stueck.stellen||[]).some(s=>s.h==='b'&&s.a<=x.b&&s.b>=w.teile[x.teil].a)&&stueck.stand?.b)neueStelle(w.teile[x.teil].a,w.teile[x.teil].b,'b',inTagen(1));merkeStueck();
-      zielZeig(nx?`${wegOrt(x)} ${x.art==='ganz'?'geschafft':'sitzen'}`.replace(/^(Takt \d+) sitzen/,'$1 sitzt'):'Das Stück ist gelernt!',nx?`${w.fertig} von ${l.length} Schritten sind geschafft. Als Nächstes: ${wegName(nx)}.${x.teil>=0?' Morgen legt dir die App diese Takte kurz zum Auffrischen vor.':''}`:'Du hast alle Schritte geschafft, vom ersten Takt bis zum Originaltempo.',nx?[['Weiter auf dem Lernweg',()=>wegLos(nx,true)]]:[],'Noch einmal');return true}};
-  kursLos(wegEinst(x),gleich?wegName(x)+'.':'')}
+      zielZeig(nx?`${wegOrt(x)} ${x.art==='ganz'?'geschafft':'sitzen'}`.replace(/^(Takt \d+) sitzen/,'$1 sitzt'):'Das Stück ist gelernt!',nx?`${w.fertig} von ${l.length} Schritten sind geschafft. Als Nächstes: ${wegName(nx)}.${x.teil>=0?' Morgen legt dir die App diese Takte kurz zum Auffrischen vor.':''}`:'Du hast alle Schritte geschafft, vom ersten Takt bis zum Originaltempo.',nx?[['Weiter auf dem Lernweg',()=>wegLos(nx,true)]]:[],'Noch einmal',[`${wegOrt(x)} ${x.art==='ganz'?'geschafft':'sitzen'}.`.replace(/^(Takt \d+) sitzen/,'$1 sitzt')+(nx?'':' Das Stück ist gelernt!'),nx&&(()=>wegLos(nx,`Als Nächstes: ${wegName(nx)}.`)),1300]);return true}};
+  kursLos(wegEinst(x),gleich===true?wegName(x)+'.':gleich||'')}
 
 /* ---------- Früher und heute: Die erste Aufnahme jeder Stelle bleibt, die neueste kommt dazu ---------- */
 function merkeProbe(quote){
@@ -1336,7 +1338,7 @@ async function echtProbe(x){
   kurs={art:'echt',id,passt:()=>E().schleife?.[0]===x.t&&E().schleife[1]===x.t,schild:()=>`<span>Echte Noten</span>${punkte2(gut)}<b>Wieder einfacher</b>`,tippen:leichter,
     runde(quote){mal++;gut=quote>=95?gut+1:0;kursPille();
       if(gut>=2){const b=stueck.stand?.b;for(const y of x.alle){delete stueck.leicht?.[y.k];if(b?.[y.t]>.7)b[y.t]=.7}stopp();zurueck();const nx=echtReif()[0],rest=leichteTakte().size;
-        zielZeig(`Takt ${nr} wie im Original`,(gleich?`${gleich===1?'Ein gleicher Takt ist':gleich+' gleiche Takte sind'} auch wieder original. `:'')+(rest?`${rest===1?'Ein Takt ist':rest+' Takte sind'} noch vereinfacht.`:'Damit spielst du das ganze Stück mit den echten Noten.'),nx?[[`Auch Takt ${takte[nx.t].n} mit den echten Noten`,()=>echtProbe(nx)]]:[],'Weiter üben');return true}
+        zielZeig(`Takt ${nr} wie im Original`,(gleich?`${gleich===1?'Ein gleicher Takt ist':gleich+' gleiche Takte sind'} auch wieder original. `:'')+(rest?`${rest===1?'Ein Takt ist':rest+' Takte sind'} noch vereinfacht.`:'Damit spielst du das ganze Stück mit den echten Noten.'),nx?[[`Auch Takt ${takte[nx.t].n} mit den echten Noten`,()=>echtProbe(nx)]]:[],'Weiter üben',[`Takt ${nr} klappt mit den echten Noten.`,start]);return true}
       if(mal>=4&&!gut){mal=0;stopp();zielZeig('Noch etwas früh?',`Takt ${nr} hakt mit den echten Noten noch. Du kannst ihn wieder einfacher machen, dann fragt die App in zwei Tagen noch einmal.`,[['Wieder einfacher machen',leichter]],'Weiter versuchen');return true}
       return false}};
   kursLos({schleife:[x.t,x.t],hand:zweiHaende?x.h:'b',modus:'warten',bpm:Math.max(20,Math.round(stueck.grund*.6))},`Takt ${nr}, ${HAND[x.h]}: Jetzt mit den echten Noten${gleich?`, danach gilt es auch für ${gleich===1?'einen gleichen Takt':gleich+' gleiche Takte'}`:''}.`)}
@@ -1532,14 +1534,18 @@ $('fluegel').innerHTML=`<defs><radialGradient id="lampenlicht"><stop offset="0" 
 <g transform="translate(880 0)"><path d="M46 262C70 190 128 112 216 92C286 77 330 116 336 166C340 204 326 240 330 262z" fill="url(#fd)"/><path d="M250 264L268 150" style="stroke:var(--holz)" stroke-width="4" stroke-linecap="round"/><path d="M40 258H342V268H40z" fill="#ffbd80" opacity=".85"/>
 <path d="M20 264H346q8 0 8 8v34q0 12-12 12H28q-8 0-8-8z" fill="url(#fk)"/><g style="fill:var(--klavier)"><path d="M-26 290H30V318H-20q-6 0-6-6zM2 318h22l-5 118h-12zM286 318h22l-5 118h-12zM156 318h4v104h-4zM168 318h4v104h-4z"/><rect x="146" y="420" width="38" height="8" rx="3"/></g><rect x="-22" y="284" width="44" height="7" rx="1.500" fill="#fff"/>
 <path d="M52 262L32 196" style="stroke:var(--kante)" stroke-width="7" stroke-linecap="round"/><path d="M24 188l16-5 24 74-13 5z" fill="#fff"/><path d="M40 183l7 1 24 72-7 1z" style="fill:var(--lampe)"/><g style="fill:var(--holz)"><circle cx="13" cy="440" r="6"/><circle cx="297" cy="440" r="6"/><rect x="129" y="425.500" width="19" height="5" rx="2.500"/><rect x="-110" y="352" width="84" height="16" rx="7"/></g><path d="M-98 368l-6 82M-38 368l6 82" style="stroke:var(--klavier)" stroke-width="7" stroke-linecap="round"/></g>`;
-/* Jedes Stück ein Bild: ein Umlauf im Kreis ist ein Ausschnitt der Noten, tiefe Töne liegen innen, hohe außen. */
+/* Jedes Stück ein Bild: tiefe Töne liegen innen, hohe außen. Der Umlauf steht zugleich für das ganze Stück, oben beginnt der erste Takt:
+   Was noch nicht geübt ist, bleibt eine feine Skizze, was sitzt, leuchtet in voller Farbe. Eine Hand allein zählt gut zur Hälfte. */
+function kunstStand(o){
+  if(o.status==='kann')return()=>1;const n=o.anzahl||1,g=w=>w==null?0:w>=.9?1:.12+.5*Math.max(0,(w-.4)/.5),s=o.stand||{};
+  return(teil,tief)=>{const t=Math.min(n-1,Math.floor(teil*n+1e-6));return Math.max(g(s.b?.[t]),.55*g(s[tief?'l':'r']?.[t]))}}
 const KUNST=[['#0f4f5c','#5aa3ae','#ffbd80'],['#f2c9a5','#b9704a','#7a2f2b'],['#232a52','#7d8ad0','#f1d9ff'],['#dfe8dc','#7fa58c','#22543f'],['#16344f','#5b93bf','#ffe7b8'],['#5b2436','#c77a86','#ffd9c4'],['#d8e5ec','#7ba3b8','#1d4a63'],['#3a2d28','#a87f63','#ffdcb8'],['#e6dff0','#a08abd','#4a2f6b'],['#24433a','#7fb09b','#f3dcc0']];
 const KUNSTFEST=[[/elise/i,0],[/gymnop/i,1],[/nocturne/i,2],[/pr[äée]lud/i,3],[/clair/i,4],[/mondschein|moonlight/i,5]];
 function machKunst(){const l=noten,ende=l.length<=230?endeQ:takte[Math.max(1,l[230].takt)].q;return{e:ende,l:l.filter(n=>n.q<ende).flatMap(n=>[Math.round(n.q*50),Math.round(n.dauer*50),n.p])}}
 function kunstSvg(o){
-  const k=o.kunst,[bg,tief,hoch]=KUNST[(o.kf||0)%KUNST.length],a=[];let lo=127,hi=0;if(k)for(let i=2;i<k.l.length;i+=3){lo=Math.min(lo,k.l[i]);hi=Math.max(hi,k.l[i])}
-  if(k)for(let i=0;i<k.l.length;i+=3){const p=k.l[i+2],t=(p-lo)/Math.max(1,hi-lo),r=46+t*122,w=2*Math.PI*k.l[i]/50/k.e-Math.PI/2,e=w+Math.min(2*Math.PI*Math.max(k.l[i+1]/50*.8,k.e*.0022)/k.e,1.2),f=x=>x.toFixed(1),u=p<60;
-    a.push(`<path d="M${f(200+r*Math.cos(w))} ${f(200+r*Math.sin(w))}A${f(r)} ${f(r)} 0 0 1 ${f(200+r*Math.cos(e))} ${f(200+r*Math.sin(e))}" stroke="${u?tief:hoch}" stroke-width="${f(3.2+5.5*(1-t))}" opacity="${u?.62:.96}"/>`)}
+  const k=o.kunst,[bg,tief,hoch]=KUNST[(o.kf||0)%KUNST.length],a=[],wie=kunstStand(o);let lo=127,hi=0;if(k)for(let i=2;i<k.l.length;i+=3){lo=Math.min(lo,k.l[i]);hi=Math.max(hi,k.l[i])}
+  if(k)for(let i=0;i<k.l.length;i+=3){const p=k.l[i+2],t=(p-lo)/Math.max(1,hi-lo),r=46+t*122,w=2*Math.PI*k.l[i]/50/k.e-Math.PI/2,e=w+Math.min(2*Math.PI*Math.max(k.l[i+1]/50*.8,k.e*.0022)/k.e,1.2),f=x=>x.toFixed(1),u=p<60,g=wie(k.l[i]/50/k.e,u);
+    a.push(`<path d="M${f(200+r*Math.cos(w))} ${f(200+r*Math.sin(w))}A${f(r)} ${f(r)} 0 0 1 ${f(200+r*Math.cos(e))} ${f(200+r*Math.sin(e))}" stroke="${u?tief:hoch}" stroke-width="${f((3.2+5.5*(1-t))*(.52+.48*g))}" opacity="${((u?.62:.96)*(.5+.5*g)).toFixed(2)}"/>`)}
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800"><rect width="400" height="400" fill="${bg}"/><g fill="none" stroke-linecap="round">${a.join('')}</g></svg>`}
 const kunstBild=o=>`<img alt="" src="data:image/svg+xml,${encodeURIComponent(kunstSvg(o))}">`;
 async function farbenVergeben(l){ // jedes Stück behält seine Farbe, neue bekommen die bisher seltenste
@@ -1751,15 +1757,16 @@ function zeigePlan(l,w){
 }
 $('plan').onclick=e=>{const b=e.target.closest('[data-i]');if(b)planLos(+b.dataset.i)};
 const planStellen=(l,id)=>{const f=faellige(l);return[...f.filter(s=>s.id===id),...f.filter(s=>s.id!==id)]}; // zuerst die Stellen aus dem aktuellen Stück
-async function planLos(i){
-  const x=plan.p[i];let ok=true;stopp();
-  const f=x.art==='stelle'?planStellen(await lieder(),x.id):[];
+const stSch=x=>[x.id,x.a,x.b,x.h].join('|');
+async function planLos(i,text,ohne){ // text und ohne: es geht im selben Teil weiter, Übersprungenes kommt nicht gleich wieder
+  const x=plan.p[i];let ok=true;clearTimeout(teilUhr);stopp();
+  const f=x.art==='stelle'?planStellen(await lieder(),x.id).filter(s=>!ohne?.has(stSch(s))):[];
   if(f.length){planNr=i;ok=await stellenLos(f);if(!ok)planNr=null;planKnopf();return}
   if(x.art==='daumen')ok=await daumenLos();
   else if(x.art==='leiter')ok=await uebeTechnik(x.ton,'leiter',S.wokt);
   else if(x.art==='blatt')ok=await blattLos(!!(blatt().tag===heute()&&blatt().gewertet));
   else{ok=await oeffne((stueck?.id===x.id?stueck:await tx1(x.id)));if(!ok)return;
-    if(x.art==='stelle'&&wegStand().offen){wegLos(wegStand().offen);planNr=i;planKnopf();vonSelbst();return}
+    if(x.art==='stelle'&&wegStand().offen){wegLos(wegStand().offen,text&&`${text} Weiter auf dem Lernweg: ${wegName(wegStand().offen)}.`);planNr=i;planKnopf();if(!text)vonSelbst();return}
     if(x.art==='stelle'){const s=schwierigeStelle(),st=stueck.stand?.[E().hand]||{};let a=takte.findIndex((_,k)=>st[k]==null);if(a<0)a=0;E().schleife=s||[a,Math.min(takte.length-1,a+3)];E().modus='warten';E().bpm=Math.max(20,Math.round(stueck.grund*.7))}
     else{E().schleife=null;E().hand='b'}
     blass();lagen();letzteZeile=-1;stelleAuf(startQ());merkeStueck();zeigeStand()}
@@ -1767,6 +1774,14 @@ async function planLos(i){
 }
 const planFertig=()=>meldung(plan.p.every((x,i)=>i===planNr||planDa(x))?'Geschafft! Das war dein Übeplan für heute.':'Die Zeit für diesen Teil ist geschafft. Spiel ruhig zu Ende, oben geht es weiter.',6000);
 function planZeit(s){if(planNr==null||!plan?.p[planNr])return;const x=plan.p[planNr],vor=planDa(x);x.s+=s;planMerke();if(!vor&&planDa(x)&&!x.gesagt){x.gesagt=true;setTimeout(planFertig,50)}planKnopf()}
+/* In den kurzen Teilen geht es ohne Fenster weiter: kurze Meldung, dann der nächste Durchgang. Ist die Zeit um, wartet oben der nächste Teil. */
+const teilKurz=()=>planNr!=null&&!!plan?.p[planNr]&&plan.p[planNr].art!=='ganz';
+let teilUhr=null;
+function teilWeiter(text,los,warte=1900){
+  clearTimeout(teilUhr);const nr=planNr,s=stueck;
+  if(planDa(plan.p[nr])||!los){setTimeout(()=>{if(planNr!==nr||lauf)return;const m=/Teil \d+/.exec($('planweiter').textContent)?.[0],um=planDa(plan.p[nr]);
+    meldung(text+(um?m&&!$('planweiter').hidden?` Die Zeit ist um, oben geht es weiter mit ${m}.`:' Das war dein Übeplan für heute.':''),9000)},80);return}
+  meldung(text,warte+2500);teilUhr=setTimeout(()=>{if(planNr===nr&&stueck===s&&!lauf&&!imHeim&&!pr&&!document.querySelector('dialog[open]'))los()},warte)}
 /* Kleine Uhr in der Kopfzeile: Sie läuft nur mit, solange gespielt wird */
 let planTakt=null;
 function planUhr(){
@@ -2022,7 +2037,8 @@ function kursRunde(quote){if(!kursDa()||lauf.art==='vor'||!kurs.passt())return f
 function kursLos(neu,text){ // nächsten Schritt einstellen und nach kurzer Pause weiterspielen
   Object.assign(E(),neu);blass();verstecke();lagen();letzteZeile=-1;letzt={q:-1,k:0};stelleAuf(startQ());merkeStueck();zeigeStand();kursPille();if(!text)return;
   meldung(text,2600);const k=kurs;clearTimeout(k.uhr);k.uhr=setTimeout(()=>{if(kurs===k&&!lauf&&!imHeim&&!document.querySelector('dialog[open]'))start()},1800)}
-function zielZeig(titel,text,reihe,nochmal){ // Fenster nach einem geschafften Schritt
+function zielZeig(titel,text,reihe,nochmal,weiter){ // Fenster nach einem geschafften Schritt, im Übeplan stattdessen gleich der nächste
+  if(weiter&&teilKurz())return teilWeiter(...weiter);
   $('ztitel').textContent=titel;$('ztext').textContent=text;$('zliste').innerHTML='';
   for(const[t,f,w]of reihe){const k=document.createElement('button');k.className='breit';k.textContent=t;const wort=['','Leicht','Mittel','Schwer'][w];if(w)k.ariaLabel=`${t}, Schwierigkeit: ${wort}`,k.insertAdjacentHTML('beforeend',`<span class="schwere">${wort}<i data-n="${w}" aria-hidden="true"><u></u><u></u><u></u></i></span>`);k.onclick=()=>{$('dziel').close();f()};$('zliste').append(k)}
   $('zliste').hidden=!reihe.length;$('znochmal').textContent=nochmal;$('zplan').hidden=$('planweiter').hidden;zeig($('dziel'))}
@@ -2059,8 +2075,8 @@ async function daumenLos(gleich){
       const nx=['r','l','b'].find(x=>d[x]<2);stopp();
       if(nx){kursLos({hand:nx},nx==='b'?'Sitzt. Jetzt beide Hände zusammen.':`Sitzt. Jetzt die ${HAND[nx]}.`);return true}
       const letzte=n>=DAUMEN.length;S.daumen=letzte?{...d,r:0,l:0,b:0,fertig:true}:{stufe:n+1,r:0,l:0,b:0};merke();kursEnde();
-      zielZeig(`Stufe ${n} geschafft`,letzte?'Das war die letzte Stufe. Du kannst jetzt über zwei Oktaven untersetzen.':`Als Nächstes: ${DAUMEN[n].t}. Für heute reicht das, wenn die Hand müde wird.`,letzte?[]:[[`Weiter mit Stufe ${n+1}`,()=>daumenLos(true)]],'Noch einmal');return true}};
-  kursLos({schleife:[0,takte.length-1],hand:['r','l','b'].find(h=>d[h]<2)||'b',modus:'warten',bpm:60,ausw:null});if(gleich)setTimeout(()=>!lauf&&start(),300);else meldung(u.h,6000);return true}
+      zielZeig(`Stufe ${n} geschafft`,letzte?'Das war die letzte Stufe. Du kannst jetzt über zwei Oktaven untersetzen.':`Als Nächstes: ${DAUMEN[n].t}. Für heute reicht das, wenn die Hand müde wird.`,letzte?[]:[[`Weiter mit Stufe ${n+1}`,()=>daumenLos(true)]],'Noch einmal',[`Stufe ${n} geschafft.`,letzte?null:()=>daumenLos(`Stufe ${n+1}: ${DAUMEN[n].t}.`),1300]);return true}};
+  kursLos({schleife:[0,takte.length-1],hand:['r','l','b'].find(h=>d[h]<2)||'b',modus:'warten',bpm:60,ausw:null},gleich===true?'':gleich);if(gleich&&gleich!==true)return true;if(gleich)setTimeout(()=>!lauf&&start(),300);else meldung(u.h,6000);return true}
 $('dlos').onclick=()=>daumenLos();
 
 const GRUND={Dur:['C-Dur','Des-Dur','D-Dur','Es-Dur','E-Dur','F-Dur','Fis-Dur','G-Dur','As-Dur','A-Dur','B-Dur','H-Dur'],Moll:['c-Moll','cis-Moll','d-Moll','es-Moll','e-Moll','f-Moll','fis-Moll','g-Moll','gis-Moll','a-Moll','b-Moll','h-Moll']};
@@ -2232,6 +2248,9 @@ function auswertungIn(ziel,art,b){ // art: rhythmus oder laut
 function ergTeil(v){$('eteile').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('eueber').hidden=v!=='ueber';$('eausw').hidden=v==='ueber';if(v!=='ueber')auswertungIn('eausw',v,band)}
 $('eteile').onclick=e=>{const v=e.target.dataset.v;if(v)ergTeil(v)};
 function ergebnis(quote,schlimm,zusatz=''){
+  if(teilKurz()){letzteQuote=quote;const t=`${quote} % richtig${schlimm?`, am meisten hakt es in Takt ${takte[schlimm[0]].n}`:', ganz ohne Fehler'}.`;
+    if(istBlatt()){const w=blattWertung(quote);teilWeiter(t+w,async()=>{if(await blattLos(true))meldung('Eine neue Zeile. Schau sie dir kurz an und tippe dann auf Start.',6000)},3200)}
+    else teilWeiter(t+zusatz+(planDa(plan.p[planNr])?'':' Gleich noch einmal.'),start);return}
   $('etitel').textContent=quote>=98?'Das sitzt!':quote>=85?'Fast geschafft':quote>=60?'Guter Anfang':'Dranbleiben lohnt sich';
   $('ering').textContent=quote+' %';$('ering').style.setProperty('--q',quote+'%');$('ering').style.setProperty('--rf',quote>=85?'var(--ok)':'#e59a2f');$('estreifen').innerHTML=streifen(stueck);
   $('etext').textContent=schlimm?`richtig gespielt. Am meisten hakt es in Takt ${takte[schlimm[0]].n}.`:'richtig gespielt, ganz ohne Fehler.';
