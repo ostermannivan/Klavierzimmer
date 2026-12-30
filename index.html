@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Klavierzimmer</title>
-<meta name="claude:search" content="A piano practice app in German with a library home page. Reads sheet music from a PDF or photo on the device, connects to a digital piano over Bluetooth MIDI, and practises with a wait mode, bar loops, separate hands, tempo control, pencil notes on the score, scales, falling notes and progress for each bar. Clean light grouped layout with system blue, white cards, free colour choice, daily plan, imports from video, audio and MIDI, white score with a thin line, keyboard below.">
+<meta name="claude:search" content="A piano practice app in German with a library home page. Reads sheet music from a PDF or photo on the device, connects to a digital piano over Bluetooth MIDI, and practises with a wait mode, bar loops, separate hands, tempo control, pencil notes on the score, scales, falling notes and progress for each bar. Clean light grouped layout with system blue, white cards, free colour choice, daily plan, imports from audio and MIDI, white score with a thin line, keyboard below.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-title" content="Klavierzimmer">
@@ -296,7 +296,7 @@ dialog p{margin:8px 0}
 .liste button>svg:first-child{width:28px;height:28px;flex:none;fill:none;stroke:var(--prix);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.liste svg.haken{color:var(--prix);flex:none}
 .farbwahl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--mut)}input[type=color]{-webkit-appearance:none;appearance:none;width:52px;height:46px;padding:0;border:0;background:transparent;cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:3px}input[type=color]::-webkit-color-swatch{border:1px solid #0003;border-radius:12px}
 #eigenz{justify-content:space-around;padding:10px 0}
-#vbild{display:block;width:100%;border-radius:14px;background:#000}#vhand label{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px}
+
 #dstueck .gruppe>input[type=text]{width:100%;height:56px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}#dstueck .seg{margin:0 0 6px}#dstueck .seg button{flex:1;padding:0 6px}
 #dstueck .zeile input[type=text],#dniveau .zeile input{width:min(240px,50vw);margin:0}#dstueck #sniv,#dniveau .zeile input{width:110px;text-align:center}#dniveau h3{margin:20px 0 8px;font-size:17px}#nfehl{color:var(--bad);margin:10px 0 0}#nda{max-height:38vh;overflow:auto}
 #mstatus{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--ton);font-weight:650;font-size:18px}
@@ -489,19 +489,13 @@ dialog p{margin:8px 0}
     <button data-w="frei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM13.500 5l4-1 3.500 15-4 1z"/></svg><span><b>Klassiker</b><small>Freie Noten, zum Beispiel Mondscheinsonate und Für Elise.</small></span></button>
     <button data-w="noten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span><b>PDF oder Foto</b><small>Die App liest gedruckte Noten.</small></span></button>
     <button data-w="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span><b>MIDI-Datei</b><small>Wird direkt zu Noten. MusicXML geht auch.</small></span></button>
-    <button data-w="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-3.500v9L15 13z"/></svg><span><b>Klaviervideo mit fallenden Balken</b><small>YouTube am iPad im Vollbild abspielen und dabei den Bildschirm aufnehmen. Dann die Aufnahme hier wählen, Ton ist nicht nötig.</small></span></button>
     <button data-w="musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg><span><b>Musikaufnahme</b><small>Nur Klavier, ohne Gesang und andere Instrumente. Das Ergebnis ist ein Entwurf.</small></span></button></div>
-  <p class="leise">Alles wird auf diesem Gerät ausgewertet und nirgendwohin geschickt. YouTube-Links kann die App nicht selbst laden.</p></dialog>
+  <p class="leise">Alles wird auf diesem Gerät ausgewertet und nirgendwohin geschickt.</p></dialog>
 <dialog id="dniveau"><div class="dk"><h2>Weiteres Niveau</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="nivtext"></p>
   <div class="gruppe"><label class="zeile" id="naltz">Die Noten, die du schon hast<input type="text" id="nalt" maxlength="12"></label><label class="zeile">Die neuen Noten<input type="text" id="nneu" maxlength="12"></label></div><p id="nfehl" role="alert" hidden></p>
   <h3>Neue Noten aus</h3><div class="gruppe"><button class="breit" data-w="noten">PDF oder Foto</button><button class="breit" data-w="datei">MIDI-Datei</button><button class="breit" data-w="da">Stück, das schon in der App ist</button></div><div class="gruppe" id="nda" hidden></div></dialog>
 <dialog id="dfrei"><div class="dk"><h2>Klassiker</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div id="freil"></div>
   <p class="leise">Diese Werke sind nicht mehr geschützt, die Notendateien sind frei. <a href="https://github.com/ostermannivan/Klavierzimmer/tree/main/noten" target="_blank" rel="noopener">Herkunft und Korrekturen</a></p></dialog>
-<dialog id="dvideo"><div class="dk"><h2>Klaviatur im Video</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><canvas id="vbild"></canvas><p id="vtext"></p>
-  <div class="gruppe" id="vhand" hidden><label class="zeile">Klaviatur<select id="vart"><option value="21-108">88 Tasten</option><option value="28-103">76 Tasten</option><option value="36-96">61 Tasten</option><option value="36-84">49 Tasten</option></select></label>
-    <label class="zeile">Linker Rand<input type="range" id="vl" min="0" max="1000" value="0"></label><label class="zeile">Rechter Rand<input type="range" id="vr" min="0" max="1000" value="1000"></label><label class="zeile">Oberkante<input type="range" id="vo" min="0" max="1000" value="750"></label><label class="zeile">Unterkante<input type="range" id="vu" min="0" max="1000" value="980"></label></div>
-  <div class="knoepfe"><button id="vtief">Eine Oktave tiefer</button><button id="vhoch">Eine Oktave höher</button><button id="vselbst">Selbst ausrichten</button></div>
-  <div class="fuss"><button class="haupt" id="vlos">Noten auslesen</button></div></dialog>
 <dialog id="derg" aria-labelledby="etitel"><div class="dk"><h2 id="etitel"></h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>
   <div id="erkopf"><div id="ering"></div><div style="flex:1"><div id="estreifen"></div><p id="etext"></p></div></div>
   <div class="seg teile" id="eteile" role="group" aria-label="Auswertung"><button data-v="ueber">Überblick</button><button data-v="rhythmus">Rhythmus</button><button data-v="laut">Lautstärke</button><button data-v="pedal">Pedal</button></div>
@@ -1583,7 +1577,7 @@ async function oeffne(o,inStellen){if(!inStellen)stellenEnde();kursEnde();hoer=n
 let auftrag=null;
 let wunsch='noten';
 $('einlesen').onclick=()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');zeig($('dneu'))};
-$('dneu').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;ziel=null;if(w==='frei'){$('dneu').close();return freiAuf()}wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept={noten:'application/pdf,image/*',video:'video/*',musik:'audio/*,video/*',datei:''}[w];$('dneu').close();d.click()};
+$('dneu').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;ziel=null;if(w==='frei'){$('dneu').close();return freiAuf()}wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept={noten:'application/pdf,image/*',musik:'audio/*,video/*',datei:''}[w];$('dneu').close();d.click()};
 $('datei').onchange=async e=>{const f=[...e.target.files],z=ziel;ziel=null;e.target.value='';if(f.length)await nimmDateien(f,z)};
 /* Weiteres Niveau zu einem Stück */
 let ziel=null; // {von, alt, neu}: wohin die nächste eingelesene Datei gehört
@@ -1607,7 +1601,7 @@ async function nimmDateien(alleF,z){
   if(/\.midi?$/i.test(f[0].name)||/midi/.test(f[0].type)){try{const U=await umsetzer(),m=U.liesMidi(await f[0].arrayBuffer());await ausToenen(titel,m.noten.map(n=>({q:n.q,dq:n.dq,p:n.p,hand:n.hand})),m,'',z)}catch(e){meldung(e.message,7000)}return}
   if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');
   if(istKlang(f[0])||wunsch==='musik'&&/^video\//.test(f[0].type))return musikEin(titel,f[0]);
-  if(/^video\//.test(f[0].type)||/\.(mp4|mov|m4v|webm)$/i.test(f[0].name))return videoAuf(titel,f[0]);
+  if(/^video\//.test(f[0].type)||/\.(mp4|mov|m4v|webm)$/i.test(f[0].name))return meldung('Aus Videos liest die App keine Noten. PDF, Foto, MIDI oder eine Musikdatei gehen.',8000);
   await liesEin(titel,f,0,z);
 }
 addEventListener('dragover',e=>{if([...e.dataTransfer?.types||[]].includes('Files'))e.preventDefault()});
@@ -1646,8 +1640,8 @@ function freiKnopf(k,x,da){
       await sichere({id:'frei-'+x.id,titel:x.titel,komponist:x.komponist,daten:await entpacke(await r.arrayBuffer()),neu:Date.now()});freiKnopf(k,x,true);if(imHeim)await zeigeHeim()}
     catch(e){console.warn(e);freiKnopf(k,x,false);meldung('Das Stück lässt sich gerade nicht laden. Prüfe die Internetverbindung.',6000)}};
 }
-/* ---------- Noten aus Video, Musik und MIDI ---------- */
-const umsetzer=()=>import(new URL('lesen/umsetzen.js?2',location.href).href);
+/* ---------- Noten aus Musik und MIDI ---------- */
+const umsetzer=()=>import(new URL('lesen/umsetzen.js?3',location.href).href);
 let U_=null;
 async function ausToenen(titel,l,{bpm,takt,vz=null,schub=0},hinweis,z){
   U_=await umsetzer();const roh={l:l.map(n=>({q:Math.round(n.q*1e3)/1e3,dq:Math.round(n.dq*1e3)/1e3,p:n.p,hand:n.hand})),bpm,takt,vz,schub};
@@ -1667,21 +1661,6 @@ function musikEin(titel,datei){return wachAuftrag(async a=>{
   auftragStand(`„${titel}“ wird angehört …`,.02);const U=await umsetzer(),m=await U.liesMusik(datei,p=>auftragStand(`„${titel}“ wird angehört. Lass die App dabei offen.`,p),()=>a.ab);if(!m||a.ab)return;
   if(m.toene.length<4)throw Error('In dieser Aufnahme habe ich keine Klaviertöne erkannt.');await fertigToene(U,titel,m.toene,'Das ist ein Entwurf aus der Aufnahme, einzelne Töne können falsch sein.')})}
 async function fertigToene(U,titel,l,hinweis){const T=U.findeTempo(l),q=U.aufSchlaege(l,T),t=U.findeTakt(q);await ausToenen(titel,q,{bpm:Math.round(60/T.T),...t},hinweis)}
-let vid=null;
-async function videoAuf(titel,datei){
-  meldung('Das Video wird geöffnet …',0);try{vid?.zu();const U=await umsetzer();vid=await U.oeffneVideo(datei);vid.U=U;vid.titel=titel;meldung('')}catch(e){vid=null;return meldung(e.message,8000)}
-  $('vhand').hidden=true;if(!vid.tast)handLage();vMale();zeig($('dvideo'));
-}
-function handLage(){const[a,b]=$('vart').value.split('-').map(Number),k=i=>$(i).value/1000,c=vid.canvas;$('vhand').hidden=false;['vl','vr','vo','vu'].forEach(i=>fuell($(i)));
-  vid.tast=vid.U.handTastatur({w:c.width,h:c.height,links:k('vl')*c.width,rechts:k('vr')*c.width,oben:k('vo')*c.height,unten:k('vu')*c.height,von:a,bis:b})}
-function vMale(){const t=vid.tast,s=vid.canvas,c=$('vbild');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.drawImage(s,0,0);x.lineWidth=3;x.strokeStyle='#ff375f';x.beginPath();x.moveTo(0,t.oben);x.lineTo(c.width,t.oben);x.stroke();
-  x.font=`700 ${Math.round(c.width/50)}px system-ui`;x.textAlign='center';for(const k of t.tasten){x.fillStyle=k.weiss?'#ff375f':'#ffd60a';x.beginPath();x.arc(k.x,t.oben+(t.unten-t.oben)*(k.weiss?.86:.4),Math.max(2,c.width/420),0,7);x.fill();if(k.p%12===0){const n=k.p/12-1,y=t.oben-10;x.lineWidth=5;x.strokeStyle='#000';x.strokeText('C'+n,k.x,y);x.fillStyle='#fff';x.fillText('C'+n,k.x,y)}}
-  $('vtext').textContent=$('vhand').hidden?'Ich habe die Klaviatur gefunden. Auf jeder Taste sitzt ein Punkt, und C4 ist das mittlere C. Passt das?':'Schiebe die Ränder so, dass auf jeder Taste ein Punkt sitzt und die Linie an der Oberkante der Tasten liegt.'}
-['vart','vl','vr','vo','vu'].forEach(i=>$(i).oninput=()=>{handLage();vMale()});$('vselbst').onclick=()=>{handLage();vMale()};
-for(const[i,d]of[['vtief',-12],['vhoch',12]])$(i).onclick=()=>{const t=vid.tast.tasten;if(t.some(k=>k.p+d<12||k.p+d>115))return;t.forEach(k=>k.p+=d);vMale()};
-$('vlos').onclick=()=>{const v=vid;vid=null;$('dvideo').close();wachAuftrag(async a=>{try{const m=await v.U.liesVideo(v,p=>auftragStand(`„${v.titel}“ wird angeschaut, ${Math.round(p*100)} %. Lass die App dabei offen.`,p),()=>a.ab);if(!m||a.ab)return;
-  if(m.toene.length<4)throw Error('Ich habe im Video keine fallenden Balken und keine farbigen Tasten gefunden. Prüfe, ob die Punkte genau auf den Tasten sitzen.');console.info('Video',m.bilder,m.quelle,m.toene.length);await fertigToene(v.U,v.titel,m.toene,`${m.toene.length} Töne gefunden.`+(m.toene.zweiFarben?'':' Die Hände habe ich nach der Tonhöhe geteilt.'))}finally{v.zu()}})};
-$('dvideo').addEventListener('close',()=>{vid?.zu();vid=null});
 
 /* ---------- Sicherung ---------- */
 async function gibDatei(blob,name){ // Teilen-Fenster, sonst als Download; false: es braucht noch einmal ein Tippen
