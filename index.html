@@ -489,7 +489,7 @@ dialog p{margin:8px 0}
     <button data-w="frei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM13.500 5l4-1 3.500 15-4 1z"/></svg><span><b>Klassiker</b><small>Freie Noten, zum Beispiel Mondscheinsonate und Für Elise.</small></span></button>
     <button data-w="noten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span><b>PDF oder Foto</b><small>Die App liest gedruckte Noten.</small></span></button>
     <button data-w="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span><b>MIDI-Datei</b><small>Wird direkt zu Noten. MusicXML geht auch.</small></span></button>
-    <button data-w="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-3.500v9L15 13z"/></svg><span><b>Video mit farbigen Balken oder Tasten</b><small>Zum Beispiel eine Bildschirmaufnahme. Ton ist nicht nötig, die Klaviatur muss ganz zu sehen sein.</small></span></button>
+    <button data-w="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-3.500v9L15 13z"/></svg><span><b>Klaviervideo mit fallenden Balken</b><small>YouTube am iPad im Vollbild abspielen und dabei den Bildschirm aufnehmen. Dann die Aufnahme hier wählen, Ton ist nicht nötig.</small></span></button>
     <button data-w="musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg><span><b>Musikaufnahme</b><small>Nur Klavier, ohne Gesang und andere Instrumente. Das Ergebnis ist ein Entwurf.</small></span></button></div>
   <p class="leise">Alles wird auf diesem Gerät ausgewertet und nirgendwohin geschickt. YouTube-Links kann die App nicht selbst laden.</p></dialog>
 <dialog id="dniveau"><div class="dk"><h2>Weiteres Niveau</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="nivtext"></p>
@@ -1647,7 +1647,7 @@ function freiKnopf(k,x,da){
     catch(e){console.warn(e);freiKnopf(k,x,false);meldung('Das Stück lässt sich gerade nicht laden. Prüfe die Internetverbindung.',6000)}};
 }
 /* ---------- Noten aus Video, Musik und MIDI ---------- */
-const umsetzer=()=>import(new URL('lesen/umsetzen.js?1',location.href).href);
+const umsetzer=()=>import(new URL('lesen/umsetzen.js?2',location.href).href);
 let U_=null;
 async function ausToenen(titel,l,{bpm,takt,vz=null,schub=0},hinweis,z){
   U_=await umsetzer();const roh={l:l.map(n=>({q:Math.round(n.q*1e3)/1e3,dq:Math.round(n.dq*1e3)/1e3,p:n.p,hand:n.hand})),bpm,takt,vz,schub};
@@ -1680,7 +1680,7 @@ function vMale(){const t=vid.tast,s=vid.canvas,c=$('vbild');c.width=s.width;c.he
 ['vart','vl','vr','vo','vu'].forEach(i=>$(i).oninput=()=>{handLage();vMale()});$('vselbst').onclick=()=>{handLage();vMale()};
 for(const[i,d]of[['vtief',-12],['vhoch',12]])$(i).onclick=()=>{const t=vid.tast.tasten;if(t.some(k=>k.p+d<12||k.p+d>115))return;t.forEach(k=>k.p+=d);vMale()};
 $('vlos').onclick=()=>{const v=vid;vid=null;$('dvideo').close();wachAuftrag(async a=>{try{const m=await v.U.liesVideo(v,p=>auftragStand(`„${v.titel}“ wird angeschaut, ${Math.round(p*100)} %. Lass die App dabei offen.`,p),()=>a.ab);if(!m||a.ab)return;
-  if(m.toene.length<4)throw Error('Ich habe im Video keine farbigen Tasten gefunden. Prüfe, ob die Punkte genau auf den Tasten sitzen.');console.info('Video',m.bilder,m.quelle,m.toene.length);await fertigToene(v.U,v.titel,m.toene,`${m.toene.length} Töne gefunden.`+(m.toene.zweiFarben?'':' Die Hände habe ich nach der Tonhöhe geteilt.'))}finally{v.zu()}})};
+  if(m.toene.length<4)throw Error('Ich habe im Video keine fallenden Balken und keine farbigen Tasten gefunden. Prüfe, ob die Punkte genau auf den Tasten sitzen.');console.info('Video',m.bilder,m.quelle,m.toene.length);await fertigToene(v.U,v.titel,m.toene,`${m.toene.length} Töne gefunden.`+(m.toene.zweiFarben?'':' Die Hände habe ich nach der Tonhöhe geteilt.'))}finally{v.zu()}})};
 $('dvideo').addEventListener('close',()=>{vid?.zu();vid=null});
 
 /* ---------- Sicherung ---------- */

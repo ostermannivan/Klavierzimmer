@@ -1,4 +1,5 @@
 // Aus Tönen werden Noten: MIDI-Dateien, Videos mit farbigen Tasten oder Balken und Musikaufnahmen.
+import{ruheBild,findeKlaviatur,balkenLage,neueRolle,rolleLesen}from'./video.js?1';
 // Alle Wege liefern Töne { t: Beginn in s, d: Dauer in s, p: Tonhöhe, hand?: 'l'|'r' }, danach geht es gemeinsam weiter.
 
 /* ---------- MIDI-Datei ---------- */
@@ -102,6 +103,14 @@ export function findeTastatur({data,width:w,height:h}){ // schwarze Tasten suche
   pos.forEach((p,i)=>tasten.push({p:basis+p.s,x:best.m[i],weiss:false}));
   const hoehe=(unten-oben)/.62;return{tasten:tasten.filter(t=>t.p>=21&&t.p<=108).sort((a,b)=>a.p-b.p),oben,unten:Math.min(h-2,oben+hoehe),breite:br,w,h};
 }
+function trenneHaende(l){ // zwei Farben sind zwei Hände
+  const ton=c=>{const m=Math.max(...c),n=Math.min(...c),d=m-n||1,[r,g,b]=c;return(m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4)*60},ab=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b));
+  if(l.length>3){const H=l.map(n=>ton(n.c)),hist=Array(36).fill(0);H.forEach(x=>hist[Math.floor(x/10)%36]++);const g=hist.map((_,i)=>hist[(i+35)%36]+hist[i]+hist[(i+1)%36]),A=g.indexOf(Math.max(...g))*10+5;let B=-1,bw=0;g.forEach((x,i)=>{if(ab(i*10+5,A)>=35&&x>bw){bw=x;B=i*10+5}});
+    // Zwei Hände spielen meist gleichzeitig. Wechselt nur irgendwann die Farbe, sind es keine zwei Hände
+    const gemeinsam=gr=>{const f=[new Map(),new Map()];l.forEach((n,i)=>f[gr[i]].set(Math.floor(n.t/3),1));const[k,g]=f[0].size<f[1].size?f:[f[1],f[0]];return[...k.keys()].filter(x=>g.has(x)).length/Math.max(1,k.size)};
+    const gr=H.map(x=>ab(x,A)<=ab(x,B)?0:1);if(B>=0&&bw>l.length*.06&&gemeinsam(gr)>.4){const m=[0,1].map(z=>{const q=l.filter((_,i)=>gr[i]===z);return q.reduce((s,n)=>s+n.p,0)/q.length}),r=m[0]>m[1]?0:1;l.forEach((n,i)=>n.hand=gr[i]===r?'r':'l');l.zweiFarben=true}}
+  l.sort((a,b)=>a.t-b.t);if(!l.zweiFarben)teileHaende(l);return l;
+}
 export function toeneAusFarben(proben,zeiten,tasten){ // proben[k]: Uint8Array mit r,g,b je Bild
   const N=zeiten.length,l=[],bild=(zeiten.at(-1)-zeiten[0])/Math.max(1,N-1);
   tasten.forEach((t,k)=>{const s=proben[k][0],z2=proben[k][1],grund=s=>[0,1,2].map(c=>{const h=new Uint32Array(256);for(let i=0;i<N;i++)h[s[i*3+c]]++;let z=0,v=0;while(z+h[v]<N/2)z+=h[v++];return v}),mL=grund(s),mR=z2&&grund(z2);
@@ -114,36 +123,75 @@ export function toeneAusFarben(proben,zeiten,tasten){ // proben[k]: Uint8Array m
   // Klingen beide weißen Nachbarn, sieht die schwarze Taste dazwischen nur so aus, als wäre sie dabei: gleiche Farbe wie die Nachbarn heißt, sie war es nicht
   const nachbar=(n,d)=>l.find(x=>x.p===n.p+d&&Math.min(x.t+x.d,n.t+n.d)-Math.max(x.t,n.t)>n.d*.7);
   for(let i=l.length-1;i>=0;i--){const n=l[i];if(!n.schwarz)continue;const u=nachbar(n,-1),o=nachbar(n,1);if(u&&o&&[u,o].some(x=>Math.max(...x.c.map((v,j)=>Math.abs(v-n.c[j])))<22))l.splice(i,1)}
-  // zwei Farben sind zwei Hände
-  const ton=c=>{const m=Math.max(...c),n=Math.min(...c),d=m-n||1,[r,g,b]=c;return(m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4)*60},ab=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b));
-  if(l.length>3){const H=l.map(n=>ton(n.c)),hist=Array(36).fill(0);H.forEach(x=>hist[Math.floor(x/10)%36]++);const g=hist.map((_,i)=>hist[(i+35)%36]+hist[i]+hist[(i+1)%36]),A=g.indexOf(Math.max(...g))*10+5;let B=-1,bw=0;g.forEach((x,i)=>{if(ab(i*10+5,A)>=35&&x>bw){bw=x;B=i*10+5}});
-    if(B>=0&&bw>l.length*.06){const gr=H.map(x=>ab(x,A)<=ab(x,B)?0:1),m=[0,1].map(z=>{const q=l.filter((_,i)=>gr[i]===z);return q.reduce((s,n)=>s+n.p,0)/q.length}),r=m[0]>m[1]?0:1;l.forEach((n,i)=>n.hand=gr[i]===r?'r':'l');l.zweiFarben=true}}
-  l.sort((a,b)=>a.t-b.t);if(!l.zweiFarben)teileHaende(l);return l;
+  return trenneHaende(l);
 }
 const warte=(e,n,ms=15000)=>new Promise((ja,nein)=>{const t=setTimeout(()=>nein(Error('Das Video lässt sich nicht lesen.')),ms);e.addEventListener(n,()=>{clearTimeout(t);ja()},{once:true});e.addEventListener('error',()=>{clearTimeout(t);nein(Error('Dieses Videoformat kann das Gerät nicht öffnen.'))},{once:true})});
+function videoElement(url){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;v.style.cssText='position:fixed;right:0;bottom:0;width:160px;height:90px;opacity:.01;pointer-events:none';document.body.append(v);return v}
+const weg=v=>{v.pause();v.removeAttribute('src');v.load();v.remove()};
+async function frisch(vid){const alt=vid.v,v=videoElement(vid.url),p=warte(v,'loadeddata');weg(alt);vid.v=v;await p;return v} // nach vielem Springen spielt ein neues Element zuverlässiger
 export async function oeffneVideo(datei){
-  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=URL.createObjectURL(datei);v.style.cssText='position:fixed;right:0;bottom:0;width:160px;height:90px;opacity:.01;pointer-events:none';document.body.append(v);
+  const url=URL.createObjectURL(datei),v=videoElement(url);
   await warte(v,'loadeddata');const w=Math.min(1280,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
   const bild=async t=>{const p=warte(v,'seeked');v.currentTime=t;await p;x.drawImage(v,0,0,w,h);return x.getImageData(0,0,w,h)};
-  let tast=null,punkt=0;for(const a of[.12,.3,.5,.7,.02,.9]){const b=await bild(v.duration*a),t=findeTastatur(b);if(t&&t.tasten.length>(tast?.tasten.length||0)){tast=t;punkt=v.duration*a}if(tast&&a>=.5)break}
-  if(tast)await bild(punkt);return{v,canvas:c,tast,dauer:v.duration,zu(){v.pause();URL.revokeObjectURL(v.src);v.remove()}};
+  // Aus vielen Stellen ein ruhiges Bild rechnen: ohne Balken, Hände und Leuchten ist die Klaviatur gut zu finden
+  if(!(v.duration>0&&v.duration<1e5))throw Error('Das Video lässt sich nicht lesen.');
+  const bilder=[];for(let k=0;k<13;k++)bilder.push(await bild(v.duration*(.04+.92*k/12)));const ruhe=ruheBild(bilder);let tast=findeKlaviatur(ruhe);
+  if(!tast)for(const b of bilder){const t=findeTastatur(b);if(t&&t.tasten.length>(tast?.tasten.length||0))tast=t}
+  if(tast&&tast.tasten.filter(t=>!t.weiss).length<34){ // Ausschnitt einer Klaviatur: Die Balken liegen im Schnitt um das mittlere C herum
+    let z=0,n=0;for(const b of bilder)for(const t of tast.tasten){const X=Math.round(t.x);for(let y=4;y<tast.oben*.85;y+=6){const i=(y*w+X)*4;if(Math.max(Math.abs(b.data[i]-ruhe.data[i]),Math.abs(b.data[i+1]-ruhe.data[i+1]),Math.abs(b.data[i+2]-ruhe.data[i+2]))>75){z+=t.p;n++}}}
+    if(n>60){const d=Math.round((61-z/n)/12)*12;if(tast.tasten[0].p+d>=21&&tast.tasten.at(-1).p+d<=108)tast.tasten.forEach(t=>t.p+=d)}}
+  let voll=6;if(tast){const bunt=b=>{let n=0;for(let y=0;y<tast.oben;y+=9)for(let i=y*w*4,e=i+w*4;i<e;i+=36)if(Math.abs(b.data[i]-ruhe.data[i])+Math.abs(b.data[i+1]-ruhe.data[i+1])+Math.abs(b.data[i+2]-ruhe.data[i+2])>150)n++;return n};bilder.map((b,k)=>[bunt(b),k]).sort((p,q)=>p[0]-q[0]).slice(6,7).forEach(p=>voll=p[1])}
+  x.putImageData(bilder[voll],0,0);return{v,url,canvas:c,tast,bilder,ruhe,dauer:v.duration,zu(){weg(this.v);URL.revokeObjectURL(url)}};
+}
+/* Das Video von vorn ablaufen lassen und jedes Bild übergeben. nimm(t) gibt false zurück, wenn es reicht.
+   Ergebnis: true, oder false, wenn das Abspielen nicht klappt oder das Bild dabei stehen bleibt. bild() ist eine Prüfsumme des Bildes */
+async function spiele(vid,tempo,nimm,bild){
+  const v=await frisch(vid);let t=-1,summe=null,neuBei=0,geprueft=false;v.playbackRate=v.defaultPlaybackRate=tempo;
+  for(;;){const wie=await new Promise(ja=>{let fertig=false,vor=performance.now(),rvfc=false;
+      const schluss=w=>{if(!fertig){fertig=true;clearInterval(uhr);v.pause();ja(w)}},aus=()=>schluss(t>v.duration-1.5); // „zu Ende“, obwohl noch Bilder fehlen?
+      const tu=z=>{if(fertig)return;if(z>t+.004){vor=performance.now();t=z;if(nimm(z)===false)return schluss(true);const b=bild();if(b!==summe){summe=b;neuBei=z}else if(z-neuBei>1.5&&!geprueft)return schluss('steht')}if(v.ended)aus()};
+      const uhr=setInterval(()=>{if(document.hidden)vor=performance.now();else if(v.ended)aus();else if(performance.now()-vor>4000)schluss(false)},300); // vier Sekunden kein neues Bild
+      if(v.requestVideoFrameCallback){const je=(_,m)=>{if(fertig)return;rvfc=true;tu(m.mediaTime);if(!fertig)v.requestVideoFrameCallback(je)};v.requestVideoFrameCallback(je)}
+      const immer=()=>{if(fertig||rvfc)return;if(v.currentTime>.5||!v.requestVideoFrameCallback||vid.ohneMeldung||t>=0){vid.ohneMeldung=true;tu(v.currentTime)}requestAnimationFrame(immer)};requestAnimationFrame(immer); // Safari meldet einzelne Bilder nicht immer
+      v.addEventListener('ended',aus,{once:true});v.play().catch(()=>schluss(false))});
+    if(wie!=='steht')return wie;
+    // Steht das Bild im Video wirklich, oder nur die Anzeige? Ein zweites Element sieht nach
+    geprueft=true;const w=videoElement(vid.url);await warte(w,'loadeddata');await springe(w,t);vid.v=w;const anders=bild(true)!==summe;vid.v=v;weg(w);if(anders)return false}
+}
+const springe=(v,t)=>new Promise(ja=>{const u=setTimeout(da,4000);function da(){clearTimeout(u);v.removeEventListener('seeked',da);ja()}v.addEventListener('seeked',da);v.currentTime=t});
+async function schritte(vid,weite,nimm){const v=await frisch(vid);for(let t=.02;t<v.duration-.02;t+=weite){await springe(v,t);if(nimm(t)===false)break}}
+/* Fallende Balken */
+async function liesBalken(vid,melde,abbruch){
+  const{canvas,ruhe}=vid,w=canvas.width,h=canvas.height,tast=vid.bilder?balkenLage(vid.bilder,ruhe,vid.tast):vid.tast,H=Math.min(h,Math.ceil(tast.oben)+1),c=document.createElement('canvas');vid.bilder=null;c.width=w;c.height=H;
+  const x=c.getContext('2d',{willReadFrequently:true});let r,n,daten=null,letzt,luecken,zuGrob;
+  const hol=()=>{const v=vid.v;x.drawImage(v,0,0,v.videoWidth,H*v.videoHeight/h,0,0,w,H);return daten=x.getImageData(0,0,w,H).data},summe=neu=>{const d=neu||!daten?hol():daten;let q=0;for(let i=0;i<d.length;i+=404)q=(q*31+d[i])%1e9;return q};
+  const anfang=tempo=>{r=neueRolle(tast,ruhe,tempo);n=0;letzt=-1;luecken=[];zuGrob=false},nimmt=(t,ab)=>{letzt=t;r.bild(t,hol());n++;melde(ab+(1-ab)*t/vid.dauer);return true};
+  // Erst die Fallgeschwindigkeit, dafür reichen ein paar Sekunden mit Balken
+  const suche=t=>!abbruch()&&nimmt(t,0)&&!r.tempo;anfang(0);if(!await spiele(vid,1,suche,summe)&&!abbruch()){vid.springen=true;anfang(0);await schritte(vid,.04,suche)}
+  if(abbruch())return null;if(!r.tempo)r.fertig();const tempo=r.tempo,ab=Math.min(.5,letzt/vid.dauer*.5);if(!tempo)return null;
+  // Dann alles von vorn, möglichst in doppeltem Tempo
+  const lies=t=>{if(abbruch())return false;if(letzt>=0&&t-letzt<.028)return true;if(letzt>=0){luecken.push(t-letzt);if(luecken.length===60){luecken.sort((a,b)=>a-b);if(luecken[48]>.13){zuGrob=true;return false}}}return nimmt(t,ab)};
+  let gut=false;for(const rate of[2,1]){if(gut||vid.springen||abbruch())break;anfang(tempo);gut=await spiele(vid,rate,lies,summe)&&!zuGrob}
+  if(!gut&&!abbruch()){anfang(tempo);await schritte(vid,.08,lies)}
+  if(abbruch())return null;const e=r.fertig();if(!e)return null;
+  return{toene:trenneHaende(rolleLesen(e,tast).map(n=>({t:n.z0/e.tempo,d:(n.z1-n.z0)/e.tempo,p:n.p,schwarz:n.schwarz,c:n.c}))),bilder:n,quelle:'Balken'};
 }
 export async function liesVideo(vid,melde,abbruch){
-  const{v,tast,canvas}=vid,w=canvas.width,h=canvas.height,T=tast.tasten,hoch=tast.unten-tast.oben,streif=document.createElement('canvas');streif.width=w;streif.height=9;const x=streif.getContext('2d',{willReadFrequently:true});
+  const a=await liesBalken(vid,melde,abbruch);if(abbruch())return null;if(a&&a.toene.length>=8)return a;
+  const b=await liesTasten(vid,melde,abbruch);return !b||a&&a.toene.length>=b.toene.length?a||b:b;
+}
+/* Ohne Balken: die farbig leuchtenden Tasten */
+async function liesTasten(vid,melde,abbruch){
+  let v=vid.v;const{tast,canvas}=vid,w=canvas.width,h=canvas.height,T=tast.tasten,hoch=tast.unten-tast.oben,streif=document.createElement('canvas');streif.width=w;streif.height=9;const x=streif.getContext('2d',{willReadFrequently:true});
   const yB=[.018,.0215,.025].map(a=>Math.max(1,tast.oben-h*a)),yS=tast.oben+hoch*.4,yW=tast.oben+hoch*.86,fx=v.videoWidth/w,fy=v.videoHeight/h;
   let max=4096,n=0;const neu=()=>T.map(t=>t.weiss?[new Uint8Array(max*3)]:[new Uint8Array(max*3),new Uint8Array(max*3)]);let balken=neu(),taste=neu();const zeit=[];
   const lies=t=>{if(zeit.length&&t<=zeit.at(-1)+.004)return;if(n>=max){max*=2;const gr=a=>a.map(q=>q.map(o=>{const z=new Uint8Array(max*3);z.set(o);return z}));balken=gr(balken);taste=gr(taste)}
     [...yB,yS,yW].forEach((y,i)=>x.drawImage(v,0,y*fy,v.videoWidth,Math.max(1,fy),0,i,w,1));const d=x.getImageData(0,0,w,5).data;
     T.forEach((t,k)=>balken[k].forEach((_,m)=>{const X=Math.round(t.x+(t.weiss?0:(m?1:-1)*tast.breite*.17)),r=(z,c)=>{let s=0;for(let o=-1;o<=1;o++)s+=d[(z*w+Math.min(w-1,Math.max(0,X+o)))*4+c];return s/3};for(let c=0;c<3;c++){const q=[r(0,c),r(1,c),r(2,c)].sort((a,b)=>a-b);balken[k][m][n*3+c]=q[1];taste[k][m][n*3+c]=r(t.weiss?4:3,c)}}));zeit.push(t);n++};
-  v.currentTime=0;await warte(v,'seeked').catch(()=>{});v.playbackRate=v.duration>40?1.5:1;
-  // Safari meldet einzelne Bilder nicht immer. Dann wird bei jedem Neuzeichnen nachgesehen.
-  await new Promise((ja,nein)=>{let fertig=false,gemeldet=false;const ende=()=>{if(!fertig){fertig=true;ja()}};
-    const tu=t=>{if(fertig)return false;if(abbruch()){v.pause();ende();return false}lies(t);melde(v.currentTime/v.duration);if(v.ended){ende();return false}return true};
-    const jeBild=(_,m)=>{gemeldet=true;if(tu(m.mediaTime))v.requestVideoFrameCallback(jeBild)},immer=()=>{if(!gemeldet&&!fertig&&(v.currentTime<.4||tu(v.currentTime)))requestAnimationFrame(immer)};
-    v.requestVideoFrameCallback?.(jeBild);requestAnimationFrame(immer);v.addEventListener('ended',ende,{once:true});v.play().catch(nein)});
+  const nimm=t=>{if(abbruch())return false;v=vid.v;lies(t);melde(t/vid.dauer);return true};let z=0;if(vid.springen||!await spiele(vid,vid.dauer>40?1.5:1,nimm,()=>z++)&&!abbruch())await schritte(vid,.04,nimm);
   if(abbruch())return null;
   const A=toeneAusFarben(balken,zeit,T),B=toeneAusFarben(taste,zeit,T),guete=l=>{const s=l.filter(n=>n.d>.06&&n.d<4).length;return s-(l.length-s)*2},l=guete(A)>=guete(B)*.8?A:B;
-  return{toene:l,bilder:n,quelle:l===A?'Balken':'Tasten'};
+  return{toene:l,bilder:n,quelle:'Tasten'};
 }
 
 function sauber(l){ // sehr leise Funde sind meist Obertöne; ein leiserer Ton, der in denselben klingenden fällt, ist nur sein Nachklang
