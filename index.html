@@ -171,6 +171,12 @@ header>button{background:transparent}header>.symb{color:var(--prix)}header>.symb
 header .pille,header .seg{flex:none;white-space:nowrap}
 #planuhr{border-radius:20px;padding:0 13px 0 11px;gap:8px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}#planuhr i{width:17px;height:17px;border-radius:50%;background:conic-gradient(var(--ok) var(--q,0%),color-mix(in srgb,var(--ink) 18%,transparent) 0);-webkit-mask:radial-gradient(closest-side,transparent 62%,#000 66%);mask:radial-gradient(closest-side,transparent 62%,#000 66%)}#planuhr.ruht{color:var(--mut)}#planuhr.da i{background:var(--ok)}
 header .kurz{display:none}
+/* Welches Stück geübt wird, steht immer da: wo Platz ist, als Titel, sonst klein über „Stelle 1 von 3“ */
+.stueckn{display:none;font-size:12px;line-height:1.1;font-weight:500;color:var(--mut);max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.uebung #bibt{font-size:16px;line-height:1.15;white-space:normal;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media(max-width:1300px){.uebung header #groesse,.uebung header .lang,.uebung #miditext{display:none}}
+@media(min-width:701px) and (max-width:1300px){.uebung header .pille .kurz{display:block}}
+@media(max-width:1000px){.uebung .stueckn,.uebtstellen .stueckn{display:block}.uebung header:has(#kpille:not([hidden])) #bib{display:none}#stpille,#kpille{line-height:1.2;text-align:left}}@media(max-width:700px){.stueckn{max-width:84px;font-size:11px}}
 @media(max-width:1000px){header .lang{display:none}header .pille .kurz{display:block}.uebtstellen header #bib,.uebtstellen header #malen{display:none}#miditext{display:none}header:has(.pille:not([hidden])) #groesse{display:none}}
 @media(max-width:700px){.uebtstellen header #bansicht{display:none}header #ansicht,header #malen{display:none}header{gap:0;padding:max(4px,env(safe-area-inset-top)) 4px 4px}#groesse button{width:32px}#groesse #normal{min-width:50px;font-size:14px}#groesse{flex:none}#midi{padding:0 6px}header>.symb{width:40px}.pille b,header .pille .ic{display:none}header .pille{padding:0 10px;font-size:13px;min-width:0}#bib{padding:0 2px}}
 body.spielt.voll:not(.uebung) header{display:none}
@@ -1266,7 +1272,7 @@ async function stelleLos(){
   const s=stellen,x=s.l[s.i],o=stueck?.id===x.id?stueck:await tx1(x.id);if(!o||!await oeffne(o,true))return stellenEnde(),false;const e=E();
   s.id=o.id;s.alt={schleife:e.schleife,hand:e.hand,modus:e.modus,bpm:e.bpm,ausw:e.ausw};s.sauber=0;Object.assign(e,{schleife:[x.a,Math.min(x.b,takte.length-1)],hand:zweiHaende?x.h:'b',modus:'warten',bpm:Math.max(20,Math.round(stueck.grund*.7)),ausw:null});
   verstecke();blass();lagen();letzteZeile=-1;stelleAuf(startQ());zeigeStand();stellenKnopf();const nr=s.i;setTimeout(()=>{if(stellen===s&&s.i===nr)vonSelbst()},0);return true}
-function stellenKnopf(){planUhr();$('stpille').hidden=!stellen;if(stellen)$('stpille').innerHTML=`<span>Stelle ${stellen.i+1} von ${stellen.l.length}</span><span class="fach">${[0,1].map(i=>`<i class="${i<stellen.sauber?'da':''}"></i>`).join('')}</span>${stellen.i+1<stellen.l.length?'<b class="lang">Überspringen</b><svg class="ic kurz" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l7 6-7 6zM17 6v12"/></svg>':'<b>Beenden</b>'}`;$('stpille').ariaLabel=stellen?`Stelle ${stellen.i+1} von ${stellen.l.length}, ${stellen.i+1<stellen.l.length?'überspringen':'beenden'}`:''}
+function stellenKnopf(){planUhr();$('stpille').hidden=!stellen;if(stellen)$('stpille').innerHTML=`<span><small class="stueckn">${esc(vTitel(stueck))}</small>Stelle ${stellen.i+1} von ${stellen.l.length}</span><span class="fach">${[0,1].map(i=>`<i class="${i<stellen.sauber?'da':''}"></i>`).join('')}</span>${stellen.i+1<stellen.l.length?'<b class="lang">Überspringen</b><svg class="ic kurz" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l7 6-7 6zM17 6v12"/></svg>':'<b>Beenden</b>'}`;$('stpille').ariaLabel=stellen?`Stelle ${stellen.i+1} von ${stellen.l.length}, ${stellen.i+1<stellen.l.length?'überspringen':'beenden'}`:''}
 function stellenZurueck(){if(stellen?.alt&&stueck?.id===stellen.id){Object.assign(E(),stellen.alt);merkeStueck()}if(stellen)stellen.alt=null}
 function stellenEnde(){if(!stellen)return;stopp();stellenZurueck();stellen=null;stellenKnopf()}
 async function stelleWeiter(){stopp();stellenZurueck();if(!stellen)return;if(++stellen.i<stellen.l.length)return stelleLos();const n=stellen.gut||0,war=stellen;stellen=null;stellenKnopf();
@@ -2079,7 +2085,7 @@ const vzTon=(vz,st)=>vz>0&&'FCGDAEB'.indexOf(st)<vz?1:vz<0&&'BEADGCF'.indexOf(st
 let kurs=null;
 const kursDa=()=>!!kurs&&!!stueck&&kurs.id===stueck.id,kursEnde=()=>{kurs=null;kursPille()};
 const punkte2=(n,z=2)=>`<span class="fach">${Array.from({length:z},(_,i)=>`<i class="${i<n?'da':''}"></i>`).join('')}</span>`;
-function kursPille(){const b=$('kpille');b.hidden=!kursDa()||imHeim;if(b.hidden)return;b.innerHTML=kurs.schild();zielStand()}
+function kursPille(){const b=$('kpille');b.hidden=!kursDa()||imHeim;if(b.hidden)return;b.innerHTML=kurs.schild().replace('<span>',`<span><small class="stueckn">${esc(vTitel(stueck))}</small>`);zielStand()}
 $('kpille').onclick=()=>kurs?.tippen?.();
 function kursRunde(quote){if(!kursDa()||lauf.art==='vor'||!kurs.passt())return false;return kurs.runde(quote)}
 function kursLos(neu,text){ // nächsten Schritt einstellen und nach kurzer Pause weiterspielen
