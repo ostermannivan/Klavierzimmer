@@ -252,6 +252,9 @@ g.note.anders *{fill:var(--zeiger);color:var(--zeiger)}g.note.dieser *{fill:var(
 .klav b{position:absolute;top:0;height:62%;background:linear-gradient(90deg,#0a0b0d,#3a3d42 14%,#1d1f22 82%,#08090a);border-radius:0 0 4px 4px;box-shadow:inset 0 -7px 0 #0a0b0c,1px 2px 4px #0007;z-index:1;display:flex;align-items:flex-end;justify-content:center;color:#fff;font:600 12px system-ui;letter-spacing:-.3px;padding-bottom:9px}
 .klav .r{background:var(--rk);color:var(--rkt);box-shadow:none}.klav .l{background:var(--lk);color:var(--lkt);box-shadow:none}
 .klav .an{background:#b2bec3;box-shadow:none}.klav .an.g{background:#35ad5e;color:#fff}.klav .an.f{background:#c62436;color:#fff}
+/* Welche Hand spielt: Sie ist farbig, die andere grau. Bei einem Wechsel hebt sie sich kurz */
+#hand{display:flex;gap:4px}#hand[hidden]{display:none}#hand button{width:58px;min-height:52px;padding:0;display:grid;place-items:center;border-radius:18px;background:transparent;color:color-mix(in srgb,var(--ink) 30%,transparent);transition:background .2s,color .2s}#hand .ic{width:38px;height:38px;stroke-width:1.500;pointer-events:none}#hand [data-v=l] .ic{scale:-1 1}
+#hand [data-v=l]{--h:var(--l)}#hand [data-v=r]{--h:var(--r)}#hand [aria-pressed=true]{color:var(--h);background:color-mix(in srgb,var(--h) 14%,transparent)}#hand [aria-pressed=true] .ic{fill:color-mix(in srgb,var(--h) 22%,transparent)}#hand .neu .ic{animation:handhebt .7s ease-out}@keyframes handhebt{35%{transform:translateY(-4px) scale(1.14)}}@media(prefers-reduced-motion:reduce){#hand .neu .ic{animation:none}}
 #pult{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:10px 14px max(12px,env(safe-area-inset-bottom))}.pm{order:-2}.pr{order:-1}
 @media(min-width:1180px){#pult{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);padding-inline:16px}#pult .pl .seg{flex:none}#pult>.gr{order:0}#pult .pl{justify-content:flex-start;gap:8px}#pult .pr{justify-content:flex-end}#pult .seg button{padding:0 11px;font-size:16px}#pult .reg{width:clamp(110px,12vw,190px)}}
 #schleife{display:flex;align-items:center;gap:8px;padding:0 16px 0 13px;min-width:126px;justify-content:center}#schleife .ic{width:21px;height:21px}
@@ -435,7 +438,7 @@ dialog p{margin:8px 0}
 <section id="pult" aria-label="Übungssteuerung">
   <div class="gr pl">
     <div class="seg" id="modus" role="group" aria-label="Übungsart"><button data-v="warten">Warten</button><button data-v="mit">Mitspielen</button><button data-v="vor">Vorspielen</button></div>
-    <div class="seg" id="hand" role="group" aria-label="Hand"><button data-v="l">Links</button><button data-v="b">Beide</button><button data-v="r">Rechts</button></div>
+    <div id="hand" role="group" aria-label="Welche Hand spielt"><button data-v="l" aria-label="Linke Hand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg></button><button data-v="r" aria-label="Rechte Hand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg></button></div>
     <div class="seg" id="ansicht2" role="group" aria-label="Darstellung"><button data-v="noten">Noten</button><button data-v="fallend">Fallend</button></div>
   </div>
   <div class="gr pm">
@@ -1368,14 +1371,15 @@ $('gecht').onclick=()=>{const x=echtReif()[0];leisteZu();if(x)echtProbe(x)};
 function merkeStueck(){if(stueck&&!pr)return sichere(stueck)}
 function zeigeStand(){
   if(!stueck)return;const e=E();
-  for(const g of['hand','modus'])$(g).querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===e[g]);if(g==='hand')b.disabled=!zweiHaende&&b.dataset.v!=='b'});
+  $('modus').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===e.modus));
+  $('hand').hidden=!zweiHaende;$('hand').querySelectorAll('button').forEach(b=>{const an=e.hand==='b'||b.dataset.v===e.hand;b.classList.toggle('neu',an&&(b.classList.contains('neu')||b.getAttribute('aria-pressed')==='false'));b.setAttribute('aria-pressed',an)});
   const pz=pzVon(e.bpm);$('tempo').textContent=`${pz} % (${e.bpm})`;$('bpm').value=pz;fuell($('bpm'));$('tminus').disabled=pz<=30;$('tplus').disabled=pz>=100;
   const s=e.schleife,b=$('schleife');b.setAttribute('aria-pressed',!!s);
   const bt=$('schleifet');bt.textContent=s?(s[0]===s[1]?`Takt ${takte[s[0]].n}`:`Takt ${takte[s[0]].n}–${takte[s[1]].n}`):'Schleife';b.ariaLabel=s?'Schleife ändern, '+bt.textContent:'Schleife';
   kurs?kursPille():zielStand();pedalAnz();$('start').classList.toggle('an',!!lauf);$('start').ariaLabel=lauf?'Stopp':'Start';
 }
 function aendere(f){const lief=!!lauf;if(lief)stopp();f();blass();lagen();stelleAuf(Math.max(startQ(),aktQ<stoppQ()?aktQ:0));merkeStueck();zeigeStand();if(lief)start()}
-$('hand').onclick=e=>{const v=e.target.dataset.v;if(v&&stueck)aendere(()=>E().hand=v)};
+$('hand').addEventListener('animationend',e=>e.target.closest('button')?.classList.remove('neu'));$('hand').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(!v||!stueck)return;const h=E().hand;if(h===v)return meldung('Eine Hand muss spielen. Tippe auf die andere, um sie dazuzunehmen.',3000);aendere(()=>E().hand=h==='b'?(v==='l'?'r':'l'):'b')};
 $('modus').onclick=e=>{const v=e.target.dataset.v;if(v&&stueck)aendere(()=>E().modus=v)};
 $('bpm').oninput=e=>{fuell(e.target);if(stueck)$('tempo').textContent=`${e.target.value} % (${bpmBei(e.target.value)})`};
 $('bpm').onchange=e=>stueck&&aendere(()=>E().bpm=bpmBei(+e.target.value));
