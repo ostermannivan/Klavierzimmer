@@ -307,7 +307,8 @@ dialog p{margin:8px 0}
 #eigenz{justify-content:space-around;padding:10px 0}
 
 #dstueck .gruppe>input[type=text]{width:100%;height:56px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}#dstueck .seg{margin:0 0 6px}#dstueck .seg button{flex:1;padding:0 6px}
-#dstueck .zeile input[type=text],#dniveau .zeile input{width:min(240px,50vw);margin:0}#dstueck #sniv,#dniveau .zeile input{width:110px;text-align:center}#dniveau h3{margin:20px 0 8px;font-size:17px}#nfehl{color:var(--bad);margin:10px 0 0}#nda{max-height:38vh;overflow:auto}
+#dstueck .zeile input[type=text],#dniveau .zeile input{width:min(240px,50vw);margin:0}#dstueck #sniv,#dniveau .zeile input{width:110px;text-align:center}#dname .gruppe>input{width:100%;height:56px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}#dname .gruppe>input:last-child{border-bottom:0}#dstueck .nivein{display:flex;align-items:center;gap:8px}#soriginal{min-height:40px;padding:0 14px}#soriginal[aria-pressed=true]{background:var(--akz);color:var(--aufakz)}#dstueck .zeile .seg{margin:0;flex:none}#dstueck .zeile .seg button{padding:0 14px}#sschwerh{margin:0;padding:10px 0 12px}#sschwerh:empty{display:none}.titel div .nvs{display:block}.titel .nvs:empty{display:none}#dstueck .nivein button{flex:none}@media(max-width:520px){#dstueck .zeile:has(#sschwer){flex-wrap:wrap;gap:4px;padding:12px 0}#sschwer{flex:1 1 100%!important}#dstueck #sniv{width:84px}}
+#dniveau h3{margin:20px 0 8px;font-size:17px}#nfehl{color:var(--bad);margin:10px 0 0}#nda{max-height:38vh;overflow:auto}
 #mstatus{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--ton);font-weight:650;font-size:18px}
 #mstatus::before{content:"";width:14px;height:14px;border-radius:50%;background:#94a2a8;flex:none}#mstatus.an::before{background:var(--ok)}
 #dmidi ol{padding-left:22px;margin:14px 0}#dmidi li{margin:8px 0;padding-left:4px}
@@ -383,7 +384,7 @@ dialog p{margin:8px 0}
   <section data-tab="stuecke" hidden><div class="titelz"><h1>Stücke</h1><button id="einlesen" class="haupt">Hinzufügen</button></div>
     <div class="reihe"><input type="search" id="suche" placeholder="Titel oder Komponist" aria-label="Stücke suchen">
       <div class="seg" id="filter" role="group" aria-label="Stücke filtern"><button data-v="alle">Alle</button><button data-v="uebe">Übe ich</button><button data-v="kann">Kann ich</button><button data-v="herz" aria-label="Lieblingsstücke"><svg class="herz an" viewBox="0 0 100 96" aria-hidden="true"><use href="#i-herz"/></svg></button></div>
-      <select id="sortierung" aria-label="Sortieren"><option value="zuletzt">Zuletzt geübt</option><option value="neu">Neueste zuerst</option><option value="titel">Titel A–Z</option><option value="komponist">Komponist A–Z</option></select></div>
+      <select id="sortierung" aria-label="Sortieren"><option value="zuletzt">Zuletzt geübt</option><option value="neu">Neueste zuerst</option><option value="titel">Titel A–Z</option><option value="komponist">Komponist A–Z</option><option value="stufe">Leicht bis schwer</option></select></div>
     <div id="ordner" role="group" aria-label="Ordner" hidden></div>
     <div id="karten"></div></section>
   <section data-tab="technik" id="technik" hidden><h1>Technik</h1>
@@ -488,7 +489,7 @@ dialog p{margin:8px 0}
 
 <dialog id="dstueck"><div class="dk"><h2>Stück</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div class="gruppe"><input type="text" id="sname" aria-label="Titel" placeholder="Titel"><input type="text" id="skomp" aria-label="Komponist" placeholder="Komponist"></div>
   <div class="seg" id="sstatus" role="group" aria-label="Status"><button data-v="uebe">Übe ich</button><button data-v="kann">Kann ich</button><button data-v="spaeter">Später</button></div>
-  <div class="gruppe" style="margin-top:14px"><label class="zeile" id="snivz">Niveau<input type="text" id="sniv" maxlength="12"></label><button class="breit" id="snivneu">Weiteres Niveau hinzufügen</button></div>
+  <div class="gruppe" style="margin-top:14px"><div class="zeile" id="snivz"><label for="sniv">Niveau laut Noten</label><span class="nivein"><input type="text" id="sniv" maxlength="12" placeholder="keins"><button type="button" id="soriginal" aria-pressed="false">Original</button></span></div><div class="zeile"><span>Schwierigkeit</span><div class="seg" id="sschwer" role="group" aria-label="Schwierigkeit"><button data-v="1">Leicht</button><button data-v="2">Mittel</button><button data-v="3">Schwer</button></div></div><p class="leise" id="sschwerh"></p><button class="breit" id="snivneu">Weiteres Niveau hinzufügen</button></div>
   <div class="gruppe"><label class="zeile">Ordner<select id="sordner"></select></label>
   <label class="zeile" id="sneuz" hidden>Name des neuen Ordners<input type="text" id="sneu"></label>
   <label class="zeile">Originaltempo (Viertel pro Minute)<input type="number" id="stempo" min="20" max="300" style="width:96px"></label></div>
@@ -502,6 +503,7 @@ dialog p{margin:8px 0}
     <button data-w="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span><b>MIDI-Datei</b><small>Wird direkt zu Noten. MusicXML geht auch.</small></span></button>
     <button data-w="musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg><span><b>Musikaufnahme</b><small>Nur Klavier, ohne Gesang und andere Instrumente. Das Ergebnis ist ein Entwurf.</small></span></button></div>
   <p class="leise">Alles wird auf diesem Gerät ausgewertet und nirgendwohin geschickt.</p></dialog>
+<dialog id="dname"><div class="dk"><h2>Wie heißt das Stück?</h2><button class="symb" data-zu aria-label="Abbrechen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p>Das konnte ich aus der Datei nicht sicher ablesen.</p><div class="gruppe"><input type="text" id="ntitel" aria-label="Titel" placeholder="Titel" autocomplete="off"><input type="text" id="nkomp" aria-label="Komponist" placeholder="Komponist (darf leer bleiben)" autocomplete="off"><input type="text" id="nniv" aria-label="Niveau" placeholder="Niveau, z. B. 1 oder Original" maxlength="12" autocomplete="off"></div><div class="fuss"><button class="haupt" id="nweiter">Weiter</button></div></dialog>
 <dialog id="dniveau"><div class="dk"><h2>Weiteres Niveau</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="nivtext"></p>
   <div class="gruppe"><label class="zeile" id="naltz">Die Noten, die du schon hast<input type="text" id="nalt" maxlength="12"></label><label class="zeile">Die neuen Noten<input type="text" id="nneu" maxlength="12"></label></div><p id="nfehl" role="alert" hidden></p>
   <h3>Neue Noten aus</h3><div class="gruppe"><button class="breit" data-w="noten">PDF oder Foto</button><button class="breit" data-w="datei">MIDI-Datei</button><button class="breit" data-w="da">Stück, das schon in der App ist</button></div><div class="gruppe" id="nda" hidden></div></dialog>
@@ -842,6 +844,7 @@ async function ladeStueck(o){
   schritte=[...s.values()].sort((a,b)=>a.q-b.q)};
   lies();geaendert=new Set();
   if(!pr&&o.einst?.griff===undefined&&S.griffAuto&&!istTechnik(o.id))(o.einst||={}).griff={max:S.griffMax,art:S.griffArt};
+  if(!istTechnik(o.id))o.schwer=Nam?.schwere(noten,o.grundFest||bpm||90,endeQ,takte.length)??o.schwer;
   griffe=findeGriffe(o.einst?.griff?.max??S.griffMax);
   if(o.einst?.griff&&!pr&&erleichtere(o.einst.griff)){tk.setOptions({...grund(),scale:100,pageWidth:60000,breaks:'none'});tk.loadData(new XMLSerializer().serializeToString(mei));lies()}
   o.ton=tonartVon(o);setzeFolge(o);
@@ -1525,11 +1528,13 @@ function uebeSchwierige(){
 
 /* ---------- Startseite ---------- */
 // „Komponist - Titel“ aus dem Dateinamen getrennt anzeigen, solange kein Komponist eingetragen ist
-const schild=o=>{const m=!o.komponist&&!istTechnik(o.id)&&/^(.{3,40}?) [-–] (.+)$/.exec(o.titel);return m?{titel:m[2],komponist:m[1]}:{titel:o.titel,komponist:o.komponist||''}};
+const schild=o=>{const m=!o.komponist&&o.namen!==1&&!istTechnik(o.id)&&/^(.{3,40}?) [-–] (.+)$/.exec(o.titel);return m?{titel:m[2],komponist:m[1]}:{titel:o.titel,komponist:o.komponist||''}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let filter='alle',imHeim=true,suche='',tab='heute';
 // Niveaus: Jedes Niveau ist ein eigenes Stück mit eigenen Noten und eigenem Lernstand. Gleiche gruppe gehört zusammen, niveau gibt der Spieler vor.
-const vTitel=o=>schild(o).titel+(o.niveau?` · Niveau ${o.niveau}`:''),nachNiveau=(a,b)=>String(a.niveau).localeCompare(String(b.niveau),'de',{numeric:true}),gleicheGruppe=(l,o)=>o.gruppe?l.filter(x=>x.gruppe===o.gruppe).sort(nachNiveau):[o];
+const nivT=n=>/^\d/.test(n)?'Niveau '+n:n,vTitel=o=>schild(o).titel+(o.niveau?` · ${nivT(o.niveau)}`:''),STUFE=['','Leicht','Mittel','Schwer'],
+  tEsc=t=>esc(t).replace(/([a-z]{1,3})-(Dur|Moll)\b/gi,'$1\u2011$2'),marke=(o,ohne)=>{const s=STUFE[o.schwerFest||o.schwer]||'';return[ohne||!o.niveau?'':nivT(o.niveau),s===o.niveau?'':s].filter(Boolean).join(' · ')}, // „Niveau 1 · Leicht“, „Original · Mittel“, „Schwer“
+  nachNiveau=(a,b)=>String(a.niveau).localeCompare(String(b.niveau),'de',{numeric:true}),gleicheGruppe=(l,o)=>o.gruppe?l.filter(x=>x.gruppe===o.gruppe).sort(nachNiveau):[o];
 async function insNiveau(o,z){ // o wird zum Niveau z.neu des Stücks z.von
   if(!z)return;const b=stueck?.id===z.von?stueck:await tx1(z.von);if(!b)return;b.gruppe||=b.id;b.niveau||=z.alt;await sichere(b);const s=schild(b);Object.assign(o,{gruppe:b.gruppe,niveau:z.neu,titel:s.titel,komponist:s.komponist,ordner:b.ordner||''});
 }
@@ -1615,7 +1620,7 @@ async function zeigeZimmer(l,w){
   if(wegAn)$('lernweg').onclick=async()=>{if(await oeffne(w)){const x=wegStand().offen;x?wegLos(x):wegAuf()}};
   if($('nameneu'))$('nameneu').onclick=()=>{const z=document.createElement('form');z.className='namez';z.innerHTML='<input type="text" maxlength="24" aria-label="Dein Name" placeholder="Dein Name"><button class="haupt">OK</button>';z.onsubmit=e=>{e.preventDefault();S.name=$('deinname').value=z.firstChild.value.trim();merke();zeigeHeim()};$('nameneu').replaceWith(z);z.firstChild.focus()};
   const reihe=l.filter(o=>o.id!==w.id&&(!w.gruppe||o.gruppe!==w.gruppe)).filter((o,i,z)=>!o.gruppe||z.findIndex(x=>x.gruppe===o.gruppe)===i).slice(0,8);$('stueckreihe').innerHTML='';
-  for(const o of reihe){const k=document.createElement('div'),x=schild(o),gr=gleicheGruppe(l,o);k.className='stk';k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button><div class="titel"><div><b>${esc(x.titel)}</b><span>${esc(x.komponist)||'&nbsp;'}</span></div>${herzKnopf(gr.some(x=>x.herz))}</div>`;
+  for(const o of reihe){const k=document.createElement('div'),x=schild(o),gr=gleicheGruppe(l,o);k.className='stk';k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button><div class="titel"><div><b>${tEsc(x.titel)}</b><span>${esc(x.komponist)||'&nbsp;'}</span><span class="nvs">${esc(marke(o))}</span></div>${herzKnopf(gr.some(x=>x.herz))}</div>`;
     k.querySelector('.deckel').onclick=()=>oeffne(o);k.querySelector('.herzk').onclick=e=>herzUm(o,gr,e.currentTarget);$('stueckreihe').append(k)}
   if(reihe.length<5){const k=document.createElement('div');k.className='stk neu';k.innerHTML='<button class="deckel"><i>+</i>Neues Stück</button>';k.firstChild.onclick=()=>$('einlesen').click();$('stueckreihe').append(k)}
 }
@@ -1626,7 +1631,7 @@ async function hauptStueck(l){
   return l.reduce((a,b)=>b.haupt>a.haupt?b:a,l.find(o=>o.id===stueck?.id)||l[0])}
 async function zeigeHeim(){
   stopp();stellenEnde();menueZu();schleifeZu();leisteZu();andockZu();taktungZu();imHeim=true;kursEnde();pedalAnz();$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;planUhr();
-  const vorher=stueck;let neuGeladen=false;for(const o of await alle())if(!o.anzahl){try{await ladeStueck(o);o.bild&&await sichere(o);neuGeladen=true}catch{}}
+  const vorher=stueck;let neuGeladen=false;for(const o of await alle())if(!o.anzahl||Nam&&o.schwer==null&&!istTechnik(o.id)){try{await ladeStueck(o);o.bild&&await sichere(o);neuGeladen=true}catch{}}
   if(neuGeladen&&vorher)await ladeStueck(vorher);
   const l=(await lieder()).sort((a,b)=>(b.zuletzt||b.neu||0)-(a.zuletzt||a.neu||0)),w=await hauptStueck(l);
   document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
@@ -1637,12 +1642,12 @@ async function zeigeHeim(){
   $('filter').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===filter));
   const namen=[...new Set(l.map(o=>o.ordner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));if(S.ordner&&!namen.includes(S.ordner))S.ordner='';
   $('ordner').hidden=!namen.length;$('ordner').innerHTML=['',...namen].map(n=>`<button data-v="${esc(n)}" aria-pressed="${S.ordner===n}">${n?`${esc(n)} (${l.filter(o=>o.ordner===n).length})`:'Alle Ordner'}</button>`).join('');
-  const text=o=>`${o.titel} ${o.komponist||''} ${o.ordner||''}`.toLowerCase(),wort=suche.toLowerCase().split(/\s+/).filter(Boolean),abc=k=>(a,b)=>(schild(a)[k]||'\uffff').localeCompare(schild(b)[k]||'\uffff','de')||schild(a).titel.localeCompare(schild(b).titel,'de');
+  const text=o=>`${o.titel} ${o.komponist||''} ${o.ordner||''} ${marke(o)}`.toLowerCase(),wort=suche.toLowerCase().split(/\s+/).filter(Boolean),abc=k=>(a,b)=>(schild(a)[k]||'\uffff').localeCompare(schild(b)[k]||'\uffff','de')||schild(a).titel.localeCompare(schild(b).titel,'de');
   const zeige=l.filter(o=>(filter==='alle'||(filter==='herz'?gleicheGruppe(l,o).some(x=>x.herz):(o.status||'uebe')===filter))&&(!S.ordner||o.ordner===S.ordner)&&wort.every(x=>text(o).includes(x))).filter((o,i,z)=>!o.gruppe||z.findIndex(x=>x.gruppe===o.gruppe)===i); // je Gruppe eine Karte, mit dem zuletzt geübten Niveau
-  if(S.sortierung==='titel')zeige.sort(abc('titel'));if(S.sortierung==='komponist')zeige.sort(abc('komponist'));if(S.sortierung==='neu')zeige.sort((a,b)=>(b.neu||0)-(a.neu||0));
+  if(S.sortierung==='titel')zeige.sort(abc('titel'));if(S.sortierung==='komponist')zeige.sort(abc('komponist'));if(S.sortierung==='stufe')zeige.sort((a,b)=>(a.schwerFest||a.schwer||9)-(b.schwerFest||b.schwer||9)||abc('titel')(a,b));if(S.sortierung==='neu')zeige.sort((a,b)=>(b.neu||0)-(a.neu||0));
   $('karten').innerHTML=zeige.length?'':`<p>${wort.length?'Dazu habe ich kein Stück gefunden.':'Hier ist noch kein Stück.'}</p>`;
   for(const o of zeige){const k=document.createElement('div'),gr=gleicheGruppe(l,o);k.className='karte';
-    k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button><div class="titel"><div><b>${esc(schild(o).titel)}</b>${schild(o).komponist?`<span>${esc(schild(o).komponist)}</span>`:''}</div>${herzKnopf(gr.some(x=>x.herz))}<button class="symb" aria-label="Mehr zu ${esc(o.titel)}">⋯</button></div>${streifen(o)}<small>${o.zweifel?`${o.zweifel===1?'1 Takt':o.zweifel+' Takte'} bitte prüfen`:o.status==='kann'?'Kann ich':o.stand?.b?`${sitzen(o)} von ${o.anzahl} Takten sitzen`:'Neu'}</small>`+(o.niveau?`<div class="niv"><small>Niveau</small><div class="seg" role="group" aria-label="Niveau">${gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===o.id}">${esc(x.niveau)}</button>`).join('')}</div></div>`:'');
+    k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button><div class="titel"><div><b>${tEsc(schild(o).titel)}</b>${schild(o).komponist?`<span>${esc(schild(o).komponist)}</span>`:''}<span class="nvs">${esc(marke(o,gr.length>1))}</span></div>${herzKnopf(gr.some(x=>x.herz))}<button class="symb" aria-label="Mehr zu ${esc(o.titel)}">⋯</button></div>${streifen(o)}<small>${o.zweifel?`${o.zweifel===1?'1 Takt':o.zweifel+' Takte'} bitte prüfen`:o.status==='kann'?'Kann ich':o.stand?.b?`${sitzen(o)} von ${o.anzahl} Takten sitzen`:'Neu'}</small>`+(gr.length>1?`<div class="niv"><small>Niveau</small><div class="seg" role="group" aria-label="Niveau">${gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===o.id}">${esc(x.niveau)}</button>`).join('')}</div></div>`:'');
     for(const b of k.querySelectorAll('.niv button'))b.onclick=()=>oeffne(gr.find(x=>x.id===b.dataset.id));
     k.querySelector('.deckel').onclick=()=>oeffne(o);k.querySelector('.herzk').onclick=e=>herzUm(o,gr,e.currentTarget);k.querySelector('.titel .symb').onclick=()=>stueckMenue(o);$('karten').append(k)}
 }
@@ -1665,12 +1670,13 @@ function stueckMenue(o,ueben){
   const fertig=async()=>{const weg=o.taktNamen&&Abl?.liesAblauf(ab.value,o.taktNamen);if(!weg&&ab.value.trim())meldung('Die Reihenfolge der Takte habe ich nicht verstanden, sie bleibt wie vorher.',6000);else if(o.taktNamen){const t=weg?Abl.schreibAblauf(weg,o.taktNamen):'',war=o.ablauf;if(t&&t!==o.ablaufAuto)o.ablauf=t;else delete o.ablauf;
       if(stueck?.id===o.id&&war!==o.ablauf){stopp();stueck.ablauf=o.ablauf;setzeFolge(stueck)}}
     o.titel=$('sname').value.trim()||o.titel;o.komponist=$('skomp').value.trim();o.ordner=$('sordner').value==='+'?$('sneu').value.trim():$('sordner').value;
-    if(o.niveau){const n=$('sniv').value.trim(),l=gleicheGruppe(await alle(),o).filter(x=>x.id!==o.id);if(!n){delete o.gruppe;delete o.niveau}else if(!l.some(x=>x.niveau===n))o.niveau=n;else meldung(`Niveau ${n} gibt es bei diesem Stück schon.`,5000);
+    {const n=nivEin($('sniv').value),l=gleicheGruppe(await alle(),o).filter(x=>x.id!==o.id);if(!n){delete o.gruppe;delete o.niveau}else if(!l.some(x=>x.niveau===n))o.niveau=n;else meldung(`${nivT(n)} gibt es bei diesem Stück schon.`,5000);
       if(n)for(const y of l){const x=stueck?.id===y.id?stueck:y;Object.assign(x,{titel:o.titel,komponist:o.komponist,ordner:o.ordner});await sichere(x)}}
-    const g=Math.round(+$('stempo').value);if(g>=20&&g<=300&&g!==o.grund){o.einst&&(o.einst.bpm=Math.round(o.einst.bpm*g/o.grund));o.grund=o.grundFest=g;if(stueck?.id===o.id)Object.assign(stueck,{grund:g,grundFest:g,einst:o.einst})}if(stueck?.id===o.id){Object.assign(stueck,{titel:o.titel,status:o.status,komponist:o.komponist,ordner:o.ordner,gruppe:o.gruppe,niveau:o.niveau});$('bibt').textContent=vTitel(o)}await sichere(o);d.close();if(ueben&&!imHeim)zeigeStand();else await zeigeHeim()};
+    const g=Math.round(+$('stempo').value);if(g>=20&&g<=300&&g!==o.grund){o.einst&&(o.einst.bpm=Math.round(o.einst.bpm*g/o.grund));o.grund=o.grundFest=g;if(stueck?.id===o.id)Object.assign(stueck,{grund:g,grundFest:g,einst:o.einst})}if(stueck?.id===o.id){Object.assign(stueck,{titel:o.titel,status:o.status,komponist:o.komponist,ordner:o.ordner,gruppe:o.gruppe,niveau:o.niveau,schwerFest:o.schwerFest});$('bibt').textContent=vTitel(o)}await sichere(o);d.close();if(ueben&&!imHeim)zeigeStand();else await zeigeHeim()};
   $('sfertig').onclick=fertig;let sicher=false;
-  $('snivz').hidden=!o.niveau;$('sniv').value=o.niveau||'';$('snivneu').onclick=async()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');await fertig();niveauAuf(o)};
-  if(o.gruppe)alle().then(l=>{if(gleicheGruppe(l,o).length>1&&!sicher)$('sloeschen').textContent=`Niveau ${o.niveau} löschen`});
+  $('sniv').value=o.niveau||'';const orig=()=>{const an=$('sniv').value.trim()==='Original';$('soriginal').setAttribute('aria-pressed',an);$('sniv').hidden=an},schwerZ=()=>{$('sschwer').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(o.schwerFest||o.schwer)));$('sschwerh').textContent=o.schwerFest&&!o.id.startsWith('frei-')?'Von dir festgelegt.':o.schwerFest?'':'Von der App aus den Noten geschätzt. Tippe auf eine andere Stufe, wenn es nicht passt.'};orig();schwerZ();
+  $('sniv').oninput=orig;$('soriginal').onclick=()=>{$('sniv').value=$('sniv').value.trim()==='Original'?'':'Original';orig()};$('sschwer').onclick=e=>{const v=+e.target.dataset.v;if(v){if(v===o.schwer)delete o.schwerFest;else o.schwerFest=v;schwerZ()}};$('snivneu').onclick=async()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');await fertig();niveauAuf(o)};
+  if(o.gruppe)alle().then(l=>{if(gleicheGruppe(l,o).length>1&&!sicher)$('sloeschen').textContent=`${nivT(o.niveau)} löschen`});
   $('sloeschen').onclick=async()=>{if(!sicher){sicher=true;$('sloeschen').textContent='Wirklich löschen? Noch einmal tippen';return}
     await loesche(o.id);await loesche('bilder-'+o.id);await loesche('bilder-ton-'+o.id);d.close();if(stueck?.id===o.id){stueck=null;await ladeStueck((await lieder())[0])}zeigeHeim()};
   zeig(d);
@@ -1687,33 +1693,65 @@ $('datei').onchange=async e=>{const f=[...e.target.files],z=ziel;ziel=null;e.tar
 let ziel=null; // {von, alt, neu}: wohin die nächste eingelesene Datei gehört
 async function niveauAuf(o){
   const l=await lieder(),gr=gleicheGruppe(l,o),da=gr.map(x=>x.niveau).filter(Boolean),frei=[1,2,3,4,5,6,7,8,9].map(String).find(n=>!da.includes(n)&&(da.length||n!=='1'));
-  $('nivtext').textContent=`„${schild(o).titel}“ bleibt ein Stück. Welches Niveau die Noten haben, legst du fest, zum Beispiel 1, 2 oder Expert.`;
+  $('nivtext').textContent=`„${schild(o).titel}“ bleibt ein Stück. Welches Niveau die Noten haben, legst du fest, zum Beispiel 1, 2 oder Original.`;
   $('naltz').hidden=!!o.niveau;$('nalt').value=o.niveau||'1';$('nneu').value=frei||'';$('nfehl').hidden=true;$('nda').hidden=true;
-  const hol=()=>{const alt=$('nalt').value.trim(),neu=$('nneu').value.trim(),f=!alt||!neu?'Trag bitte ein, welches Niveau die Noten haben.':neu===alt||da.includes(neu)?`Niveau ${neu} gibt es bei diesem Stück schon.`:'';$('nfehl').textContent=f;$('nfehl').hidden=!f;return f?null:{von:o.id,alt,neu}};
+  const hol=()=>{const alt=nivEin($('nalt').value),neu=nivEin($('nneu').value),f=!alt||!neu?'Trag bitte ein, welches Niveau die Noten haben.':neu===alt||da.includes(neu)?`${nivT(neu)} gibt es bei diesem Stück schon.`:'';$('nfehl').textContent=f;$('nfehl').hidden=!f;return f?null:{von:o.id,alt,neu}};
   $('dniveau').onclick=async e=>{const w=e.target.dataset.w,id=e.target.dataset.id;if(!w&&!id)return;const z=hol();if(!z)return;
-    if(id){const x=stueck?.id===id?stueck:await tx1(id);await insNiveau(x,z);await sichere(x);if(stueck?.id===id||stueck?.id===o.id)$('bibt').textContent=vTitel(stueck);$('dniveau').close();if(imHeim)await zeigeHeim();return meldung(`Niveau ${z.neu} gehört jetzt zu „${schild(x).titel}“.`,5000)}
+    if(id){const x=stueck?.id===id?stueck:await tx1(id);await insNiveau(x,z);await sichere(x);if(stueck?.id===id||stueck?.id===o.id)$('bibt').textContent=vTitel(stueck);$('dniveau').close();if(imHeim)await zeigeHeim();return meldung(`${nivT(z.neu)} gehört jetzt zu „${schild(x).titel}“.`,5000)}
     if(w==='da'){const r=l.filter(x=>x.id!==o.id&&gleicheGruppe(l,x).length<2);$('nda').innerHTML=r.length?r.map(x=>`<button class="breit" data-id="${esc(x.id)}">${esc(vTitel(x))}</button>`).join(''):'<p>Es gibt kein anderes Stück.</p>';$('nda').hidden=false;return}
     ziel=z;wunsch=w;const d=$('datei');d.multiple=w==='noten';d.accept=w==='noten'?'application/pdf,image/*':'';$('dniveau').close();d.click()};
   zeig($('dniveau'));
 }
 const istPdf=k=>k[0]===0x25&&k[1]===0x50&&k[2]===0x44&&k[3]===0x46;
 const istKlang=f=>/^audio\//.test(f.type)&&!/midi/.test(f.type)||/\.(mp3|m4a|wav|aac|aiff?|flac)$/i.test(f.name);
+/* Titel, Komponist und Niveau einheitlich: aus Dateiname, PDF-Angaben und erster Seite. Fehlt etwas, fragt die App kurz nach. */
+let Nam=null;
+const nivEin=t=>{const n=String(t).trim().replace(/^(niveau|level|stufe)\s*/i,'');return/^original$/i.test(n)?'Original':n};
+async function angabenVon(f){
+  const datei=f.name;if(!Nam)return{titel:datei.replace(/\.[^.]+$/,'').replace(/_/g,' '),komponist:'',niveau:''};
+  let info={},seite=null,xml=null;
+  try{const buf=await f.arrayBuffer(),k=new Uint8Array(buf);
+    if(istPdf(k)){const pdf=await import('./lesen/pdf.js');pdf.GlobalWorkerOptions.workerSrc=new URL('lesen/pdf.worker.js',location.href).href;
+      const doc=await pdf.getDocument({data:buf,wasmUrl:new URL('lesen/',location.href).href}).promise;
+      try{info=(await doc.getMetadata()).info||{};const s=await doc.getPage(1),v=s.getViewport({scale:1}),t=(await s.getTextContent()).items.filter(x=>x.str?.trim()).map(x=>{const[a,b]=v.convertToViewportPoint(x.transform[4],x.transform[5]);return{s:x.str,x:a,y:b,h:Math.hypot(x.transform[2],x.transform[3])||x.height,b:x.width}});seite=Nam.ausSeite(t,v.height)}finally{doc.loadingTask.destroy()}}
+    else if(/\.(musicxml|mxl|xml)$/i.test(datei)){const d=new DOMParser().parseFromString(new TextDecoder().decode(k[0]===0x50?await entpacke(buf):buf),'text/xml'),h=q=>d.querySelector(q)?.textContent.trim()||'',t=Nam.ausName(h('work>work-title')||h('movement-title'));xml={titel:t.leer?'':t.titel,komponist:Nam.komponist(h('identification>creator[type=composer]'))||t.komponist,niveau:t.niveau}}
+  }catch(e){console.warn(e)}
+  return Nam.angaben({datei,info,seite,xml});
+}
+function frageName(a){return new Promise(ja=>{const d=$('dname');$('ntitel').value=a.titel;$('nkomp').value=a.komponist;$('nniv').value=a.niveau;let gut=null;
+  $('nweiter').onclick=()=>{const t=$('ntitel').value.trim();if(!t){$('ntitel').focus();return}gut={titel:t,komponist:Nam?Nam.komponist($('nkomp').value):$('nkomp').value.trim(),niveau:nivEin($('nniv').value)};d.close()};
+  d.addEventListener('close',()=>ja(gut),{once:true});zeig(d)})}
+/* Dasselbe Stück in einem anderen Niveau kommt von selbst zusammen */
+async function gruppiere(o){
+  if(!Nam||o.gruppe||!o.niveau||istTechnik(o.id))return null;const l=(await lieder()).filter(x=>x.id!==o.id&&x.niveau&&Nam.gleichesStueck({...x,...schild(x)},{...o,...schild(o)}));
+  const y=l.find(x=>!gleicheGruppe(l,x).some(g=>g.niveau===o.niveau));if(!y)return null;const x=stueck?.id===y.id?stueck:y;x.gruppe||=x.id;await sichere(x);
+  Object.assign(o,{gruppe:x.gruppe,titel:schild(x).titel,komponist:schild(x).komponist||schild(o).komponist,ordner:o.ordner||x.ordner||''});return x}
+/* Schon vorhandene Stücke einmal angleichen. Der alte Titel bleibt in o.titelAlt. */
+async function raeumeAuf(){
+  if(!Nam)return 0;let n=0;
+  for(const o of await alle()){if(istTechnik(o.id)||o.namen===1)continue;const alt=[vTitel(o),schild(o).komponist].join('|');
+    if(o.id.startsWith('frei-')){const f=Nam.ausFrei(o.id);if(f){o.schwerFest||=f.schwer;if(f.niveau)o.niveau||=f.niveau}o.komponist=Nam.komponist(o.komponist)}
+    else{const s=schild(o),a=s.komponist?Nam.ausName(s.titel,{fest:true}):Nam.ausName(o.titel);if(!a.leer){o.titelAlt=o.titel;o.titel=a.titel}else o.titel=s.titel;o.komponist=Nam.komponist(s.komponist)||a.komponist||'';if(a.niveau)o.niveau||=a.niveau}
+    o.namen=1;await gruppiere(o);await sichere(o);if(stueck?.id===o.id)Object.assign(stueck,{titel:o.titel,komponist:o.komponist,niveau:o.niveau,gruppe:o.gruppe,namen:1});if(!/^(beispiel|frei)-/.test(o.id)&&[vTitel(o),schild(o).komponist].join('|')!==alt)n++}
+  return n}
 async function nimmDateien(alleF,z){
   const noten=alleF.filter(x=>!istKlang(x)),f=noten.length?noten:alleF;
-  const titel=f[0].name.replace(/\.[^.]+$/,'').replace(/_/g,' ');
-  if(/\.(musicxml|mxl|xml)$/i.test(f[0].name)){try{await neuesStueck(titel,await f[0].arrayBuffer(),{},z)}catch(e){meldung(e.message,7000)}return}
-  if(/\.midi?$/i.test(f[0].name)||/midi/.test(f[0].type)){try{const U=await umsetzer(),m=U.liesMidi(await f[0].arrayBuffer());await ausToenen(titel,m.noten.map(n=>({q:n.q,dq:n.dq,p:n.p,hand:n.hand})),m,'',z)}catch(e){meldung(e.message,7000)}return}
+  if(/^video\//.test(f[0].type)&&wunsch!=='musik'||/\.(mp4|mov|m4v|webm)$/i.test(f[0].name)&&wunsch!=='musik')return meldung('Aus Videos liest die App keine Noten. PDF, Foto, MIDI oder eine Musikdatei gehen.',8000);
+  let a=await angabenVon(f[0]);if(!z&&(!a.titel||!a.komponist)){a=await frageName(a);if(!a)return}
+  const titel=a.titel||'Neues Stück',mehr={komponist:a.komponist,...(a.niveau?{niveau:a.niveau}:{}),namen:1};
+  if(/\.(musicxml|mxl|xml)$/i.test(f[0].name)){try{await neuesStueck(titel,await f[0].arrayBuffer(),mehr,z)}catch(e){meldung(e.message,7000)}return}
+  if(/\.midi?$/i.test(f[0].name)||/midi/.test(f[0].type)){try{const U=await umsetzer(),m=U.liesMidi(await f[0].arrayBuffer());await ausToenen(titel,m.noten.map(n=>({q:n.q,dq:n.dq,p:n.p,hand:n.hand})),m,'',z,mehr)}catch(e){meldung(e.message,7000)}return}
   if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');
-  if(istKlang(f[0])||wunsch==='musik'&&/^video\//.test(f[0].type))return musikEin(titel,f[0]);
-  if(/^video\//.test(f[0].type)||/\.(mp4|mov|m4v|webm)$/i.test(f[0].name))return meldung('Aus Videos liest die App keine Noten. PDF, Foto, MIDI oder eine Musikdatei gehen.',8000);
-  await liesEin(titel,f,0,z);
+  if(istKlang(f[0])||wunsch==='musik'&&/^video\//.test(f[0].type))return musikEin(titel,f[0],mehr);
+  await liesEin(titel,f,0,z,mehr);
 }
 addEventListener('dragover',e=>{if([...e.dataTransfer?.types||[]].includes('Files'))e.preventDefault()});
 addEventListener('drop',e=>{const f=[...e.dataTransfer?.files||[]];if(!f.length)return;e.preventDefault();$('dneu').close();wunsch='datei';nimmDateien(f)});
+const dazuText=(o,x)=>x&&meldung(`„${o.titel}“ gab es schon. ${nivT(o.niveau)} steht jetzt bei ${nivT(x.niveau)}.`,7000);
 async function neuesStueck(titel,daten,mehr={},z){
-  const alt=stueck,o={id:'s'+Date.now(),titel,daten,neu:Date.now(),...mehr};
-  try{if(new Uint8Array(daten)[0]===0x50)o.daten=await entpacke(daten);await insNiveau(o,z);await ladeStueck(o)}catch(e){if(alt)await ladeStueck(alt);throw e}
-  await sichere(o);imHeim=false;$('heim').hidden=true;neuSatz();return o;
+  const alt=stueck,o={id:'s'+Date.now(),titel,daten,neu:Date.now(),...mehr};let dazu;
+  try{if(new Uint8Array(daten)[0]===0x50)o.daten=await entpacke(daten);await insNiveau(o,z);dazu=await gruppiere(o);await ladeStueck(o)}catch(e){if(alt)await ladeStueck(alt);throw e}
+  await sichere(o);imHeim=false;$('heim').hidden=true;neuSatz();dazuText(o,dazu);return o;
 }
 async function entpacke(buf){ // .mxl ist ein ZIP mit einer Notendatei darin
   try{const u=new Uint8Array(buf),v=new DataView(buf);let e=u.length-22;while(e>0&&v.getUint32(e,true)!==0x06054b50)e--;
@@ -1741,15 +1779,15 @@ function freiKnopf(k,x,da){
   k.onclick=da?async()=>{const o=(await alle()).find(o=>o.id==='frei-'+x.id);$('dfrei').close();if(o)await oeffne(o)}:async()=>{
     k.disabled=true;k.textContent='Lädt';
     try{const r=await fetch(new URL(`noten/${x.id}.mxl`,location.href));if(!r.ok)throw 0;
-      await sichere({id:'frei-'+x.id,titel:x.titel,komponist:x.komponist,daten:await entpacke(await r.arrayBuffer()),neu:Date.now()});freiKnopf(k,x,true);if(imHeim)await zeigeHeim()}
+      await sichere({id:'frei-'+x.id,titel:x.titel,komponist:x.komponist,...(f=>f?{schwerFest:f.schwer,...(f.niveau?{niveau:f.niveau}:{})}:{schwerFest:x.stufe})(Nam?.ausFrei(x.id)),namen:1,daten:await entpacke(await r.arrayBuffer()),neu:Date.now()});freiKnopf(k,x,true);if(imHeim)await zeigeHeim()}
     catch(e){console.warn(e);freiKnopf(k,x,false);meldung('Das Stück lässt sich gerade nicht laden. Prüfe die Internetverbindung.',6000)}};
 }
 /* ---------- Noten aus Musik und MIDI ---------- */
 const umsetzer=()=>import(new URL('lesen/umsetzen.js?3',location.href).href);
 let U_=null;
-async function ausToenen(titel,l,{bpm,takt,vz=null,schub=0},hinweis,z){
+async function ausToenen(titel,l,{bpm,takt,vz=null,schub=0},hinweis,z,mehr={}){
   U_=await umsetzer();const roh={l:l.map(n=>({q:Math.round(n.q*1e3)/1e3,dq:Math.round(n.dq*1e3)/1e3,p:n.p,hand:n.hand})),bpm,takt,vz,schub};
-  await neuesStueck(titel,new TextEncoder().encode(ordneXml(U_.baueXml(roh.l,{...roh,titel})).text).buffer,{roh,grundFest:bpm},z);taktungAuf(hinweis);
+  await neuesStueck(titel,new TextEncoder().encode(ordneXml(U_.baueXml(roh.l,{...roh,titel})).text).buffer,{...mehr,roh,grundFest:bpm},z);taktungAuf(hinweis);
 }
 async function neuTakten(){const r=stueck.roh,o=stueck;o.daten=new TextEncoder().encode(ordneXml(U_.baueXml(r.l,{...r,titel:o.titel})).text).buffer;o.grundFest=r.bpm;if(o.einst){o.einst.bpm=r.bpm;o.einst.schleife=null;o.einst.griff=null}o.stand={};o.striche=[];o.baender=[];await ladeStueck(o);merkeStueck();taktText()}
 function taktText(h){const r=stueck.roh;$('ttext').textContent=(h?h+' ':'')+'Sitzen die Taktstriche nicht richtig, stell sie hier ein.';$('tart').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===r.takt.join('/')))}
@@ -1761,10 +1799,10 @@ $('taktleiste').addEventListener('click',e=>{const v=e.target.dataset.t,r=stueck
   else{const n=r.takt[1]===8?r.takt[0]/3:r.takt[0];r.schub=(r.schub+ +v+n)%n}neuTakten()});
 async function wachAuftrag(tu){const a=auftrag={ab:false};let s;navigator.wakeLock?.request('screen').then(w=>{if(auftrag===a)s=w;else w.release()}).catch(()=>{});
   try{await tu(a)}catch(e){console.warn(e);if(!a.ab)meldung(e.message&&!/fetch|import|load/i.test(e.message)?e.message:'Das hat nicht geklappt. Prüfe die Internetverbindung und versuche es noch einmal.',9000)}finally{if(auftrag===a){auftrag=null;auftragStand('')}try{s?.release()}catch{}}}
-function musikEin(titel,datei){return wachAuftrag(async a=>{
+function musikEin(titel,datei,mehr){return wachAuftrag(async a=>{
   auftragStand(`„${titel}“ wird angehört …`,.02);const U=await umsetzer(),m=await U.liesMusik(datei,p=>auftragStand(`„${titel}“ wird angehört. Lass die App dabei offen.`,p),()=>a.ab);if(!m||a.ab)return;
-  if(m.toene.length<4)throw Error('In dieser Aufnahme habe ich keine Klaviertöne erkannt.');await fertigToene(U,titel,m.toene,'Das ist ein Entwurf aus der Aufnahme, einzelne Töne können falsch sein.')})}
-async function fertigToene(U,titel,l,hinweis){const T=U.findeTempo(l),q=U.aufSchlaege(l,T),t=U.findeTakt(q);await ausToenen(titel,q,{bpm:Math.round(60/T.T),...t},hinweis)}
+  if(m.toene.length<4)throw Error('In dieser Aufnahme habe ich keine Klaviertöne erkannt.');await fertigToene(U,titel,m.toene,'Das ist ein Entwurf aus der Aufnahme, einzelne Töne können falsch sein.',mehr)})}
+async function fertigToene(U,titel,l,hinweis,mehr){const T=U.findeTempo(l),q=U.aufSchlaege(l,T),t=U.findeTakt(q);await ausToenen(titel,q,{bpm:Math.round(60/T.T),...t},hinweis,null,mehr)}
 
 /* ---------- Sicherung ---------- */
 async function gibDatei(blob,name){ // Teilen-Fenster, sonst als Download; false: es braucht noch einmal ein Tippen
@@ -1790,7 +1828,7 @@ $('sidatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
     for(const o of d.stuecke){const{seiten,tonDatei,...s}=o,x=da.get(s.id);if(x&&(x.zuletzt||0)>=(s.zuletzt||0)){gleich++;continue}s.daten=von64(s.daten);ohneStufe(s);await sichere(s);if(seiten)await sichere({id:'bilder-'+s.id,seiten:seiten.map(von64)});neu++;if(stueck?.id===s.id)stueck=s}
     for(const[k,v]of Object.entries(d.tage||{}))tage[k]=Math.max(tage[k]||0,v);localStorage.setItem('kz-tage',JSON.stringify(tage));
     if(leer){Object.assign(S,d.einst);merke();darstellung()}
-    if(neu)await ladeStueck(stueck);if(imHeim)await zeigeHeim();text(`Eingespielt: ${neu} ${neu===1?'Stück':'Stücke'}${gleich?`, ${gleich} ${gleich===1?'war':'waren'} hier schon aktuell`:''}.`)}
+    if(neu)await raeumeAuf();if(neu)await ladeStueck(stueck);if(imHeim)await zeigeHeim();text(`Eingespielt: ${neu} ${neu===1?'Stück':'Stücke'}${gleich?`, ${gleich} ${gleich===1?'war':'waren'} hier schon aktuell`:''}.`)}
   catch(x){x&&console.warn(x);text('Das ist keine Sicherung aus dem Klavierzimmer.')}};
 
 /* ---------- Täglicher Übeplan ---------- */
@@ -1876,7 +1914,7 @@ function starteArbeiter(){
   w.onerror=e=>warten.splice(0).forEach(x=>x.nein(Error('LADEN '+(e.message||''))));
   return a;
 }
-async function liesEin(titel,dateien,rechner,z){
+async function liesEin(titel,dateien,rechner,z,mehr={}){
   if(window.top!==window)return meldung('Das hier ist nur die Vorschau. Noten einlesen und Klavier verbinden gehen erst, wenn die App auf deiner eigenen Adresse liegt.',9000);
   let schloss,seiten,nochmal=false;auftrag={ab:false};const a0=auftrag;
   rechner||=S.rechner||((navigator.hardwareConcurrency||4)>=4?3:2); // so viele Seitenteile gleichzeitig
@@ -1897,9 +1935,9 @@ async function liesEin(titel,dateien,rechner,z){
     const {xml}=await a.frage({art:'fertig',titel},'fertig');a.ende();
     const {text,zweifel}=ordneXml(xml),daten=new TextEncoder().encode(text).buffer,warHeim=imHeim;
     let spruenge=null;if(seiten.hinweise)try{spruenge=Abl.spruengeAus(seiten.wege,xmlLesen(text).querySelector('part').querySelectorAll(':scope>measure').length)}catch(e){console.warn(e)}
-    const o={id:'s'+Date.now(),titel,daten,neu:Date.now(),zweifel,gelesen:true,...(seiten.tempo?{grundFest:seiten.tempo}:{}),...(spruenge?{spruenge}:{})};
-    await insNiveau(o,z);await sichere({id:'bilder-'+o.id,seiten:bilder});
-    if(warHeim&&!document.querySelector('dialog[open]')){await ladeStueck(o);await sichere(stueck);await oeffne(stueck);await pruefen();
+    const o={id:'s'+Date.now(),titel,daten,neu:Date.now(),...mehr,zweifel,gelesen:true,...(seiten.tempo?{grundFest:seiten.tempo}:{}),...(spruenge?{spruenge}:{})};
+    await insNiveau(o,z);const dazu=await gruppiere(o);await sichere({id:'bilder-'+o.id,seiten:bilder});
+    if(warHeim&&!document.querySelector('dialog[open]')){await ladeStueck(o);await sichere(stueck);await oeffne(stueck);await pruefen();dazuText(o,dazu);
       if(seiten.hinweise)meldung(spruenge?`Die Sprünge in den Noten sind übernommen. Gespielt wird: Takt ${stueck.ablaufAuto}.`:'In den Noten stehen Hinweise zum Springen, die ich nicht sicher zuordnen konnte. Trage die Reihenfolge der Takte im Menü am Titel unter „Titel, Ordner und Tempo“ ein.',12000)}
     else{await sichere(o);meldung(`„${titel}“ ist eingelesen. Du findest es bei deinen Stücken.`,8000);if(imHeim)zeigeHeim()}
   }catch(e){
@@ -1907,7 +1945,7 @@ async function liesEin(titel,dateien,rechner,z){
       if(eng&&rechner>1)nochmal=true; // sparsamer noch einmal versuchen
       else meldung((t==='KEINE'?'Auf den Seiten habe ich keine Notenzeilen gefunden. Fotografiere das Blatt gerade, hell und ganz im Bild.':/weder ein PDF/.test(t)?t:(/LADEN|fetch|import/i.test(t)?'Die Notenerkennung ließ sich nicht laden. Prüfe die Internetverbindung und versuche es noch einmal.':'Das Einlesen hat nicht geklappt.')+` Technischer Hinweis für Claude: ${t.trim().split('\n').at(-1).slice(0,160)} (${e.bei||'Vorbereitung'}${e.speicher?', '+e.speicher:''})`),45000)}
   }finally{a0.a?.ende();try{seiten?.zu()}catch{}try{localStorage.removeItem('kz-liest')}catch{}if(auftrag===a0){auftrag=null;auftragStand('')}try{schloss?.release()}catch{}}
-  if(nochmal&&!a0.ab)return liesEin(titel,dateien,1,z);
+  if(nochmal&&!a0.ab)return liesEin(titel,dateien,1,z,mehr);
 }
 function nachAbsturz(){ // Seite wurde beim Einlesen vom System beendet: ab jetzt sparsamer
   let n;try{n=+localStorage.getItem('kz-liest');localStorage.removeItem('kz-liest')}catch{}
@@ -2320,17 +2358,18 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&!imHeim&&!pr&&!document.quer
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopp();spPause()}});
 
 async function los_gehts(){
-  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?6',location.href).href);Abl=await import(new URL('lesen/ablauf.js?1',location.href).href)}catch(e){console.warn(e)}
+  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?6',location.href).href);Abl=await import(new URL('lesen/ablauf.js?1',location.href).href);Nam=await import(new URL('lesen/namen.js?1',location.href).href)}catch(e){console.warn(e)}
   for(const o of await alle())if(ohneStufe(o))await sichere(o);
   const da=new Set((await alle()).map(o=>o.id));
   for(const o of await alle())if(o.id==='beispiel-menuett'&&!o.komponist||o.id==='beispiel-freude'&&!o.komponist){o.titel=o.titel.replace(/ \((Petzold|Beethoven)\)$/,(_,k)=>{o.komponist=k;return''});if(o.komponist)await sichere(o)}
   for(const[id,titel,f,komponist]of BEISPIELE)if(!da.has(id))await sichere({id,titel,komponist,daten:new TextEncoder().encode(f()).buffer,neu:0});
+  const neuBenannt=await raeumeAuf();
   let letztes;try{letztes=localStorage.getItem('kz-letztes')}catch{}
-  for(const o of await alle())if(!o.anzahl||!o.bild||!o.kunst&&!istTechnik(o.id)){try{await ladeStueck(o);await sichere(o)}catch(e){console.warn(o.titel,e)}}
+  for(const o of await alle())if(!o.anzahl||!o.bild||(!o.kunst||Nam&&o.schwer==null)&&!istTechnik(o.id)){try{await ladeStueck(o);await sichere(o)}catch(e){console.warn(o.titel,e)}}
   const l=await lieder(),w=l.find(o=>o.id===letztes)||(await hauptStueck(l));
   try{await ladeStueck(w)}catch{await ladeStueck(l.find(o=>o.id==='beispiel-menuett'))}
   ansicht();await zeigeHeim();malFall();nachAbsturz();
-  midiAn(true);window.bereit=true;
+  midiAn(true);window.bereit=true;if(neuBenannt)meldung(`${neuBenannt===1?'Ein Stück heißt':neuBenannt+' Stücke heißen'} jetzt einheitlich. Ändern kannst du das bei jedem Stück unter „⋯“.`,9000);
 }
 if(!window.verovio)$('heim').hidden=true,$('lade').textContent='Die Datei verovio.js fehlt. Sie muss im selben Ordner wie index.html liegen.';
 else{const probe=setInterval(()=>{try{if(!new verovio.toolkit().getVersion())return}catch{return}clearInterval(probe);los_gehts()},80)}
