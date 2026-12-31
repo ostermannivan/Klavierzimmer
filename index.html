@@ -186,7 +186,7 @@ body.spielt.voll:not(.uebung) header{display:none}
 /* ---------- Notenblatt ---------- */
 #buehne{position:relative;flex:1;min-height:0;display:flex}
 #blatt{flex:1;overflow:auto;background:var(--papier);color:var(--tinte);position:relative;-webkit-overflow-scrolling:touch}
-#noten{position:relative;padding:14px 10px 60px 30px;min-height:100%}
+#noten{position:relative;padding:14px 10px 60px;min-height:100%}
 #svg svg{display:block;position:relative;color:inherit;fill:currentColor}
 #lagen{position:absolute;inset:0;pointer-events:none}
 #lagen div{position:absolute;border-radius:6px}
@@ -198,11 +198,6 @@ body.spielt.voll:not(.uebung) header{display:none}
 .schl{background:var(--schl)}
 #zeiger{background:var(--zeiger);border-radius:1px!important}
 .blass,.blassb>polygon,.blassb>.stem,.blassb>.flag{opacity:.28}
-/* Welche Hand spielt: farbige Zeichen vor den Notenzeilen, bei jedem Wechsel dazu kurz groß */
-#lagen .hz{border-radius:7px;display:grid;place-items:center;font:700 13px/1 system-ui;transition:opacity .2s}#lagen .hz.r{background:var(--rk);color:var(--rkt)}#lagen .hz.l{background:var(--lk);color:var(--lkt)}
-#handkarte{position:absolute;left:50%;translate:-50%;bottom:78px;width:max-content;display:flex;align-items:center;gap:14px;padding:14px 26px 14px 20px;border-radius:26px;background:color-mix(in srgb,var(--fl) 90%,transparent);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 18%,transparent),0 12px 40px #00000024;font-size:24px;font-weight:650;pointer-events:none;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .25s}
-#handkarte.da{opacity:1;transform:none}#handkarte .ic{width:46px;height:46px;stroke-width:1.500;color:color-mix(in srgb,var(--ink) 22%,transparent)}#handkarte .ic:first-child{transform:scaleX(-1);margin-right:-10px}#handkarte.l .ic:first-child,#handkarte.b .ic:first-child{color:var(--l);fill:color-mix(in srgb,var(--l) 20%,transparent)}#handkarte.r .ic+.ic,#handkarte.b .ic+.ic{color:var(--r);fill:color-mix(in srgb,var(--r) 20%,transparent)}
-#hinweis:has(#ampel:not([hidden])) #handkarte{bottom:176px}#hinweis.oben #handkarte{display:none}
 g.note.jetzt-r *,g.note.jetzt-l *{fill:var(--zeiger);color:var(--zeiger)}
 g.note.gut *{fill:var(--ok)!important;color:var(--ok)}g.note.fehl *{fill:var(--bad)!important;color:var(--bad)}
 #hinweis{position:relative;height:0;z-index:30}#hinweis.oben{position:fixed;left:0;right:0;bottom:24px}@media(max-width:700px){#hinweis.oben{bottom:96px}}
@@ -424,7 +419,7 @@ dialog p{margin:8px 0}
   <div class="mg"><button class="mz" id="mmehr" aria-expanded="false" aria-controls="mmehrg"><span>Mehr</span><small id="mmehrt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-runter"/></svg></button><div id="mmehrg" hidden><button class="mz" id="mpedal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pedal"/></svg><span>Pedal</span><small id="mpedalt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mton"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tonart"/></svg><span>Andere Tonart</span><small id="mtont"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mstelle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ziel"/></svg><span>Als schwere Stelle merken</span></button></div></div></div>
 <div id="original" hidden></div>
 <div id="buehne"><main id="blatt"><div id="noten"><div id="lagen"></div><div id="svg"><p id="lade">Der Notensatz wird geladen …</p></div><svg id="ebene" aria-hidden="true"></svg></div></main><canvas id="fall" aria-hidden="true"></canvas></div>
-<div id="hinweis"><div id="ampel" role="img" aria-label="Einzählen" hidden></div><div id="handkarte" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><span></span></div><div id="meldung" role="status" hidden></div><div id="pedanz" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pedal"/></svg><span></span></div></div>
+<div id="hinweis"><div id="ampel" role="img" aria-label="Einzählen" hidden></div><div id="meldung" role="status" hidden></div><div id="pedanz" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pedal"/></svg><span></span></div></div>
 <div id="tasten" class="klav" aria-label="Klaviatur"></div>
 <section id="sbar" class="leiste" aria-label="Schleife einstellen"><p id="stext" role="status"></p>
   <div class="stufe" role="group" aria-label="Erster Takt">Von Takt<button data-s="a-" aria-label="Einen Takt früher anfangen">−</button><output id="sa"></output><button data-s="a+" aria-label="Einen Takt später anfangen">+</button></div>
@@ -714,8 +709,7 @@ const normal=()=>$('blatt').clientWidth&&$('blatt').clientWidth<600?2:4,proZeile
 const grund=()=>({header:'none',footer:'none',mnumInterval:1,pageHeight:60000,adjustPageHeight:true,expandNever:true});
 function zeilen(n){ // Taktnummern, mit denen eine Zeile beginnt; ein Auftakt zählt nicht mit
   const l=taktart[0]*4/taktart[1],auf=takte.length>1&&takte[0].ende-takte[0].q<l-.01?1:0,z=[0];for(let i=n+auf;i<takte.length;i+=n)z.push(i);return z}
-const RAND=40; // links 30 für das Zeichen der Hand, rechts 10
-function massstab(n){const b=$('blatt').clientWidth-RAND;
+function massstab(n){const b=$('blatt').clientWidth-20;
   const passt=k=>{const z=zeilen(k);return Math.min(...z.map((a,i)=>{const e=z[i+1]??takte.length;let w=a?kopfW:0;for(let j=a;j<e;j++)w+=weiten[j];return(b*100-100)/(w/10+75)}))};
   const g=Math.min(GROSS,passt(normal()));return Math.max(14,Math.min(passt(n),g*(normal()/n)**.6))}
 function messen(){ // natürliche Breite jedes Taktes bei Maßstab 100
@@ -729,7 +723,7 @@ function setze(){ // Zeilenumbrüche eintragen und neu setzen
   const n=proZeile(),sc=massstab(n),nach=new Map([...mei.querySelectorAll('measure')].map(m=>[m.getAttribute('xml:id'),m]));
   mei.querySelectorAll('sb,pb').forEach(e=>e.remove());
   zeilen(n).slice(1).forEach(i=>{const m=nach.get(takte[i].id);m?.before(mei.createElementNS('http://www.music-encoding.org/ns/mei','sb'))});
-  tk.setOptions({...grund(),scale:sc,pageWidth:Math.floor(($('blatt').clientWidth-RAND)*100/sc),adjustPageWidth:false,breaks:n<takte.length?'encoded':'auto',pageMarginLeft:40,pageMarginRight:20,pageMarginTop:40,pageMarginBottom:20});
+  tk.setOptions({...grund(),scale:sc,pageWidth:Math.floor(($('blatt').clientWidth-20)*100/sc),adjustPageWidth:false,breaks:n<takte.length?'encoded':'auto',pageMarginLeft:40,pageMarginRight:20,pageMarginTop:40,pageMarginBottom:20});
   tk.loadData(new XMLSerializer().serializeToString(mei));satzMass=sc;
 }
 let satzMass=50;
@@ -883,19 +877,8 @@ function lagen(){
   if(pr)pr.zweifel?.forEach(i=>h+=kasten(taktFlaeche(i),'zweifel'));
   else if(S.punkte&&stueck.stand)takte.forEach((_,i)=>{const w=stufe(stueck.stand[E().hand]?.[i]),f=w&&taktFlaeche(i);if(f)h+=kasten({l:f.l+3,t:f.t+f.h+2,w:f.w-6,h:5},'takt-'+w)});
   if(!pr)E().ausw?.weg.forEach(i=>h+=kasten(taktFlaeche(i),'leer'));
-  $('lagen').innerHTML=h+handZeichen()+'<div id="zeiger" hidden></div>';zeigerAuf(aktQ);
+  $('lagen').innerHTML=h+'<div id="zeiger" hidden></div>';zeigerAuf(aktQ);
 }
-function handZeichen(){ // R und L stehen vor jeder Zeile, in der gerade geübt wird, und nur vor der Hand, die dran ist
-  if(pr||!zweiHaende)return'';const s=E().schleife,hd=E().hand,o=$('noten').getBoundingClientRect();let h='',alt=null;
-  takte.forEach((t,i)=>{const f=taktFlaeche(i);if(!f)return;if(alt===null||Math.abs(f.t-alt.t)>30)alt={t:f.t,m:document.getElementById(t.id),da:false};
-    if(alt.da||s&&(i<s[0]||i>s[1]))return;alt.da=true;const st=[...alt.m.querySelectorAll('g.staff')];
-    for(const[k,z]of[['r',st.at(-2)],['l',st.at(-1)]]){if(!z||hd!=='b'&&hd!==k)continue;const r=[...z.children].filter(c=>c.tagName==='path').map(p=>p.getBoundingClientRect());if(!r.length)continue;
-      const a=Math.min(...r.map(x=>x.top)),b=Math.max(...r.map(x=>x.bottom));h+=`<div class="hz ${k}" style="left:7px;top:${a-o.top}px;width:20px;height:${b-a}px">${k.toUpperCase()}</div>`}});
-  return h}
-let handAlt='',handUhr=null,handWeg=null;
-function handKarte(){ // nur wenn sich die Hand geändert hat; kurz gewartet, weil der Übeplan erst öffnet und dann einstellt
-  clearTimeout(handUhr);handUhr=setTimeout(()=>{const k=$('handkarte');if(imHeim||pr||!stueck||!zweiHaende){k.classList.remove('da');if(imHeim)handAlt='';return}
-    const h=E().hand,neu=stueck.id+h;if(neu===handAlt)return;handAlt=neu;k.lastElementChild.textContent={r:'Rechte Hand',l:'Linke Hand',b:'Beide Hände'}[h];k.className='da '+h;clearTimeout(handWeg);handWeg=setTimeout(()=>k.classList.remove('da'),2600)},180)}
 let aktQ=0,letzteZeile=-1;
 function zeigerAuf(q,ruhig){
   aktQ=q;const z=$('zeiger');if(!z||!schritte.length)return;
@@ -1389,7 +1372,7 @@ function zeigeStand(){
   const pz=pzVon(e.bpm);$('tempo').textContent=`${pz} % (${e.bpm})`;$('bpm').value=pz;fuell($('bpm'));$('tminus').disabled=pz<=30;$('tplus').disabled=pz>=100;
   const s=e.schleife,b=$('schleife');b.setAttribute('aria-pressed',!!s);
   const bt=$('schleifet');bt.textContent=s?(s[0]===s[1]?`Takt ${takte[s[0]].n}`:`Takt ${takte[s[0]].n}–${takte[s[1]].n}`):'Schleife';b.ariaLabel=s?'Schleife ändern, '+bt.textContent:'Schleife';
-  handKarte();kurs?kursPille():zielStand();pedalAnz();$('start').classList.toggle('an',!!lauf);$('start').ariaLabel=lauf?'Stopp':'Start';
+  kurs?kursPille():zielStand();pedalAnz();$('start').classList.toggle('an',!!lauf);$('start').ariaLabel=lauf?'Stopp':'Start';
 }
 function aendere(f){const lief=!!lauf;if(lief)stopp();f();blass();lagen();stelleAuf(Math.max(startQ(),aktQ<stoppQ()?aktQ:0));merkeStueck();zeigeStand();if(lief)start()}
 $('hand').onclick=e=>{const v=e.target.dataset.v;if(v&&stueck)aendere(()=>E().hand=v)};
