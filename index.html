@@ -78,16 +78,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 #nameneu{align-self:flex-start;min-height:44px;margin:-8px 0 -8px;padding:0}.namez{display:flex;gap:8px}.namez input{flex:1}
 @container (max-width:760px){.innen{--w:min(100cqw,620px)!important}.wandboden{--w:min(100cqw,620px)!important}.moebel{position:relative;margin:-14px auto 0;right:auto}.innen{display:flex;flex-direction:column}.gruss{order:-1;width:100%;max-width:none;padding:24px var(--rand) 0}#heim .gruss h1{font-size:32px}}
 .regal{padding:22px var(--rand) 0}.regal .kopfz{display:flex;align-items:center;gap:14px;min-height:46px;margin-bottom:10px}.regal .kopfz h2{flex:1}.regal .rein{padding:0}
-#stueckreihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 20px;grid-template-rows:auto;grid-auto-rows:0;overflow:hidden}@media(max-width:1000px){#stueckreihe{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){#haupt .gruss{padding-top:max(64px,calc(env(safe-area-inset-top) + 52px))}#haupt.zuhause{padding-bottom:110px}#stueckreihe{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}}
-.stk{display:grid;gap:9px;align-content:start}.stk .deckel,.karte .deckel{display:block;width:100%;height:auto;min-height:0;aspect-ratio:1;padding:0;border-radius:16px;overflow:hidden;background:var(--ton)}.deckel img{display:block;width:100%;height:100%;pointer-events:none}
-.stk .titel{display:flex;gap:2px}.stk .titel>div{flex:1}.stk b{font-size:16px;font-weight:620;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;hyphens:auto}.stk .titel div span{display:block;font-size:15px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.herzk{align-self:flex-start;width:44px;min-height:44px;margin:-11px -12px 0 0;padding:0;background:transparent;display:grid;place-items:center;flex:none}.herz{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:8;overflow:visible}.herz.an,.an>.herz{fill:var(--herz,#d9573b);stroke:none}
+#stueckreihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 20px;grid-template-rows:repeat(4,auto);grid-auto-rows:0;overflow:hidden}@media(max-width:1180px){#stueckreihe{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){#haupt .gruss{padding-top:max(64px,calc(env(safe-area-inset-top) + 52px))}#haupt.zuhause{padding-bottom:110px}#stueckreihe{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.stk .herzk{display:none}}
+.stk,.karte{display:grid;grid-template-rows:subgrid;row-gap:0;align-content:start;min-width:0}.stk{grid-row:span 4}.karte{grid-row:span 7;padding-bottom:26px}.stk .deckel,.karte .deckel{display:block;width:100%;height:auto;min-height:0;aspect-ratio:1;margin-bottom:10px;padding:0;border-radius:16px;overflow:hidden;background:var(--ton)}.deckel img{display:block;width:100%;height:100%;pointer-events:none}
+.stn{font-size:17px;font-weight:620;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;hyphens:auto}.stk .stn{font-size:16px}.stm{display:block;font-size:15px;line-height:1.4;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stz{display:flex;align-items:center;height:22px}.stz span{flex:1;min-width:0;font-size:15px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stz button{flex:none;background:transparent}.stk .herzk{margin-right:-11px}.stz .symb{width:44px;min-height:44px;margin-right:-11px;font-size:22px;color:var(--ink)}
+.herzk{width:40px;min-height:44px;padding:0;background:transparent;display:grid;place-items:center;flex:none}.herz{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:8;overflow:visible}.herz.an,.an>.herz{fill:var(--herz,#d9573b);stroke:none}
 .stk.neu .deckel{display:grid;place-content:center;justify-items:center;gap:6px;background:transparent;border:2px dashed var(--line);color:var(--mut);font-weight:600}.stk.neu i{font-style:normal;font-size:32px;line-height:1;font-weight:400}
 .knoepfe{display:flex;gap:10px;flex-wrap:wrap}
 .streifen{display:flex;gap:3px;height:8px;margin:0 0 10px}
 .streifen i{flex:1;border-radius:3px;background:color-mix(in srgb,var(--ink) 11%,transparent)}
 .streifen .gut{background:color-mix(in srgb,var(--ok) 80%,var(--fl))}.streifen .halb{background:#eeb03c}.streifen .schwach{background:color-mix(in srgb,var(--bad) 80%,var(--fl))}
-.karte .streifen{height:5px;margin:0}
+.karte .streifen{height:5px;margin:10px 0 7px}
 #plan .teile{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px 16px}
 #plan button.punkt{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:92px;padding:0 0 8px;border-radius:0;background:transparent;text-align:left;white-space:normal;font-weight:400}#plan .lauf{height:5px;margin-bottom:9px;background:linear-gradient(var(--prix),var(--prix)) 0/var(--q,0%) 100% no-repeat var(--line)}
 #plan b,.liste b{display:block;font-weight:600;font-size:16px}#plan small,.liste small{color:var(--mut);font-size:15px;line-height:1.32}
@@ -120,14 +121,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 #suche{flex:1 1 220px;background-color:var(--ton)}
 #ordner{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 18px}
 #ordner button{min-height:44px;border-radius:22px}#ordner button[aria-pressed=true]{background:var(--pri);color:var(--prit)}
-#karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 20px}
-.karte{display:grid;gap:9px;align-content:start}
-.niv{display:flex;align-items:center;gap:10px}.niv .seg{max-width:100%;overflow-x:auto}.niv .seg button{min-height:36px;min-width:42px;padding:0 12px}
-.karte .titel{display:flex;align-items:flex-start;gap:4px}
-.karte .titel div{flex:1}
-.karte .titel b{font-size:17px;line-height:1.25;font-weight:620;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.karte .titel button{background:transparent;margin:-10px -6px 0 0;font-size:22px}
-.karte small,.karte .titel span{font-size:15px;color:var(--mut)}
+#karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 20px}
+.niv{display:flex;align-items:center;gap:10px;margin-top:8px}.niv .seg{max-width:100%;overflow-x:auto}.niv .seg button{min-height:36px;min-width:42px;padding:0 12px}
+.karte small{font-size:15px;color:var(--mut)}
 #auftrag{padding:14px 20px;margin:0 0 18px;display:flex;gap:16px;align-items:center}
 #auftrag div{flex:1}#auftrag .balken{height:6px;border-radius:3px;background:var(--ton);margin-top:8px;overflow:hidden}
 #auftrag .balken i{display:block;height:100%;width:0;background:var(--pri);transition:width .4s}
@@ -307,12 +303,12 @@ dialog p{margin:8px 0}
 #eigenz{justify-content:space-around;padding:10px 0}
 
 #dstueck .gruppe>input[type=text]{width:100%;height:56px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}#dstueck .seg{margin:0 0 6px}#dstueck .seg button{flex:1;padding:0 6px}
-#dstueck .zeile input[type=text],#dniveau .zeile input{width:min(240px,50vw);margin:0}#dstueck #sniv,#dniveau .zeile input{width:110px;text-align:center}#dname .gruppe>input{width:100%;height:56px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}#dname .gruppe>input:last-child{border-bottom:0}#dstueck .nivein{display:flex;align-items:center;gap:8px}#soriginal{min-height:40px;padding:0 14px}#soriginal[aria-pressed=true]{background:var(--akz);color:var(--aufakz)}#dstueck .zeile .seg{margin:0;flex:none}#dstueck .zeile .seg button{padding:0 14px}#sschwerh{margin:0;padding:10px 0 12px}#sschwerh:empty{display:none}.titel div .nvs{display:block}.titel .nvs:empty{display:none}#dstueck .nivein button{flex:none}@media(max-width:520px){#dstueck .zeile:has(#sschwer){flex-wrap:wrap;gap:4px;padding:12px 0}#sschwer{flex:1 1 100%!important}#dstueck #sniv{width:84px}}
+#dstueck .zeile input[type=text],#dniveau .zeile input{width:min(240px,50vw);margin:0}#dstueck #sniv,#dniveau .zeile input{width:110px;text-align:center}#dname .gruppe>input{width:100%;height:56px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}#dname .gruppe>input:last-child{border-bottom:0}#dstueck .nivein{display:flex;align-items:center;gap:8px}#soriginal{min-height:40px;padding:0 14px}#soriginal[aria-pressed=true]{background:var(--akz);color:var(--aufakz)}#dstueck .zeile .seg{margin:0;flex:none}#dstueck .zeile .seg button{padding:0 14px}#sschwerh{margin:0;padding:10px 0 12px}#sschwerh:empty{display:none}#dstueck .nivein button{flex:none}@media(max-width:520px){#dstueck .zeile:has(#sschwer){flex-wrap:wrap;gap:4px;padding:12px 0}#sschwer{flex:1 1 100%!important}#dstueck #sniv{width:84px}}
 #dniveau h3{margin:20px 0 8px;font-size:17px}#nfehl{color:var(--bad);margin:10px 0 0}#nda{max-height:38vh;overflow:auto}
 #mstatus{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--ton);font-weight:650;font-size:18px}
 #mstatus::before{content:"";width:14px;height:14px;border-radius:50%;background:#94a2a8;flex:none}#mstatus.an::before{background:var(--ok)}
-#dmidi ol{padding-left:22px;margin:14px 0}#dmidi li{margin:8px 0;padding-left:4px}
-#dmidi summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+#dmidi ol,#dmidi ul{padding-left:22px;margin:4px 0 14px}#dmidi li{margin:8px 0;padding-left:4px}#dmidi h3{margin:14px 0 4px;font-size:17px}#mikz{margin-top:14px}#mhilfe{margin-top:6px}#mhilfe>button{margin:4px 0 2px}
+#dmidi summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--mut);padding:0 18px;list-style:none}#dmidi summary::-webkit-details-marker{display:none}#dmidi summary .ic{width:18px;height:18px;transition:transform .2s}#mhilfe[open] summary .ic{transform:rotate(180deg)}
 
 #dmehr{width:min(860px,94vw)}#einstell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;min-height:min(460px,60dvh)}#einstell h3{margin:0 0 8px;font-size:20px;color:var(--ink);letter-spacing:-.015em}
 #enav{display:grid;gap:2px;align-content:start}#enav button{display:flex;align-items:center;gap:12px;background:transparent;border-radius:12px;padding:0 12px;font-weight:500;text-align:left}#enav .ic{color:var(--prix)}#enav button[aria-pressed=true]{background:color-mix(in srgb,var(--prix) 13%,transparent);color:var(--prix);font-weight:620}
@@ -552,19 +548,18 @@ dialog p{margin:8px 0}
   <section data-e="sichern"><h3>Sicherung</h3><div class="gruppe"><button class="breit" id="sinein">Alles in eine Datei sichern</button><button class="breit" id="siaus">Sicherung einspielen</button></div><p class="leise" id="sitext"></p></section>
   <section data-e="ueber"><h3>Über die App</h3><p class="leise">Uses homr (<a href="https://github.com/liebharc/homr" style="color:inherit">https://github.com/liebharc/homr</a>), licensed under AGPL-3.0. Der angepasste Quelltext liegt in lesen/homr_zip0.zip, die Modelle stehen unter CC BY-SA 4.0. Außerdem: Verovio, Pyodide, ONNX Runtime, OpenCV, PDF.js und Basic Pitch von Spotify mit TensorFlow.js (Apache-2.0).</p></section></div></div></dialog>
 <dialog id="dmidi"><div class="dk"><h2 id="mtit">Klavier verbinden</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div id="mstatus" role="status"></div>
-  <div id="mhilfe"><ol><li>Schalte das Klavier ein.</li><li>Tippe unten auf <strong>Bluetooth-Klavier suchen</strong> und in der Liste auf <strong>DG30</strong>. Bleib dabei unten auf <strong>Connect</strong>, „Advertise“ und „Peripheral Settings“ brauchst du nicht.</li><li>Schließe die Liste und drück eine Taste am Klavier. Hier oben erscheint dann der Ton.</li></ol>
-    <details><summary>Das DG30 steht nicht in der Liste</summary>
-      <p>Prüfe am Klavier: FUNCTION (MENU), dann Bluetooth Settings, dann Bluetooth MIDI auf On.</p>
-      <p>Das Klavier hält meist nur eine Verbindung. Schließe andere Klavier-Apps und trenne andere Handys oder Tablets.</p>
-      <p>Die Bluetooth-Liste in den iPad-Einstellungen reicht meist nicht, dort verbindest du vor allem den Ton. Mit einem USB-Kabel geht es auch.</p></details></div>
   <p id="keinmidi" hidden>Dieser Browser kann kein MIDI. Auf dem iPad öffnest du die Seite in der App <strong>MIDIWeb Browser</strong>, am Computer in Chrome oder Edge. Ausprobieren kannst du alles auch mit den Tasten auf dem Bildschirm.</p>
   <p id="altmidi" hidden>Deine Version vom MIDIWeb Browser kann die Bluetooth-Liste noch nicht von hier aus öffnen. Aktualisiere die App im App Store und lade diese Seite neu.</p>
-  <p class="leise" id="mgut" hidden>Mehr musst du nicht einstellen, du kannst direkt losspielen.</p>
-  <p class="leise" id="mliste"></p>
-  <div class="gruppe" id="mikz"><label class="zeile"><span>Akustisches Klavier<br><small class="leise">Hört über das Mikrofon zu, im Modus „Warten“.</small></span><input type="checkbox" id="mikan"></label>
+  <p class="leise" id="mgut" hidden>Du kannst direkt losspielen.</p>
+  <div class="gruppe" id="mikz"><label class="zeile"><span>Akustisches Klavier<br><small class="leise">Hört über das Mikrofon zu.</small></span><input type="checkbox" id="mikan"></label>
     <div id="mikw" hidden><div class="enden"><label for="mikst">Erkennung</label><span id="mikstt"></span></div><input type="range" id="mikst" min="1" max="5" step="1"><div class="enden"><span>großzügig</span><span>genau</span></div><div id="mikpegel" aria-hidden="true"><i></i></div><div id="miktext" role="status"></div>
       <p class="leise">Stell das iPad auf oder nah ans Klavier. Die App nimmt nichts auf und verschickt nichts. Begleitung und Metronom hört das Mikrofon mit, nimm dafür Kopfhörer.</p></div></div>
-  <div class="fuss"><button id="verbinden">Neu prüfen</button><button class="haupt" id="bluetooth">Bluetooth-Klavier suchen</button><button class="haupt" id="mfertig" data-zu hidden>Fertig</button></div></dialog>
+  <details id="mhilfe"><summary>Hilfe beim Verbinden<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-runter"/></svg></summary>
+    <ol><li>Schalte das Klavier ein.</li><li id="mschritt"></li><li>Drück eine Taste am Klavier. Oben erscheint der Ton.</li></ol>
+    <h3>Dein Klavier wird nicht gefunden?</h3>
+    <ul><li>Schalte am Klavier <strong>Bluetooth MIDI</strong> ein, meist im Menü unter „Bluetooth“ oder „Function“.</li><li>Trenne andere Handys, Tablets und Klavier-Apps. Oft geht nur eine Verbindung.</li><li>Die Bluetooth-Liste in den Einstellungen deines Geräts verbindet oft nur den Ton.</li><li>Ohne Bluetooth MIDI geht es mit einem USB-Kabel.</li></ul>
+    <p class="leise" id="mliste"></p><button id="mneu">Neu prüfen</button></details>
+  <div class="fuss"><button class="haupt" id="verbinden">Neu prüfen</button><button class="haupt" id="bluetooth">Bluetooth-Klavier suchen</button><button class="haupt" id="mfertig" data-zu hidden>Fertig</button></div></dialog>
 
 <script src="verovio.js"></script>
 <script>
@@ -674,7 +669,7 @@ async function midiAn(leise){
   try{const neu=await navigator.requestMIDIAccess();
     if(midi&&midi!==neu){midi.onstatechange=null;midi.inputs.forEach(p=>p.onmidimessage=null)} // sonst käme jeder Ton doppelt
     midi=neu;midi.onstatechange=midiStand;midiStand();if(!leise&&!echte(midi.inputs).length)zeigeMidi()}
-  catch{if(!leise){zeigeMidi();$('mstatus').textContent='Der Browser hat den Zugriff auf MIDI abgelehnt. Erlaube ihn und tippe auf „Neu prüfen“.'}}
+  catch{if(!leise){zeigeMidi();$('mstatus').textContent='Der Browser hat den Zugriff auf MIDI abgelehnt. Erlaube ihn und tippe auf „Neu prüfen“.';$('verbinden').hidden=false}}
 }
 function midiEin(port,ev){
   const[s,n,v]=ev.data,a=s&0xf0;
@@ -694,13 +689,13 @@ function midiStand(){
   $('midi').ariaLabel=n?n+' verbunden':mik.an?'Mikrofon hört zu':'Klavier verbinden';
   $('mstatus').classList.toggle('an',!!n||mik.an);
   $('mstatus').textContent=!n&&mik.an?'Das Mikrofon hört zu':!n?(suchtBis>jetzt()?'Warte auf das Klavier …':'Noch kein Klavier verbunden'):letzterTon?`${n} ist verbunden. Zuletzt gespielt: ${letzterTon}`:`${n} gefunden. Drück eine Taste zum Testen.`;
-  $('mhilfe').hidden=!!n||mik.an||!navigator.requestMIDIAccess;$('mfertig').hidden=!n&&!mik.an;$('mikz').hidden=!!n&&!mik.an;$('mtit').textContent=n?'Dein Klavier':'Klavier verbinden';$('bluetooth').textContent=n?'Anderes Klavier suchen':'Bluetooth-Klavier suchen';$('bluetooth').classList.toggle('haupt',!n&&!mik.an);$('mgut').hidden=!n;
+  $('mhilfe').hidden=!!n||mik.an||!navigator.requestMIDIAccess;$('mfertig').hidden=!n&&!mik.an;$('mikz').hidden=!!n&&!mik.an;$('mtit').textContent=n?'Dein Klavier':'Klavier verbinden';$('bluetooth').textContent=n?'Anderes Klavier suchen':'Bluetooth-Klavier suchen';for(const b of['bluetooth','verbinden'])$(b).classList.toggle('haupt',!n&&!mik.an);$('mgut').hidden=!n;
   const rest=da(midi?.inputs).filter(p=>!e.includes(p)).map(p=>p.name||'ohne Namen');
-  $('mliste').textContent=!n&&rest.length?`Gefunden, aber kein Klavier: ${rest.join(', ')}. Diese Anschlüsse gehören zum iPad oder zum Browser.`:'';
+  $('mliste').textContent=!n&&rest.length?`Gefunden, aber kein Klavier: ${rest.join(', ')}.`:'';
 }
 function zeigeMidi(){
   const geht=!!navigator.requestMIDIAccess,bt=!!window.midiweb?.openBluetoothMIDI&&window.midiweb.bluetoothMIDIAvailable!==false,ipad=/iPad|iPhone/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-  midiStand();$('keinmidi').hidden=geht;$('mstatus').hidden=!geht;$('verbinden').hidden=!geht;$('bluetooth').hidden=!geht||!bt;$('altmidi').hidden=!geht||bt||!ipad;
+  midiStand();$('keinmidi').hidden=geht;$('mstatus').hidden=!geht;$('verbinden').hidden=!geht||bt;$('bluetooth').hidden=!geht||!bt;if(!$('dmidi').open)$('mhilfe').open=false;$('mschritt').innerHTML=bt?'Tippe auf <strong>Bluetooth-Klavier suchen</strong> und wähle dein Klavier in der Liste. Bleib dabei auf „Connect“.':'Verbinde es mit einem USB-Kabel und tippe auf <strong>Neu prüfen</strong>.';$('altmidi').hidden=!geht||bt||!ipad;
   if(!$('dmidi').open)zeig($('dmidi'));
 }
 $('bluetooth').onclick=()=>{ // öffnet die Bluetooth-Liste des iPads, muss direkt aus dem Tippen heraus geschehen
@@ -1495,7 +1490,7 @@ $('enav').onclick=e=>{const b=e.target.closest('button');if(b)einstBereich(b.dat
 function einstAuf(v){siText();if(v)einstBereich(v);zeig($('dmehr'))}$('mehr2').onclick=()=>einstAuf();
 $('midi2').onclick=()=>$('midi').click();
 $('midi').onclick=()=>{zeigeMidi();if(!(midi&&echte(midi.inputs).length))midiAn(true)};
-$('verbinden').onclick=()=>midiAn();
+$('verbinden').onclick=$('mneu').onclick=()=>midiAn();
 $('mikan').onchange=async e=>{if(e.target.checked){$('mikw').hidden=false;if(!await mikAn()){$('mikan').checked=false;$('mikw').hidden=false}}else mikAus()};$('mikst').oninput=e=>{S.mikro=+e.target.value;merke();mik.ziel=null;fuell(e.target);$('mikstt').textContent=MIKST[S.mikro]};mikText();
 document.querySelectorAll('[data-zu]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d||d.id==='dtext'||d.id==='dstueck')return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
@@ -1533,7 +1528,9 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let filter='alle',imHeim=true,suche='',tab='heute';
 // Niveaus: Jedes Niveau ist ein eigenes Stück mit eigenen Noten und eigenem Lernstand. Gleiche gruppe gehört zusammen, niveau gibt der Spieler vor.
 const nivT=n=>/^\d/.test(n)?'Niveau '+n:n,vTitel=o=>schild(o).titel+(o.niveau?` · ${nivT(o.niveau)}`:''),STUFE=['','Leicht','Mittel','Schwer'],
-  tEsc=t=>esc(t).replace(/([a-z]{1,3})-(Dur|Moll)\b/gi,'$1\u2011$2'),marke=(o,ohne)=>{const s=STUFE[o.schwerFest||o.schwer]||'';return[ohne||!o.niveau?'':nivT(o.niveau),s===o.niveau?'':s].filter(Boolean).join(' · ')}, // „Niveau 1 · Leicht“, „Original · Mittel“, „Schwer“
+  tEsc=t=>esc(t).replace(/([a-z]{1,3})-(Dur|Moll)\b/gi,'$1\u2011$2').replace(/\b(Nr|Op)\. (?=\d)/g,'$1.\u00a0'),
+  kKurz=k=>/ & |, /.test(k)?k.replace(/[^,&]+/g,n=>n.replace(/\S+\s+(?=\S)/g,'')):k, // mehrere Komponisten: nur die Nachnamen, damit es eine Zeile bleibt
+  kopfz=(o,x,zeichen,knoepfe)=>`<b class="stn">${tEsc(x.titel)}</b><span class="stm">${esc(kKurz(x.komponist))||'&nbsp;'}</span><div class="stz"><span class="nvs">${esc(zeichen)}</span>${knoepfe}</div>`,marke=(o,ohne)=>{const s=STUFE[o.schwerFest||o.schwer]||'';return[ohne||!o.niveau?'':nivT(o.niveau),s===o.niveau?'':s].filter(Boolean).join(' · ')}, // „Niveau 1 · Leicht“, „Original · Mittel“, „Schwer“
   nachNiveau=(a,b)=>String(a.niveau).localeCompare(String(b.niveau),'de',{numeric:true}),gleicheGruppe=(l,o)=>o.gruppe?l.filter(x=>x.gruppe===o.gruppe).sort(nachNiveau):[o];
 async function insNiveau(o,z){ // o wird zum Niveau z.neu des Stücks z.von
   if(!z)return;const b=stueck?.id===z.von?stueck:await tx1(z.von);if(!b)return;b.gruppe||=b.id;b.niveau||=z.alt;await sichere(b);const s=schild(b);Object.assign(o,{gruppe:b.gruppe,niveau:z.neu,titel:s.titel,komponist:s.komponist,ordner:b.ordner||''});
@@ -1620,7 +1617,7 @@ async function zeigeZimmer(l,w){
   if(wegAn)$('lernweg').onclick=async()=>{if(await oeffne(w)){const x=wegStand().offen;x?wegLos(x):wegAuf()}};
   if($('nameneu'))$('nameneu').onclick=()=>{const z=document.createElement('form');z.className='namez';z.innerHTML='<input type="text" maxlength="24" aria-label="Dein Name" placeholder="Dein Name"><button class="haupt">OK</button>';z.onsubmit=e=>{e.preventDefault();S.name=$('deinname').value=z.firstChild.value.trim();merke();zeigeHeim()};$('nameneu').replaceWith(z);z.firstChild.focus()};
   const reihe=l.filter(o=>o.id!==w.id&&(!w.gruppe||o.gruppe!==w.gruppe)).filter((o,i,z)=>!o.gruppe||z.findIndex(x=>x.gruppe===o.gruppe)===i).slice(0,8);$('stueckreihe').innerHTML='';
-  for(const o of reihe){const k=document.createElement('div'),x=schild(o),gr=gleicheGruppe(l,o);k.className='stk';k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button><div class="titel"><div><b>${tEsc(x.titel)}</b><span>${esc(x.komponist)||'&nbsp;'}</span><span class="nvs">${esc(marke(o))}</span></div>${herzKnopf(gr.some(x=>x.herz))}</div>`;
+  for(const o of reihe){const k=document.createElement('div'),x=schild(o),gr=gleicheGruppe(l,o);k.className='stk';k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button>${kopfz(o,x,marke(o),herzKnopf(gr.some(x=>x.herz)))}`;
     k.querySelector('.deckel').onclick=()=>oeffne(o);k.querySelector('.herzk').onclick=e=>herzUm(o,gr,e.currentTarget);$('stueckreihe').append(k)}
   if(reihe.length<5){const k=document.createElement('div');k.className='stk neu';k.innerHTML='<button class="deckel"><i>+</i>Neues Stück</button>';k.firstChild.onclick=()=>$('einlesen').click();$('stueckreihe').append(k)}
 }
@@ -1647,9 +1644,9 @@ async function zeigeHeim(){
   if(S.sortierung==='titel')zeige.sort(abc('titel'));if(S.sortierung==='komponist')zeige.sort(abc('komponist'));if(S.sortierung==='stufe')zeige.sort((a,b)=>(a.schwerFest||a.schwer||9)-(b.schwerFest||b.schwer||9)||abc('titel')(a,b));if(S.sortierung==='neu')zeige.sort((a,b)=>(b.neu||0)-(a.neu||0));
   $('karten').innerHTML=zeige.length?'':`<p>${wort.length?'Dazu habe ich kein Stück gefunden.':'Hier ist noch kein Stück.'}</p>`;
   for(const o of zeige){const k=document.createElement('div'),gr=gleicheGruppe(l,o);k.className='karte';
-    k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button><div class="titel"><div><b>${tEsc(schild(o).titel)}</b>${schild(o).komponist?`<span>${esc(schild(o).komponist)}</span>`:''}<span class="nvs">${esc(marke(o,gr.length>1))}</span></div>${herzKnopf(gr.some(x=>x.herz))}<button class="symb" aria-label="Mehr zu ${esc(o.titel)}">⋯</button></div>${streifen(o)}<small>${o.zweifel?`${o.zweifel===1?'1 Takt':o.zweifel+' Takte'} bitte prüfen`:o.status==='kann'?'Kann ich':o.stand?.b?`${sitzen(o)} von ${o.anzahl} Takten sitzen`:'Neu'}</small>`+(gr.length>1?`<div class="niv"><small>Niveau</small><div class="seg" role="group" aria-label="Niveau">${gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===o.id}">${esc(x.niveau)}</button>`).join('')}</div></div>`:'');
+    k.innerHTML=`<button class="deckel" aria-label="${esc(o.titel)} öffnen">${kunstBild(o)}</button>${kopfz(o,schild(o),marke(o,gr.length>1),herzKnopf(gr.some(x=>x.herz))+`<button class="symb" aria-label="Mehr zu ${esc(o.titel)}">⋯</button>`)}${streifen(o)}<small>${o.zweifel?`${o.zweifel===1?'1 Takt':o.zweifel+' Takte'} bitte prüfen`:o.status==='kann'?'Kann ich':o.stand?.b?`${sitzen(o)} von ${o.anzahl} Takten sitzen`:'Neu'}</small>`+(gr.length>1?`<div class="niv"><small>Niveau</small><div class="seg" role="group" aria-label="Niveau">${gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===o.id}">${esc(x.niveau)}</button>`).join('')}</div></div>`:'');
     for(const b of k.querySelectorAll('.niv button'))b.onclick=()=>oeffne(gr.find(x=>x.id===b.dataset.id));
-    k.querySelector('.deckel').onclick=()=>oeffne(o);k.querySelector('.herzk').onclick=e=>herzUm(o,gr,e.currentTarget);k.querySelector('.titel .symb').onclick=()=>stueckMenue(o);$('karten').append(k)}
+    k.querySelector('.deckel').onclick=()=>oeffne(o);k.querySelector('.herzk').onclick=e=>herzUm(o,gr,e.currentTarget);k.querySelector('.stz .symb').onclick=()=>stueckMenue(o);$('karten').append(k)}
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){if(tab==='gehoer'&&b.dataset.v!==tab){stille();hoer=null}tab=b.dataset.v;zeigeHeim();$('haupt').scrollTop=0}};
 $('filter').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v){filter=v;zeigeHeim()}};
