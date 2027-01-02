@@ -96,7 +96,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .liste svg.haken{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .flamme{width:34px;height:40px;flex:none;overflow:visible;--f1:color-mix(in srgb,var(--ink) 24%,transparent);--f2:color-mix(in srgb,var(--fl) 70%,transparent)}.flamme .f1{fill:var(--f1)}.flamme .f2{fill:var(--f2)}
 .an .flamme,.flamme.an{--f1:url(#flammfarbe);--f2:#ffe3b8;filter:drop-shadow(0 2px 6px #f0742666)}.flamme path{transform-origin:16px 36px}
-@media(prefers-reduced-motion:no-preference){.an .flamme .f1,.flamme.an .f1{animation:flackern 2.4s ease-in-out infinite}.an .flamme .f2,.flamme.an .f2{animation:flackern 1.7s ease-in-out infinite reverse}}
+@media(prefers-reduced-motion:no-preference){.an .flamme .f1,.flamme.an .f1{animation:flackern 2.4s ease-in-out 5}.an .flamme .f2,.flamme.an .f2{animation:flackern 1.7s ease-in-out 7 reverse}}
 @keyframes flackern{0%,100%{transform:none}30%{transform:scale(1.03,.97) skewX(1.500deg)}65%{transform:scale(.97,1.05) skewX(-2deg)}}
 #rnav{display:flex;align-items:center;gap:2px}#rnav b{min-width:150px;text-align:center;font-weight:620}#rnav button{background:transparent}#rnav button:disabled{opacity:.25}
 #rzahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 26px}#rzahlen div{padding:2px 20px}#rzahlen div:first-child{padding-left:0}#rzahlen div+div{border-left:1px solid var(--line)}#rzahlen b{display:block;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#rzahlen span{display:block;font-weight:600}#rzahlen small{color:var(--mut);font-size:15px}
@@ -110,10 +110,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .rleg{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 18px;color:var(--mut);font-size:14px}.rleg span{display:flex;align-items:center;gap:7px}.rleg i{width:14px;height:14px;border-radius:50%}
 #daumenk{margin-bottom:18px}#daumenk>p{margin:4px 0 14px;color:var(--mut)}#daumenk h3{color:var(--ink)!important;font-size:19px!important;margin-top:14px!important}#dtasten{height:112px;border-radius:0 0 10px 10px;overflow:hidden;max-width:560px;pointer-events:none}#dtasten i,#dtasten b{font-size:17px;font-weight:700}#dtasten .daum{background:var(--akz);color:var(--akzt);box-shadow:none}#dtasten .fing{color:#1c1c1e}#dtasten b.fing{color:#fff}
 #dstand{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0;color:var(--mut)}#dstand span{display:flex;align-items:center;gap:9px}#dstand .dran{color:var(--ink);font-weight:600}
-#dweg{width:min(680px,95vw)}.wegkopf{background:var(--fl);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:16px;margin:4px 0 18px}.wegkopf div{flex:1}.wegkopf b{display:block;font-size:19px;font-weight:650}.wegkopf small{color:var(--mut);font-size:15px}#wbalken,.wegbalken{height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden}#wbalken i,.wegbalken i{display:block;height:100%;background:var(--zeiger)}#wbalken{margin-bottom:16px}
-#wliste{padding:6px 18px}.wzeile{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,50px);align-items:center;min-height:56px}.wzeile+.wzeile{border-top:1px solid var(--line)}.wzeile>span{line-height:1.25}.wzeile small{display:block;color:var(--mut);font-size:14px}.wzeile>em{font-style:normal;font-size:12px;color:var(--mut);text-align:center;line-height:1.15}.wzeile.kopf{min-height:44px}
-.wzeile button{width:50px;height:46px;min-height:0;padding:0;background:transparent;display:grid;place-items:center}.wzeile button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 24%,transparent);display:grid;place-items:center}.wzeile button .ic{width:15px;height:15px;stroke-width:3.200}.wzeile .da i{background:var(--ok);box-shadow:none;color:#fff}:root[data-dunkel] .wzeile .da i{color:#000}.wzeile .dran i{box-shadow:inset 0 0 0 7px var(--pri)}
-@media(max-width:700px){.wzeile{grid-template-columns:minmax(0,1fr) repeat(6,36px)}.wzeile button{width:36px}.wzeile>em{font-size:10px}#wliste{padding:6px 12px}.wegkopf{flex-wrap:wrap}}
+#dweg{width:min(680px,95vw)}.wegkopf{background:var(--fl);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:16px;margin:4px 0 18px}.wegkopf div{flex:1}.wegkopf b{display:block;font-size:19px;font-weight:650}.wegkopf small{color:var(--mut);font-size:15px}#wbalken{height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden}#wbalken i{display:block;height:100%;background:var(--zeiger)}#wbalken{margin-bottom:16px}
+#wliste{padding:6px 18px}.wzeile{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,50px) 62px;align-items:center;min-height:56px}.wzeile+.wzeile{border-top:1px solid var(--line)}.wzeile>span{line-height:1.25}.wzeile small{display:block;color:var(--mut);font-size:14px}.wzeile>em{font-style:normal;font-size:12px;color:var(--mut);text-align:center;line-height:1.15}.wzeile.kopf{min-height:44px}
+.wzeile>:nth-child(7){justify-self:center}.wzeile button{width:50px;height:46px;min-height:0;padding:0;background:transparent;display:grid;place-items:center}.wzeile button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 24%,transparent);display:grid;place-items:center}.wzeile button .ic{width:15px;height:15px;stroke-width:3.200}.wzeile .da i{background:var(--ok);box-shadow:none;color:#fff}:root[data-dunkel] .wzeile .da i{color:#000}.wzeile .dran i{box-shadow:inset 0 0 0 7px var(--pri)}
+@media(max-width:700px){.wzeile{grid-template-columns:minmax(0,1fr) repeat(5,31px) 42px}.wzeile button{width:31px}.wzeile>em{font-size:9px;letter-spacing:-.02em}.wzeile>span{font-size:15px;white-space:nowrap}.wzeile small{font-size:12px}#wliste{padding:6px 12px}.wegkopf{flex-wrap:wrap}}
 #dfrei{width:min(640px,95vw)}#freil h3{margin:18px 0 8px}#freil h3:first-child{margin-top:4px}#freil .stueck{display:flex;align-items:center;gap:16px;min-height:74px;padding:10px 0}#freil .stueck+.stueck{border-top:1px solid var(--line)}#freil .stueck>span{flex:1;min-width:0}#freil b{display:block;font-weight:600}#freil small{display:block;color:var(--mut);font-size:15px}#freil .stueck button{flex:none;min-width:112px}#dfrei a{color:var(--prix)}@media(max-width:560px){#freil .stueck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}#freil .stueck>span{display:contents}#freil .stueck>span>div{grid-column:1}#freil .stueck>span>small{grid-column:1/-1;grid-row:2}#freil .stueck button{grid-column:2;grid-row:1}}
 #dfrueh{width:min(720px,95vw)}#ftab{width:100%;border-collapse:collapse;margin:14px 0 4px;font-variant-numeric:tabular-nums}#ftab th{font-weight:500;color:var(--mut);text-align:left}#ftab td,#ftab th{padding:9px 4px;border-top:1px solid var(--line)}#ftab tr:first-child>*{border:0;color:var(--ink);font-weight:650}#ftab td{text-align:right}#fsatz{margin:0 0 14px}#fwahl{margin-bottom:14px}#fseg{margin-bottom:14px}
 #pedanz{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:22px;background:var(--fl);box-shadow:0 2px 14px #0003;font-size:15px;font-weight:600;color:var(--mut);transition:background .12s,color .12s;pointer-events:none}#pedanz[hidden]{display:none}#pedanz.an{background:var(--pri);color:var(--prit)}#pedanz.dran{outline:3px solid var(--akz);outline-offset:2px}#pedanz.an .ic{transform:translateY(2px)}
@@ -123,7 +123,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 #sihinweis{display:flex;align-items:center;gap:16px;flex-wrap:wrap}#sihinweis p{flex:1 1 300px;margin:0}
 .reihe{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 0 18px}
 .titelz{display:flex;align-items:center;gap:12px}.titelz h1{flex:1}
-#suche{flex:1 1 220px;background-color:var(--ton)}
+input::placeholder{color:var(--mut);opacity:1}#suche{flex:1 1 150px;min-width:0;background-color:var(--ton)}
 #ordner{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 18px}
 #ordner button{min-height:44px;border-radius:22px}#ordner button[aria-pressed=true]{background:var(--pri);color:var(--prit)}
 #karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 20px}
@@ -179,7 +179,7 @@ header .kurz{display:none}
 @media(min-width:701px) and (max-width:1300px){.uebung header .pille .kurz{display:block}}
 @media(max-width:1000px){.uebung .stueckn,.uebtstellen .stueckn{display:block}.uebung header:has(#kpille:not([hidden])) #bib{display:none}#stpille,#kpille{line-height:1.2;text-align:left}}@media(max-width:700px){.stueckn{max-width:84px;font-size:11px}}
 @media(max-width:1000px){header .lang{display:none}header .pille .kurz{display:block}.uebtstellen header #bib,.uebtstellen header #malen{display:none}#miditext{display:none}header:has(.pille:not([hidden])) #groesse{display:none}}
-@media(max-width:700px){.uebtstellen header #bansicht{display:none}header #ansicht,header #malen{display:none}header{gap:0;padding:max(4px,env(safe-area-inset-top)) 4px 4px}#groesse button{width:32px}#groesse #normal{min-width:50px;font-size:14px}#groesse{flex:none}#midi{padding:0 6px}header>.symb{width:40px}.pille b,header .pille .ic{display:none}header .pille{padding:0 10px;font-size:13px;min-width:0}#bib{padding:0 2px}}
+@media(max-width:700px){.uebtstellen header #bansicht{display:none}header #ansicht,header #malen{display:none}header{gap:0;padding:max(4px,env(safe-area-inset-top)) 4px 4px}#groesse button{width:32px}#groesse #normal{display:none}#groesse{flex:none}#midi{padding:0 6px;min-width:36px;justify-content:center}header>.symb{width:40px}.pille b,header .pille .ic{display:none}header .pille{padding:0 10px;font-size:13px;min-width:0}#bib{padding:0 2px}}
 body.spielt.voll:not(.uebung) header{display:none}
 
 /* ---------- Menüs am Knopf ---------- */
@@ -215,6 +215,8 @@ g.note.gut *{fill:var(--ok)!important;color:var(--ok)}g.note.fehl *{fill:var(--b
 @media(max-height:560px){#ampel{gap:8px;padding:8px 22px 14px;bottom:10px}#ampel b{font-size:40px}}
 #hinweis:has(#ampel:not([hidden])) #meldung{bottom:148px}
 #meldung{position:absolute;left:50%;translate:-50%;bottom:14px;width:max-content;background:#17242a;color:#fff;padding:12px 20px;border-radius:16px;box-shadow:0 6px 24px #0005;max-width:92vw;text-align:center}
+#laedt{position:fixed;z-index:60;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:14px;padding:18px 26px;border-radius:20px;background:color-mix(in srgb,var(--fl) 92%,transparent);color:var(--ink);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 18%,transparent),0 12px 40px #0004;font-weight:600}
+#laedt i{width:22px;height:22px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ink) 16%,transparent);border-top-color:var(--prix);animation:dreh .8s linear infinite;will-change:transform}@keyframes dreh{to{transform:rotate(1turn)}}
 #lade{padding:18vh 20px;text-align:center;font-size:18px;color:var(--mut)}
 #fall{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 body:not(.fallend) #fall{display:none}body.fallend #blatt{visibility:hidden}
@@ -229,7 +231,7 @@ g.harm{fill:var(--prix);color:var(--prix)}g.harm text{font-family:system-ui,sans
 body.pruefen #original{display:block;height:40%;flex:none;overflow:auto;background:#d9dfe1;border-bottom:3px solid var(--ink);-webkit-overflow-scrolling:touch}
 #original img{display:block;width:100%;margin-bottom:8px}
 body.pruefen #buehne{flex-direction:column}
-body.pruefen #tasten,body.pruefen #pult,body.pruefen #ansicht,body.pruefen #malen,body.malen #tasten,body.malen #pult,body.malen #ansicht,body.malen #malen,body.schleifen #tasten,body.anhoeren #tasten,body.anhoeren #pult,body.taktung #tasten,body.taktung #pult{display:none}
+body.pruefen #tasten,body.pruefen #pult,body.pruefen #ansicht,body.pruefen #malen,body.pruefen #bueben,body.pruefen #bansicht,body.pruefen #bib .ic,body.malen #tasten,body.malen #pult,body.malen #ansicht,body.malen #malen,body.schleifen #tasten,body.anhoeren #tasten,body.anhoeren #pult,body.taktung #tasten,body.taktung #pult{display:none}
 .leiste{flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
 body.pruefen #werkzeug,body.malen #stifte,body.schleifen:not(.pruefen,.malen) #sbar,body.taktung #taktleiste{display:flex}
 #sbar,#taktleiste{gap:10px 18px;border-top:1px solid var(--line);background:var(--fl);padding-bottom:12px}
@@ -354,7 +356,7 @@ dialog p{margin:8px 0}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="flammfarbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f79a3c"/><stop offset="1" stop-color="#e2501f"/></linearGradient><symbol id="i-herz" viewBox="0 0 100 96"><path d="M50 90C20 68 5 51 5 32C5 17 16 7 29 7C38 7 46 12 50 20C54 12 62 7 71 7C84 7 95 17 95 32C95 51 80 68 50 90Z"/></symbol><symbol id="i-pedal" viewBox="0 0 24 24"><path d="M12 3v7M8.500 10h7l1.300 7.500a3 3 0 01-3 3.500h-3.600a3 3 0 01-3-3.500z"/></symbol><symbol id="i-weg" viewBox="0 0 24 24"><circle cx="6" cy="18.500" r="2.300"/><circle cx="18" cy="5.500" r="2.300"/><path d="M8.300 18.500H15a3.300 3.300 0 000-6.600H9a3.200 3.200 0 010-6.400h6.700"/></symbol><symbol id="i-woche" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M8.200 12.300l2.700 2.700 5-5.500"/></symbol><symbol id="i-heute" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.600" fill="currentColor" stroke="none"/></symbol><symbol id="i-noten" viewBox="0 0 24 24"><path d="M9 17.500V6l11-2.500V15"/><ellipse cx="6.300" cy="17.600" rx="2.800" ry="2.300"/><ellipse cx="17.300" cy="15.100" rx="2.800" ry="2.300"/></symbol><symbol id="i-ziel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-tasten" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M9 13v6.500M15 13v6.500"/><path d="M7.500 5h3v8h-3zM13.500 5h3v8h-3z" fill="currentColor" stroke="none"/></symbol><symbol id="i-ohr" viewBox="0 0 24 24"><path d="M7 9a5.500 5.500 0 0111 0c0 4-3.500 4.800-3.800 7.800C14 19 12.800 20.500 11 20.500S8 19.300 7.800 18"/><path d="M10 9.500a2.500 2.500 0 015 0c0 1.800-2.200 2-2.200 3.800"/></symbol><symbol id="i-zahnrad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/><circle cx="12" cy="12" r="6.600"/></symbol><symbol id="i-regler" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h9M19 17h1"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="12" r="2.200"/><circle cx="16" cy="17" r="2.200"/></symbol><symbol id="i-ansicht" viewBox="0 0 24 24"><path d="M3 17.500L7.200 6h.6L12 17.500M4.500 13.700h6"/><path d="M20.500 11.500v6"/><circle cx="17.600" cy="14.600" r="2.900"/></symbol><symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2 2 0 013 0l.5.500a2 2 0 010 3L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-links" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-rechts" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-runter" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol><symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-saeulen" viewBox="0 0 24 24"><path d="M3 20.500h18M6 17v-5M12 17V4M18 17V9"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol><symbol id="i-schleife" viewBox="0 0 24 24"><path d="M17 3.500l3 3-3 3M20 6.500H8a4.500 4.500 0 00-4.500 4.500v1M7 20.500l-3-3 3-3M4 17.500h12a4.500 4.500 0 004.500-4.500v-1"/></symbol><symbol id="i-auswendig" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 6.300A9.500 9.500 0 0112 6c5.500 0 9 6 9 6a16 16 0 01-2.800 3.300M6.300 8.200A15 15 0 003 12s3.500 6 9 6a9 9 0 003.200-.6M10 10.200a2.700 2.700 0 003.800 3.700"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.500 12.500V6.200a1.400 1.400 0 012.800 0V11M10.300 10.500V4.700a1.400 1.400 0 012.800 0V11M13.100 10.500V5.700a1.400 1.400 0 012.800 0V12M15.900 11V8.500a1.400 1.400 0 012.800 0V14.500a6.300 6.300 0 01-6.300 6.300c-3 0-4.300-1.300-5.700-3.700L4.500 13.300a1.400 1.400 0 012.300-1.500l1.500 1.700"/></symbol><symbol id="i-finger" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10.300 9.500l2-1.300v7.800"/></symbol><symbol id="i-tonart" viewBox="0 0 24 24"><path d="M8 19V5M4.500 8.500L8 5l3.500 3.500M16 5v14M12.500 15.500L16 19l3.500-3.500"/></symbol><symbol id="i-wdh" viewBox="0 0 24 24"><path d="M19 4v16M15 4v16"/><circle cx="10" cy="9.500" r="1.300" fill="currentColor"/><circle cx="10" cy="14.500" r="1.300" fill="currentColor"/></symbol><symbol id="i-metronom" viewBox="0 0 24 24"><path d="M8.500 3.500h7L19 20.500H5zM12 15.500L18.500 6M6.300 15.500h11.400"/></symbol><symbol id="i-schneller" viewBox="0 0 24 24"><path d="M4 15a8 8 0 1116 0M12 15l4-5"/><path d="M4 19h16"/></symbol><symbol id="i-zahl" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.500 9h16M3.500 15h16"/></symbol><symbol id="i-welle" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.600v.1"/></symbol><symbol id="i-pruefen" viewBox="0 0 24 24"><path d="M6 3h8l4 4v6M14 3v4h4M6 3v18h6"/><path d="M14 18l2 2 4-4.500"/></symbol><symbol id="i-name" viewBox="0 0 24 24"><path d="M7 18L11.500 6h1L17 18M8.600 14h6.800"/></symbol><symbol id="i-akkord" viewBox="0 0 24 24"><ellipse cx="9" cy="17" rx="3" ry="2.300"/><ellipse cx="9" cy="12" rx="3" ry="2.300"/><ellipse cx="9" cy="7" rx="3" ry="2.300"/><path d="M12 17V3.500M16 8h5M16 12h5"/></symbol><symbol id="i-balken" viewBox="0 0 24 24"><path d="M4 19h16M6.500 15v1M12 10v6M17.500 6v10"/></symbol><symbol id="i-licht" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M8.500 14.500A6 6 0 1115.500 14.500c-.7.600-1 1.500-1 2.500h-5c0-1-.3-1.900-1-2.500z"/></symbol><symbol id="i-voll" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-farbe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17" /><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></symbol><symbol id="i-sichern" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3"/></symbol><symbol id="i-laut" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="flammfarbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f79a3c"/><stop offset="1" stop-color="#e2501f"/></linearGradient><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol><symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-herz" viewBox="0 0 100 96"><path d="M50 90C20 68 5 51 5 32C5 17 16 7 29 7C38 7 46 12 50 20C54 12 62 7 71 7C84 7 95 17 95 32C95 51 80 68 50 90Z"/></symbol><symbol id="i-pedal" viewBox="0 0 24 24"><path d="M12 3v7M8.500 10h7l1.300 7.500a3 3 0 01-3 3.500h-3.600a3 3 0 01-3-3.500z"/></symbol><symbol id="i-weg" viewBox="0 0 24 24"><circle cx="6" cy="18.500" r="2.300"/><circle cx="18" cy="5.500" r="2.300"/><path d="M8.300 18.500H15a3.300 3.300 0 000-6.600H9a3.200 3.200 0 010-6.400h6.700"/></symbol><symbol id="i-heute" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.600" fill="currentColor" stroke="none"/></symbol><symbol id="i-noten" viewBox="0 0 24 24"><path d="M9 17.500V6l11-2.500V15"/><ellipse cx="6.300" cy="17.600" rx="2.800" ry="2.300"/><ellipse cx="17.300" cy="15.100" rx="2.800" ry="2.300"/></symbol><symbol id="i-ziel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-tasten" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M9 13v6.500M15 13v6.500"/><path d="M7.500 5h3v8h-3zM13.500 5h3v8h-3z" fill="currentColor" stroke="none"/></symbol><symbol id="i-ohr" viewBox="0 0 24 24"><path d="M7 9a5.500 5.500 0 0111 0c0 4-3.500 4.800-3.800 7.800C14 19 12.800 20.500 11 20.500S8 19.300 7.800 18"/><path d="M10 9.500a2.500 2.500 0 015 0c0 1.800-2.200 2-2.200 3.800"/></symbol><symbol id="i-zahnrad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/><circle cx="12" cy="12" r="6.600"/></symbol><symbol id="i-regler" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h9M19 17h1"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="12" r="2.200"/><circle cx="16" cy="17" r="2.200"/></symbol><symbol id="i-ansicht" viewBox="0 0 24 24"><path d="M3 17.500L7.200 6h.6L12 17.500M4.500 13.700h6"/><path d="M20.500 11.500v6"/><circle cx="17.600" cy="14.600" r="2.900"/></symbol><symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2 2 0 013 0l.5.500a2 2 0 010 3L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-links" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-rechts" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-runter" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol><symbol id="i-saeulen" viewBox="0 0 24 24"><path d="M3 20.500h18M6 17v-5M12 17V4M18 17V9"/></symbol><symbol id="i-schleife" viewBox="0 0 24 24"><path d="M17 3.500l3 3-3 3M20 6.500H8a4.500 4.500 0 00-4.500 4.500v1M7 20.500l-3-3 3-3M4 17.500h12a4.500 4.500 0 004.500-4.500v-1"/></symbol><symbol id="i-auswendig" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 6.300A9.500 9.500 0 0112 6c5.500 0 9 6 9 6a16 16 0 01-2.800 3.300M6.300 8.200A15 15 0 003 12s3.500 6 9 6a9 9 0 003.200-.6M10 10.200a2.700 2.700 0 003.800 3.700"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.500 12.500V6.200a1.400 1.400 0 012.800 0V11M10.300 10.500V4.700a1.400 1.400 0 012.800 0V11M13.100 10.500V5.700a1.400 1.400 0 012.800 0V12M15.900 11V8.500a1.400 1.400 0 012.800 0V14.500a6.300 6.300 0 01-6.300 6.300c-3 0-4.300-1.300-5.700-3.700L4.500 13.300a1.400 1.400 0 012.300-1.500l1.500 1.700"/></symbol><symbol id="i-finger" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10.300 9.500l2-1.300v7.800"/></symbol><symbol id="i-tonart" viewBox="0 0 24 24"><path d="M8 19V5M4.500 8.500L8 5l3.500 3.500M16 5v14M12.500 15.500L16 19l3.500-3.500"/></symbol><symbol id="i-wdh" viewBox="0 0 24 24"><path d="M19 4v16M15 4v16"/><circle cx="10" cy="9.500" r="1.300" fill="currentColor"/><circle cx="10" cy="14.500" r="1.300" fill="currentColor"/></symbol><symbol id="i-metronom" viewBox="0 0 24 24"><path d="M8.500 3.500h7L19 20.500H5zM12 15.500L18.500 6M6.300 15.500h11.400"/></symbol><symbol id="i-zahl" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.500 9h16M3.500 15h16"/></symbol><symbol id="i-welle" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.600v.1"/></symbol><symbol id="i-pruefen" viewBox="0 0 24 24"><path d="M6 3h8l4 4v6M14 3v4h4M6 3v18h6"/><path d="M14 18l2 2 4-4.500"/></symbol><symbol id="i-name" viewBox="0 0 24 24"><path d="M7 18L11.500 6h1L17 18M8.600 14h6.800"/></symbol><symbol id="i-akkord" viewBox="0 0 24 24"><ellipse cx="9" cy="17" rx="3" ry="2.300"/><ellipse cx="9" cy="12" rx="3" ry="2.300"/><ellipse cx="9" cy="7" rx="3" ry="2.300"/><path d="M12 17V3.500M16 8h5M16 12h5"/></symbol><symbol id="i-balken" viewBox="0 0 24 24"><path d="M4 19h16M6.500 15v1M12 10v6M17.500 6v10"/></symbol><symbol id="i-licht" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M8.500 14.500A6 6 0 1115.500 14.500c-.7.600-1 1.500-1 2.500h-5c0-1-.3-1.900-1-2.500z"/></symbol><symbol id="i-voll" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-farbe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17" /><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></symbol><symbol id="i-sichern" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3"/></symbol></defs></svg>
 <section id="tor" hidden><img src="symbol-512.png" alt=""><h2>Klavierzimmer</h2><p id="tortext"></p><a id="torlink">In MIDIWeb öffnen</a><button id="torweiter">Akustisches Klavier? Hier weiter mit Mikrofon</button></section>
 <script>
 { // Safari kann kein MIDI: dort nur weiterleiten. Vom Home-Bildschirm aus geht es ohne Umweg in den MIDIWeb Browser.
@@ -383,7 +385,7 @@ dialog p{margin:8px 0}
     <div class="regal"><div id="plan"></div></div>
     <div class="tafel" id="sihinweis" hidden><p>Deine Stücke, Notizen und Aufnahmen liegen nur auf diesem iPad. <span id="sialt"></span></p><button id="sijetzt">Jetzt sichern</button></div></section>
   <section data-tab="stuecke" hidden><div class="titelz"><h1>Stücke</h1><button id="einlesen" class="haupt">Hinzufügen</button></div>
-    <div class="reihe"><input type="search" id="suche" placeholder="Titel oder Komponist" aria-label="Stücke suchen">
+    <div class="reihe"><input type="search" id="suche" placeholder="Suchen" aria-label="Stücke suchen">
       <div class="seg" id="filter" role="group" aria-label="Stücke filtern"><button data-v="alle">Alle</button><button data-v="uebe">Übe ich</button><button data-v="kann">Kann ich</button><button data-v="herz" aria-label="Lieblingsstücke"><svg class="herz an" viewBox="0 0 100 96" aria-hidden="true"><use href="#i-herz"/></svg></button></div>
       <select id="sortierung" aria-label="Sortieren"><option value="zuletzt">Zuletzt geübt</option><option value="neu">Neueste zuerst</option><option value="titel">Titel A–Z</option><option value="komponist">Komponist A–Z</option><option value="stufe">Leicht bis schwer</option></select></div>
     <div id="ordner" role="group" aria-label="Ordner" hidden></div>
@@ -440,6 +442,7 @@ dialog p{margin:8px 0}
   <div class="mg"><label class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-metronom"/></svg><span>Metronom</span><input type="checkbox" id="metro"></label><div class="mz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahl"/></svg><span>Takte einzählen</span><div class="seg" id="einz" role="group" aria-label="Takte einzählen"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button></div></div><label class="mz" id="mwdhz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wdh"/></svg><span>Wiederholungen mitspielen</span><input type="checkbox" id="mwdh"></label></div>
   <div class="mg"><button class="mz" id="mmehr" aria-expanded="false" aria-controls="mmehrg"><span>Mehr</span><small id="mmehrt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-runter"/></svg></button><div id="mmehrg" hidden><button class="mz" id="mpedal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pedal"/></svg><span>Pedal</span><small id="mpedalt"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mton"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tonart"/></svg><span>Andere Tonart</span><small id="mtont"></small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rechts"/></svg></button><button class="mz" id="mstelle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ziel"/></svg><span>Als schwere Stelle merken</span></button></div></div></div>
 <div id="original" hidden></div>
+<div id="laedt" role="status" hidden><i></i>Noten werden geladen</div>
 <div id="buehne"><main id="blatt"><div id="noten"><div id="lagen"></div><div id="svg"><p id="lade">Der Notensatz wird geladen …</p></div><svg id="ebene" aria-hidden="true"></svg></div></main><canvas id="fall" aria-hidden="true"></canvas></div>
 <div id="hinweis"><div id="ampel" role="img" aria-label="Einzählen" hidden></div><div id="meldung" role="status" hidden></div><div id="pedanz" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pedal"/></svg><span></span></div></div>
 <div id="tasten" class="klav" aria-label="Klaviatur"></div>
@@ -501,7 +504,7 @@ dialog p{margin:8px 0}
 
 <dialog id="dstueck"><div class="dk"><h2>Stück</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div class="gruppe"><input type="text" id="sname" aria-label="Titel" placeholder="Titel"><input type="text" id="skomp" aria-label="Komponist" placeholder="Komponist"></div>
   <div class="seg" id="sstatus" role="group" aria-label="Status"><button data-v="uebe">Übe ich</button><button data-v="kann">Kann ich</button><button data-v="spaeter">Später</button></div>
-  <div class="gruppe" style="margin-top:14px"><div class="zeile" id="snivz"><label for="sniv">Niveau laut Noten</label><span class="nivein"><input type="text" id="sniv" maxlength="12" placeholder="keins"><button type="button" id="soriginal" aria-pressed="false">Original</button></span></div><div class="zeile"><span>Schwierigkeit</span><div class="seg" id="sschwer" role="group" aria-label="Schwierigkeit"><button data-v="1">Leicht</button><button data-v="2">Mittel</button><button data-v="3">Schwer</button></div></div><p class="leise" id="sschwerh"></p><button class="breit" id="snivneu">Weiteres Niveau hinzufügen</button></div>
+  <div class="gruppe" style="margin-top:14px"><div class="zeile"><label for="sniv">Niveau laut Noten</label><span class="nivein"><input type="text" id="sniv" maxlength="12" placeholder="keins"><button type="button" id="soriginal" aria-pressed="false">Original</button></span></div><div class="zeile"><span>Schwierigkeit</span><div class="seg" id="sschwer" role="group" aria-label="Schwierigkeit"><button data-v="1">Leicht</button><button data-v="2">Mittel</button><button data-v="3">Schwer</button></div></div><p class="leise" id="sschwerh"></p><button class="breit" id="snivneu">Weiteres Niveau hinzufügen</button></div>
   <div class="gruppe"><label class="zeile">Ordner<select id="sordner"></select></label>
   <label class="zeile" id="sneuz" hidden>Name des neuen Ordners<input type="text" id="sneu"></label>
   <label class="zeile">Originaltempo (Viertel pro Minute)<input type="number" id="stempo" min="20" max="300" style="width:96px"></label></div>
@@ -533,7 +536,7 @@ dialog p{margin:8px 0}
   <p class="leise">Nach zwei sauberen Runden geht es von selbst weiter. Du kannst jeden Schritt antippen und auch überspringen.</p></dialog>
 <dialog id="dfrueh"><div class="dk"><h2>Früher und heute</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><p id="fsatz"></p><div class="seg teile" id="fseg" role="group" aria-label="Aufnahme"><button data-v="a">Früher</button><button data-v="z">Heute</button></div><div id="fplatz"></div><table id="ftab"></table><div class="gruppe" id="fwahl"></div></dialog>
 <dialog id="dserie"><div class="dk"><h2>Streak einstellen</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div>
-  <div class="gruppe"><div class="zeile umbruch"><span>Eine Woche zählt ab</span><div class="seg" id="rwt" role="group" aria-label="Übetage pro Woche"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="7">7</button></div><span>Übetagen</span></div>
+  <div class="gruppe"><div class="zeile umbruch"><span>Übetage für eine Woche</span><div class="seg" id="rwt" role="group" aria-label="Übetage pro Woche"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="7">7</button></div></div>
     <label class="zeile"><span>Ein Ruhetag pro Woche ist erlaubt<br><small class="leise">Er zählt nicht mit, beendet die Streak aber auch nicht.</small></span><input type="checkbox" id="rruhe"></label></div></dialog>
 <div id="lager" hidden><div id="spieler" role="group" aria-label="Aufnahme abspielen"><canvas id="rolle" aria-hidden="true"></canvas>
   <div id="spreg"><output id="spjetzt">0:00</output><input type="range" id="spzeit" min="0" max="1000" value="0" aria-label="Stelle in der Aufnahme"><output id="spganz">0:00</output></div>
@@ -558,7 +561,7 @@ dialog p{margin:8px 0}
   <div class="zeile"><span id="weltname"></span><div class="farben" id="farbwelt" role="group" aria-label="Farben der App"><button data-v="apfel" style="--f:#0070e0" aria-label="Blau"></button><button data-v="petrol" style="--f:linear-gradient(135deg,#0f4f5c 50%,#ffbd80 50%)" aria-label="Petrol und Apricot"></button><button data-v="fluegel" style="--f:linear-gradient(135deg,#1f1e1d 50%,#dcb76f 50%)" aria-label="Schwarz und Messing"></button><button data-v="nacht" style="--f:linear-gradient(135deg,#243a63 50%,#a8d4ff 50%)" aria-label="Nachtblau und Hellblau"></button><button data-v="eigen" style="--f:conic-gradient(#ff5e57,#ffbd2e,#38c759,#2f9bff,#a55eea,#ff5e57)" aria-label="Eigene Farben"></button></div></div>
   <div class="zeile" id="eigenz"><label class="farbwahl"><input type="color" data-k="pri">Knöpfe</label><label class="farbwahl"><input type="color" data-k="akz">Schleife</label><label class="farbwahl"><input type="color" data-k="r">Rechte Hand</label><label class="farbwahl"><input type="color" data-k="l">Linke Hand</label></div></div></section>
   <section data-e="sichern"><h3>Sicherung</h3><div class="gruppe"><button class="breit" id="sinein">Alles in eine Datei sichern</button><button class="breit" id="siaus">Sicherung einspielen</button></div><p class="leise" id="sitext"></p></section>
-  <section data-e="ueber"><h3>Über die App</h3><p class="leise">Uses homr (<a href="https://github.com/liebharc/homr" style="color:inherit">https://github.com/liebharc/homr</a>), licensed under AGPL-3.0. Der angepasste Quelltext liegt in lesen/homr_zip0.zip, die Modelle stehen unter CC BY-SA 4.0. Außerdem: Verovio, Pyodide, ONNX Runtime, OpenCV, PDF.js und Basic Pitch von Spotify mit TensorFlow.js (Apache-2.0).</p></section></div></div></dialog>
+  <section data-e="ueber"><h3>Über die App</h3><div class="gruppe"><div class="zeile"><span>Stand</span><span class="leise" id="stand" style="margin-left:auto"></span><button id="neuladen" style="margin-left:14px">Neu laden</button></div></div><p class="leise">Uses homr (<a href="https://github.com/liebharc/homr" style="color:inherit">https://github.com/liebharc/homr</a>), licensed under AGPL-3.0. Der angepasste Quelltext liegt in lesen/homr_zip0.zip, die Modelle stehen unter CC BY-SA 4.0. Außerdem: Verovio, Pyodide, ONNX Runtime, OpenCV, PDF.js und Basic Pitch von Spotify mit TensorFlow.js (Apache-2.0).</p></section></div></div></dialog>
 <dialog id="dmidi"><div class="dk"><h2 id="mtit">Klavier verbinden</h2><button class="symb" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kreuz"/></svg></button></div><div id="mstatus" role="status"></div>
   <p id="keinmidi" hidden>Dieser Browser kann kein MIDI. Auf dem iPad öffnest du die Seite in der App <strong>MIDIWeb Browser</strong>, am Computer in Chrome oder Edge. Ausprobieren kannst du alles auch mit den Tasten auf dem Bildschirm.</p>
   <p id="altmidi" hidden>Deine Version vom MIDIWeb Browser kann die Bluetooth-Liste noch nicht von hier aus öffnen. Aktualisiere die App im App Store und lade diese Seite neu.</p>
@@ -577,6 +580,7 @@ dialog p{margin:8px 0}
 <script>
 {
 const $=i=>document.getElementById(i), jetzt=()=>performance.now();
+let fallAn=false,fallQ=0,fallFarbe=null,tastenLage=null; // fallFarbe und tastenLage gelten, bis sich Farben, Tasten oder Breite ändern
 const NAMEN=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
 const S={metro:true,laut:60,steigern:false,hilfe:true,klang:'ipad',zeile:0,griffMax:11,griffArt:'auto',griffAuto:false,runden:3,zusammen:'locker',ansicht:'noten',akkorde:false,punkte:true,ziel:15,einz:1,namen:false,voll:true,dunkel:'aus',sortierung:'zuletzt',ordner:'',stift:'stift',farbe:'#2b3fc9',ton:'C-Dur',welt:'apfel',eigen:null,wart:'leiter',wokt:'1',wochentage:3,ruhetag:true,mikro:2,zimmer:'abend',name:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('kz-einst')||'{}'))}catch{}
@@ -611,14 +615,28 @@ const BEISPIELE=[
 ];
 
 /* ---------- Speicher ---------- */
-let db=null;const fluechtig=new Map();
-const oeffneDB=()=>new Promise(r=>{try{const q=indexedDB.open('klavierzimmer',2);q.onupgradeneeded=()=>{for(const n of['stuecke','bilder'])if(!q.result.objectStoreNames.contains(n))q.result.createObjectStore(n,{keyPath:'id'})};q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch{r()}});
-const tx=(art,f,w='stuecke')=>new Promise((r,x)=>{const q=f(db.transaction(w,art).objectStore(w));q.onsuccess=()=>r(q.result);q.onerror=()=>x(q.error)});
-const alle=async()=>db?tx('readonly',s=>s.getAll()):[...fluechtig.values()].filter(o=>!istBild(o.id));
+/* Alle Stücke liegen einmal im Arbeitsspeicher (bestand), damit Seitenwechsel und Suche nicht jedes Mal den Speicher des Geräts lesen. Geschrieben wird immer beides.
+   Was sich nicht schreiben ließ, wartet in fluechtig und wird nachgeholt. */
+let db=null,gibtDB=false,bestand=null,bestandP=null;const fluechtig=new Map();
+const oeffneDB=()=>new Promise(r=>{try{const q=indexedDB.open('klavierzimmer',2);q.onupgradeneeded=()=>{for(const n of['stuecke','bilder'])if(!q.result.objectStoreNames.contains(n))q.result.createObjectStore(n,{keyPath:'id'})};
+  q.onsuccess=()=>{const d=db=q.result;gibtDB=true;d.onclose=()=>{if(db===d)db=null};d.onversionchange=()=>{d.close();if(db===d)db=null};r()};q.onerror=q.onblocked=()=>r()}catch{r()}});
+async function tx(art,f,w='stuecke'){ // Das iPad kappt die Verbindung manchmal, wenn die App im Hintergrund war: dann neu öffnen und noch einmal
+  for(let mal=0;;mal++){if(!db)await oeffneDB();if(!db)throw Error('Speicher nicht erreichbar');
+    try{return await new Promise((r,x)=>{const t=db.transaction(w,art),q=f(t.objectStore(w));if(art==='readonly')q.onsuccess=()=>r(q.result);else t.oncomplete=()=>r(q.result);t.onerror=t.onabort=()=>x(t.error||q.error||Error('abgebrochen'))})}
+    catch(e){if(mal||/Quota|DataClone/.test(e?.name))throw e;try{db?.close()}catch{}db=null}}}
 const istBild=id=>id.startsWith('bilder-'),wo=id=>istBild(id)?'bilder':'stuecke';
-const tx1=async id=>(db&&await tx('readonly',s=>s.get(id),wo(id)))||fluechtig.get(id);
-const sichere=async o=>{if(db)try{await tx('readwrite',s=>s.put(o),wo(o.id));return}catch{}fluechtig.set(o.id,o)};
-const loesche=async id=>db?tx('readwrite',s=>s.delete(id),wo(id)):fluechtig.delete(id);
+const ladeBestand=()=>bestandP||=(async()=>{try{bestand=new Map(gibtDB?(await tx('readonly',s=>s.getAll())).map(o=>[o.id,o]):[])}catch(e){bestandP=null;throw e}})();
+const alle=async()=>{await ladeBestand();return[...bestand.values()].sort((a,b)=>a.id<b.id?-1:1)};
+const tx1=async id=>{if(!istBild(id)){await ladeBestand();return bestand.get(id)}return fluechtig.get(id)||(gibtDB?tx('readonly',s=>s.get(id),'bilder'):undefined)};
+async function sichere(o){
+  if(!istBild(o.id)){await ladeBestand();bestand.set(o.id,o)}
+  if(gibtDB)try{await tx('readwrite',s=>s.put(o),wo(o.id));fluechtig.delete(o.id);if(fluechtig.size)nachholen();return}catch(e){console.warn(e);speicherKlage(e)}
+  fluechtig.set(o.id,o)}
+async function loesche(id){bestand?.delete(id);fluechtig.delete(id);if(gibtDB)await tx('readwrite',s=>s.delete(id),wo(id))}
+let holtNach=0,geklagt=-1e9;
+function nachholen(){clearTimeout(holtNach);holtNach=setTimeout(async()=>{for(const[id,o]of[...fluechtig])try{await tx('readwrite',s=>s.put(o),wo(id));if(fluechtig.get(id)===o)fluechtig.delete(id)}catch{return}},1500)}
+function speicherKlage(e){if(jetzt()-geklagt<3e5)return;geklagt=jetzt();const voll=/Quota/.test(e?.name);if(!voll)setTimeout(nachholen,4000);
+  meldung(voll?'Der Speicher auf diesem Gerät ist voll. Was du jetzt übst, bleibt nur, solange die App offen ist.':'Dein Fortschritt ließ sich gerade nicht speichern. Die App versucht es gleich noch einmal.',9000)}
 
 /* ---------- Klang ---------- */
 let ac=null,laut=null,toene=new Set(),vorgemerkt=[];
@@ -627,7 +645,11 @@ function tonAn(){
     ac=new (window.AudioContext||window.webkitAudioContext)();laut=ac.createDynamicsCompressor();laut.connect(ac.destination)}
   if(ac.state!=='running')ac.resume();
 }
+/* Was weiter in der Zukunft liegt, wartet hier. Sonst spielt das Klavier nach dem Stoppen weiter, denn Gesendetes lässt sich nicht zurückholen */
+let wartet=[],wartUhr=0;
+function spaeter(x){wartet.push(x);wartet.sort((a,b)=>a[1]-b[1]);wartUhr||=setInterval(()=>{while(wartet.length&&wartet[0][1]<jetzt()+130)klang(...wartet.shift());if(!wartet.length){clearInterval(wartUhr);wartUhr=0}},25)}
 function klang(p,wann,dauer,vel=.6){ // wann: performance-Zeit, dauer: ms
+  if(wann-jetzt()>200)return spaeter([p,wann,dauer,vel]);
   const aus=S.klang==='klavier'&&ausgang();
   if(aus){const bis=wann+Math.max(60,dauer-15);aus.send([0x90,p,Math.round(vel*110)],wann);aus.send([0x80,p,0],bis);
     vorgemerkt=vorgemerkt.filter(x=>x.bis>jetzt());vorgemerkt.push({p,wann,bis});return}
@@ -640,7 +662,7 @@ function klang(p,wann,dauer,vel=.6){ // wann: performance-Zeit, dauer: ms
   [[1,1],[2.001,.45],[3.003,.22],[4.008,.1]].forEach(([k,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*k;og.gain.value=a;o.connect(og).connect(lp);o.start(t);o.stop(t+d+.5);if(k===1){toene.add(g);o.onended=()=>{toene.delete(g);g.disconnect()}}});
 }
 function klick(wann,betont){if(!ac)return;const t=Math.max(ac.currentTime,ac.currentTime+(wann-jetzt())/1000),o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=betont?1600:1050;g.gain.setValueAtTime(betont?.16:.09,t);g.gain.exponentialRampToValueAtTime(.0005,t+.05);o.connect(g).connect(laut);o.start(t);o.stop(t+.06);toene.add(g);o.onended=()=>toene.delete(g)}
-function stille(){toene.forEach(g=>{g.gain.cancelScheduledValues(0);g.gain.value=0});toene.clear();const a=ausgang(),t=jetzt();if(a){try{a.clear&&a.clear()}catch{}a.send([0xB0,123,0]);vorgemerkt.forEach(x=>x.bis>t&&a.send([0x80,x.p,0],Math.max(t,x.wann+4)))}vorgemerkt=[]}
+function stille(){wartet=[];clearInterval(wartUhr);wartUhr=0;toene.forEach(g=>{g.gain.cancelScheduledValues(0);g.gain.value=0});toene.clear();const a=ausgang(),t=jetzt();if(a){try{a.clear&&a.clear()}catch{}a.send([0xB0,123,0]);vorgemerkt.forEach(x=>x.bis>t&&a.send([0x80,x.p,0],Math.max(t,x.wann+4)))}vorgemerkt=[]}
 
 /* ---------- Mikrofon: akustisches Klavier im Warten-Modus ---------- */
 const mik={an:false,strom:null,quelle:null,uhr:0,ohr:null,ziel:null,laut:null};
@@ -695,7 +717,7 @@ function midiEin(port,ev){
 function midiStand(){
   const e=midi?echte(midi.inputs):[],n=e.length?klavierName(e[0]):'';
   if(midi)midi.inputs.forEach(p=>p.onmidimessage=ev=>midiEin(p,ev));
-  if(!e.length)letzterTon='';
+  if(!e.length){letzterTon='';if(gedrueckt?.size&&!nurMik()){gedrueckt.clear();if(!imHeim&&stueck)zeigeTasten()}} // Klavier weg: keine Taste bleibt hängen
   for(const b of['midi','midi2']){$(b).classList.toggle('an',!!n);$(b).firstElementChild.textContent=n||'Klavier verbinden'}
   if(!n&&mik.an)for(const b of['midi','midi2']){$(b).classList.add('an');$(b).firstElementChild.textContent='Mikrofon'}
   $('midi').ariaLabel=n?n+' verbunden':mik.an?'Mikrofon hört zu':'Klavier verbinden';
@@ -718,7 +740,7 @@ $('bluetooth').onclick=()=>{ // öffnet die Bluetooth-Liste des iPads, muss dire
 };
 
 /* ---------- Stück ---------- */
-let tk,stueck=null,noten=[],takte=[],schritte=[],elemente=new Map(),zweiHaende=true,vorschlag=new Set(),taktart=[4,4],endeQ=0;
+let tk,stueck=null,noten=[],imTakt=[],takte=[],schritte=[],elemente=new Map(),zweiHaende=true,vorschlag=new Set(),taktart=[4,4],endeQ=0;
 const E=()=>stueck.einst;
 /* 100 % heißt: vier Takte pro Zeile (auf dem Handy zwei). Kleiner und größer ändern die Zahl der Takte. */
 const STUFEN=[8,6,5,4,3,2,1],GROSS=62; // GROSS: größter Maßstab bei 100 %, damit einfache Stücke nicht riesig werden
@@ -744,7 +766,7 @@ function setze(){ // Zeilenumbrüche eintragen und neu setzen
   tk.setOptions({...grund(),scale:sc,pageWidth:Math.floor(($('blatt').clientWidth-20)*100/sc),adjustPageWidth:false,breaks:n<takte.length?'encoded':'auto',pageMarginLeft:40,pageMarginRight:20,pageMarginTop:40,pageMarginBottom:20});
   tk.loadData(new XMLSerializer().serializeToString(mei));satzMass=sc;
 }
-let satzMass=50;
+let satzMass=50,satz={}; // satz: wofür die Noten gerade gezeichnet sind
 let Ueb=null,Abl=null,folge=[]; // Ueb: Reihenfolge, Fingersatz und Blattspiel aus lesen/ueben.js, Abl: eingetragener Ablauf und Sprunghinweise aus lesen/ablauf.js
 const taktNamen=()=>takte.map(t=>String(t.n));
 function setzeFolge(o){ // o.ablauf: selbst eingetragen, o.spruenge: beim Einlesen erkannt, sonst die Wiederholungszeichen
@@ -820,7 +842,7 @@ async function ladeStueck(o){
   const staffs=[...new Set([...mei.querySelectorAll('staff')].map(s=>+s.getAttribute('n')))].sort((a,b)=>a-b);
   zweiHaende=staffs.length>1;const re=zweiHaende?staffs.at(-2):staffs[0],li=zweiHaende?staffs.at(-1):-1;
   const info=new Map();
-  mei.querySelectorAll('note').forEach(n=>{const s=+n.closest('staff')?.getAttribute('n');info.set(id(n),{ton:n.getAttribute('pname'),hand:s===re?'r':s===li?'l':'x',vor:n.hasAttribute('grace')||!!n.parentElement?.hasAttribute('grace')})});
+  mei.querySelectorAll('note').forEach(n=>{const s=+n.closest('staff')?.getAttribute('n');const a=n.querySelector('accid');info.set(id(n),{ton:n.getAttribute('pname'),hoehe:s+['pname','oct','oct.ges','accid','accid.ges'].map(k=>'|'+n.getAttribute(k)).join('')+'|'+a?.getAttribute('accid')+'|'+a?.getAttribute('accid.ges'),hand:s===re?'r':s===li?'l':'x',vor:n.hasAttribute('grace')||!!n.parentElement?.hasAttribute('grace')})});
   const nachVor=new Map(),vorQ=new Map(); // Hauptnote -> erster Vorschlag davor
   mei.querySelectorAll('layer').forEach(l=>{let v=null,ziel=null;l.querySelectorAll('note').forEach(n=>{const i=id(n),c=n.closest('chord')||n;if(info.get(i).vor){v||=i;ziel=null}else if(v||c===ziel){if(v){ziel=c;ziel.v=v;v=null}nachVor.set(i,ziel.v)}})});
   const gebunden=new Set([...mei.querySelectorAll('tie')].map(t=>(t.getAttribute('endid')||'').slice(1)));
@@ -829,6 +851,7 @@ async function ladeStueck(o){
   const nummer=new Map([...mei.querySelectorAll('measure')].map(m=>[id(m),m.getAttribute('n')]));
   const ms=mei.querySelector('meterSig[count]'),sd=mei.querySelector('[*|meter\\.count],scoreDef');
   taktart=ms?[parseInt(ms.getAttribute('count'))||4,+ms.getAttribute('unit')||4]:[+(sd?.getAttribute('meter.count'))||4,+(sd?.getAttribute('meter.unit'))||4];
+  const hoehen=new Map(),hoehe=(i,k)=>{let p=hoehen.get(k);if(p==null)hoehen.set(k,p=tk.getMIDIValuesForElement(i).pitch);return p}; // Gleich geschriebene Töne klingen gleich, jede Abfrage kostet Zeit
   const karte=tk.renderToTimemap({includeMeasures:true});
   noten=[];takte=[];vorschlag=new Set();const offen=new Map(),gesehen=new Set();
   let voriger=null;
@@ -838,7 +861,7 @@ async function ladeStueck(o){
     if(z.measureOn&&!gesehen.has(z.measureOn)){gesehen.add(z.measureOn);takte.push(voriger={id:z.measureOn,q:z.qstamp,n:nummer.get(z.measureOn)||String(takte.length+1),fehler:0})}
     (z.off||[]).forEach(i=>{const n=offen.get(i);if(n){n.dauer=z.qstamp-n.q;offen.delete(i)}else if(kopf.has(i)&&!zuEnde.has(i)){const h=nachId.get(anfang(i));if(h&&z.qstamp>h.q)h.dauer=Math.max(h.dauer,z.qstamp-h.q)}zuEnde.add(i)});
     (z.on||[]).forEach(i=>{const x=info.get(i);if(!x||gebunden.has(i)||offen.has(i)||gesehen.has(i))return;gesehen.add(i);
-      const p=tk.getMIDIValuesForElement(i).pitch;if(!p)return;
+      const p=hoehe(i,x.hoehe);if(!p)return;
       if(x.vor){vorschlag.add((takte.length-1)+':'+p);vorQ.set(i,z.qstamp);return}
       const n={id:i,p,name:name(p,x.ton),hand:x.hand,q:z.qstamp,dauer:.5,takt:takte.length-1};noten.push(n);nachId.set(i,n);offen.set(i,n)});
   }
@@ -848,7 +871,7 @@ async function ladeStueck(o){
   if(!noten.length)throw Error('In dieser Datei habe ich keine spielbaren Noten gefunden.');
   endeQ=karte.at(-1).qstamp;takte.forEach((t,i)=>t.ende=takte[i+1]?.q??endeQ);
   const s=new Map();noten.forEach(n=>{const k=n.q.toFixed(4);s.has(k)||s.set(k,{q:n.q,takt:n.takt,noten:[]});s.get(k).noten.push(n)});
-  schritte=[...s.values()].sort((a,b)=>a.q-b.q)};
+  schritte=[...s.values()].sort((a,b)=>a.q-b.q);imTakt=takte.map(()=>[]);noten.forEach(n=>imTakt[n.takt]?.push(n))};
   lies();geaendert=new Set();
   if(!pr&&o.einst?.griff===undefined&&S.griffAuto&&!istTechnik(o.id))(o.einst||={}).griff={max:S.griffMax,art:S.griffArt};
   if(!istTechnik(o.id))o.schwer=Nam?.schwere(noten,o.grundFest||bpm||90,endeQ,takte.length)??o.schwer;
@@ -863,17 +886,11 @@ async function ladeStueck(o){
   if(!zweiHaende)o.einst.hand='b';
   if(o.einst.schleife&&o.einst.schleife[1]>=takte.length)o.einst.schleife=null;
   o.anzahl=takte.length;o.nummern=takte.map(t=>t.n);stueck=o;try{localStorage.setItem('kz-letztes',o.id)}catch{}
-  $('bibt').textContent=vTitel(o);baueTasten();messen();setze();zeichne();if(!pr){o.bild=machBild();if(!istTechnik(o.id))o.kunst=machKunst()}stelleAuf(startQ());zeigeStand();
-}
-function machBild(){ // erste Notenzeile als kleines Bild
-  try{const v=$('svg').querySelector('svg'),k=v.cloneNode(true),z=k.querySelectorAll('g.system'),e=v.querySelector('g.system'),b=v.getBoundingClientRect(),st=[...e.querySelectorAll('g.staff>path')].map(p=>p.getBoundingClientRect());
-    [...z].slice(1).forEach(x=>x.remove());const o=Math.max(0,Math.min(...st.map(x=>x.top))-b.top-34),u=Math.max(...st.map(x=>x.bottom))-b.top+34,w=b.width;
-    k.setAttribute('viewBox',`0 ${o} ${w} ${u-o}`);k.setAttribute('width',w);k.setAttribute('height',u-o);const kk=k.querySelector('svg');kk.setAttribute('width',w);kk.setAttribute('height',b.height);k.querySelectorAll('.tempo,.pedal,.harm,.verse,.mNum').forEach(x=>x.remove());
-    return'data:image/svg+xml;utf8,'+encodeURIComponent(new XMLSerializer().serializeToString(k))}catch{return''}
+  $('bibt').textContent=vTitel(o);baueTasten();messen();setze();zeichne();delete o.bild;if(!pr&&!istTechnik(o.id))o.kunst=machKunst();stelleAuf(startQ());zeigeStand();
 }
 function zeichne(){
   let h='';for(let i=1;i<=tk.getPageCount();i++)h+=tk.renderToSVG(i);$('svg').innerHTML=h;elemente.clear();flaechen.clear();wegX.clear();
-  $('svg').querySelectorAll('g.note').forEach(e=>elemente.set(e.id,e));
+  $('svg').querySelectorAll('g.note').forEach(e=>elemente.set(e.id,e));satz={von:mei,b:$('blatt').clientWidth,n:proZeile()};
   blass();lagen();ebene();verstecke();
 }
 function blass(){
@@ -900,7 +917,7 @@ function lagen(){
 }
 let aktQ=0,letzteZeile=-1;
 function zeigerAuf(q,ruhig){
-  aktQ=q;const z=$('zeiger');if(!z||!schritte.length)return;
+  aktQ=q;fallLos();const z=$('zeiger');if(!z||!schritte.length)return;
   let s=schritte.find(s=>s.q>=q-1e-3)||schritte.at(-1);
   const f=taktFlaeche(s.takt),x=f&&stelleX(s);if(x==null)return;
   const sanft=lauf?.art==='warten'&&z.zeile===f.t; // beim Warten gleitet der Strich zum nächsten Ton
@@ -959,7 +976,6 @@ function erleichtere(e){
   dazu.forEach(i=>tot.delete(i));mei.querySelectorAll('[startid],[endid]').forEach(x=>{if(['startid','endid'].some(a=>tot.has((x.getAttribute(a)||'').slice(1))))x.remove()});
   return l.length;
 }
-const GWEIT=[[7,'Quinte'],[9,'Sexte'],[11,'Septime'],[12,'Oktave']],GART={auto:'Anpassen',weg:'Weglassen',arpeggio:'Nacheinander',orig:'Original'};
 const griffListe=()=>E().griff?betroffen(E().griff):[];
 function griffText(){
   const e=E().griff,l=griffListe(),ds=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
@@ -1035,13 +1051,13 @@ function baueTasten(){
   let h='',w=0,weiss=[];for(let p=a;p<=b;p++)if(!SCHW.includes(p%12))weiss.push(p);
   const br=100/weiss.length;
   for(let p=a;p<=b;p++){if(SCHW.includes(p%12))h+=`<b data-p="${p}" style="left:${w*br-br*.31}%;width:${br*.62}%"></b>`;else{h+=`<i data-p="${p}">${p%12?'':'C'}</i>`;w++}}
-  $('tasten').innerHTML=h;tasten=new Map([...$('tasten').children].map(k=>[+k.dataset.p,k]));
+  $('tasten').innerHTML=h;tasten=new Map([...$('tasten').children].map(k=>[+k.dataset.p,k]));tastenLage=null;
 }
 function zeigeTasten(){pedalAnz();
   const dran=new Map();if(S.hilfe&&!istBlatt()&&erwartet)erwartet.forEach(n=>{if(!n.da&&(!versteckt(n.takt)||lauf?.spick>=2))dran.set(n.p,n)});
   tasten.forEach((k,p)=>{const o=dran.get(p),h=o?.hand,an=gedrueckt.get(p);
-    k.className=(an?'an '+an:h==='l'?'l':h?'r':'').trim();
-    k.textContent=o?o.name:an?NAMEN[p%12]:p%12?'':'C'});
+    const c=(an?'an '+an:h==='l'?'l':h?'r':'').trim(),t=o?o.name:an?NAMEN[p%12]:p%12?'':'C';
+    if(k.className!==c)k.className=c;if(k.firstChild?.data!==t&&(t||k.firstChild))k.textContent=t});
 }
 const finger=new Map();
 const tasteBei=e=>{const k=document.elementFromPoint(e.clientX,e.clientY);return k&&k.dataset.p?+k.dataset.p:null};
@@ -1077,10 +1093,11 @@ function start(){
   if(!stueck)return;tonAn();schleifeZu();leisteZu();let mikHinweis='';if(nurMik()&&E().modus==='mit'){E().modus='warten';mikHinweis='Mit dem Mikrofon prüft die App im Modus „Warten“.'}
   const r=route(),alle=r.flatMap((x,k)=>schritte.filter(s=>s.q>=x.a-1e-3&&s.q<x.b-1e-3).map(s=>({...s,v:x.v+s.q-x.a,k})));
   let v=zuV(r,aktQ);if(v==null||!alle.some(s=>s.v>=v-1e-3&&s.noten.some(meine)))v=0;
-  runde=1;lauf={art:E().modus,seit:jetzt(),zeit:0,tast:jetzt(),r,alle,ziel:r.at(-1).v+r.at(-1).b-r.at(-1).a,k:-1};stueck.zuletzt=Date.now();if(!stellen&&planNr==null)stueck.haupt=stueck.zuletzt;band=[];try{navigator.wakeLock?.request('screen').then(w=>wach=w).catch(()=>{})}catch{}
+  runde=1;lauf={art:E().modus,zeit:0,tast:jetzt(),r,alle,ziel:r.at(-1).v+r.at(-1).b-r.at(-1).a,k:-1};stueck.zuletzt=Date.now();if(!stellen&&planNr==null)stueck.haupt=stueck.zuletzt;band=[];try{navigator.wakeLock?.request('screen').then(w=>{if(lauf&&!wach)wach=w;else w.release()}).catch(()=>{})}catch{}
   meldung(mikHinweis);document.body.classList.add('spielt');beginne(v);zeigeStand();
 }
-const laufZeit=()=>lauf.art==='warten'?lauf.zeit+Math.min(jetzt()-lauf.tast,20000):jetzt()-lauf.seit; // beim Warten zählen Pausen höchstens 20 Sekunden
+const hoertZu=()=>mik.an||!!(midi&&echte(midi.inputs).length),pauseMax=()=>lauf.art==='warten'?20000:hoertZu()?45000:Infinity;
+const laufZeit=()=>lauf.zeit+Math.min(jetzt()-lauf.tast,pauseMax()); // Pausen zählen beim Warten höchstens 20, beim Mitspielen 45 Sekunden. Ohne Klavier läuft die Zeit einfach mit
 function stopp(){
   if(!lauf)return;ampelZu();werte();if(lauf.art!=='vor')uebezeit(laufZeit());cancelAnimationFrame(lauf.raf);clearInterval(lauf.takt);clearTimeout(lauf.warte);clearTimeout(lauf.zus);letzt={q:aktQ,k:Math.max(0,lauf.k)};lauf=null;stille();document.body.classList.remove('spielt');
   try{wach?.release()}catch{}wach=null;erwartet=null;
@@ -1167,12 +1184,12 @@ function fertigSchritt(){
   const a=lauf.schritte[lauf.i].v,b=lauf.schritte[lauf.i+1]?.v??lauf.ziel;begleite(a,b);weiter();
 }
 function begleite(a,b){
-  clearTimeout(lauf.beg);if(!S.laut)return;const t=jetzt()+5;
+  if(!S.laut)return;const t=jetzt()+5;
   lauf.alle.forEach(s=>{if(s.v>=a-1e-3&&s.v<b-1e-3)s.noten.forEach(n=>{if(!meine(n))klang(n.p,t+(s.v-a)*qms(),n.dauer*qms(),S.laut/150)})});
 }
 function druck(p,v=.6){
   if(imHeim&&tab==='gehoer')return hoerDruck(p);if(imHeim||pr)return;
-  if(lauf?.art==='warten'){const t=jetzt();lauf.zeit+=Math.min(t-lauf.tast,20000);lauf.tast=t}
+  if(lauf){const t=jetzt();lauf.zeit+=Math.min(t-lauf.tast,pauseMax());lauf.tast=t}
   let ton=null;if(lauf&&lauf.art!=='vor'){const o=lauf.art==='mit'?vonV(lauf.r,Math.max(lauf.von,laufV())):{q:aktQ,i:Math.max(0,takte.findLastIndex(x=>x.q<=aktQ+1e-3))};band.push(ton={p,v,t:jetzt(),g:true,q:o.q,m:o.i})}
   if(!lauf||lauf.art==='vor'){gedrueckt.set(p,' ');zeigeTasten();return}
   let gut=false;
@@ -1219,7 +1236,7 @@ function zeitStart(q){
   im.forEach(({n,v})=>{const spiel=lauf.art==='vor'?(meine(n)||(n.hand==='x'&&S.laut)):(!meine(n)&&S.laut);if(spiel)plan.push([zeit(v),t=>klang(n.p,t,n.dauer*ms,lauf&&lauf.art==='vor'?.55:S.laut/150)])});
   plan.sort((a,b)=>a[0]-b[0]);let k=0;
   lauf.soll=lauf.art==='mit'?im.filter(x=>meine(x.n)).map(x=>({n:x.n,t:zeit(x.v)})):[];
-  lauf.anz=lauf.alle.filter(s=>s.v>=q-1e-3&&s.noten.some(meine));lauf.j=-1;
+  lauf.anz=lauf.alle.filter(s=>s.v>=q-1e-3&&s.noten.some(meine));lauf.j=-1;lauf.alt=0;
   erwartet=lauf.art==='mit'&&lauf.anz[0]?lauf.anz[0].noten.filter(meine):null;zeigerAuf(vonV(lauf.r,q).q);zeigeTasten();
   clearInterval(lauf.takt);
   lauf.takt=setInterval(()=>{while(k<plan.length&&plan[k][0]<jetzt()+130){plan[k][1](plan[k][0]);k++}},25);
@@ -1229,7 +1246,7 @@ function zeitStart(q){
       lauf.anz[lauf.j]?.noten.forEach(n=>!n.da&&!n.weg&&farbe(n));lauf.j++;neu=true}
     if(neu){const s=lauf.anz[lauf.j];betritt(s.k);aktQ=s.q;s.noten.filter(meine).forEach(n=>!n.da&&farbe(n,'jetzt-'+n.hand));erwartet=s.noten.filter(meine);zeigeTasten()}
     const w=vonV(lauf.r,Math.max(q,Math.min(bis-1e-4,q+(t-lauf.t0)/ms)));gleite(w.i,w.q,lauf.r[w.k+1]?.i);
-    lauf.soll.forEach(x=>{if(!x.da&&!x.weg&&t>x.t+FENSTER){x.weg=x.n.weg=true;lauf.verpasst++;zaehleFehler(x.n.takt);farbe(x.n,'fehl')}});
+    for(let x;(x=lauf.soll[lauf.alt])&&t>x.t+FENSTER;lauf.alt++)if(!x.da){x.weg=x.n.weg=true;lauf.verpasst++;zaehleFehler(x.n.takt);farbe(x.n,'fehl')}
     if(t>lauf.ende+(lauf.art==='mit'?FENSTER+30:0)){clearInterval(lauf.takt);rundeFertig();return}
     lauf.raf=requestAnimationFrame(bild)};
   cancelAnimationFrame(lauf.raf);lauf.raf=requestAnimationFrame(bild);
@@ -1242,17 +1259,18 @@ const auswBereich=()=>{const s=E().schleife;return s?Array.from({length:s[1]-s[0
 function auswReihe(){ // gut verteilt: erst jeder achte Takt, dann die dazwischen
   const l=auswBereich(),da=new Set(),r=[];for(let s=2**Math.ceil(Math.log2(Math.max(2,l.length)));s>=1;s/=2)for(let i=Math.floor(s/2);i<l.length;i+=s)if(!da.has(i)){da.add(i);r.push(l[i])}l.forEach((x,i)=>da.has(i)||r.push(x));return r}
 const auswSchritt=()=>Math.max(1,Math.round(auswBereich().length/8));
-function auswSetze(n){const b=new Set(auswBereich()),alt=(E().ausw?.weg||[]).filter(i=>b.has(i)),r=[...alt,...auswReihe().filter(i=>!alt.includes(i))];E().ausw={auto:true,...E().ausw,weg:r.slice(0,Math.max(0,Math.min(b.size,n)))};verstecke();lagen();ebene();zeigeTasten();merkeStueck();auswText()}
-function auswText(){const e=E().ausw,n=auswBereich().length,w=e?.weg.length||0;$('aan').checked=!!e;$('awerte').hidden=!e;$('azahl').textContent=`${w} von ${n}`;$('aauto').checked=e?.auto!==false;$('amin').disabled=!w;$('aplus').disabled=w>=n;
+const auswZahl=()=>{const b=new Set(auswBereich());return(E().ausw?.weg||[]).filter(i=>b.has(i)).length};
+function auswSetze(n){const b=new Set(auswBereich()),war=E().ausw?.weg||[],alt=war.filter(i=>b.has(i)),r=[...alt,...auswReihe().filter(i=>!alt.includes(i))];E().ausw={auto:true,...E().ausw,weg:[...war.filter(i=>!b.has(i)),...r.slice(0,Math.max(0,Math.min(b.size,n)))]};verstecke();lagen();ebene();zeigeTasten();merkeStueck();auswText()}
+function auswText(){const e=E().ausw,n=auswBereich().length,w=auswZahl();$('aan').checked=!!e;$('awerte').hidden=!e;$('azahl').textContent=`${w} von ${n}`;$('aauto').checked=e?.auto!==false;$('amin').disabled=!w;$('aplus').disabled=w>=n;
   $('avor').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',w===Math.max(1,Math.round(n*b.dataset.v))));$('atext').textContent=!e?'Die Noten verschwinden Takt für Takt, während du übst.':(E().schleife?'Gilt für deine Schleife. ':'')+'Triffst du zweimal daneben, zeigt die App die Stelle kurz.';auswKnopf()}
-function auswKnopf(){const e=!pr&&E()?.ausw;$('apille').hidden=!e||imHeim;if(e)$('apille').querySelector('span').textContent=`${e.weg.length} von ${auswBereich().length} auswendig`}
+function auswKnopf(){const e=!pr&&E()?.ausw;$('apille').hidden=!e||imHeim;if(e)$('apille').querySelector('span').textContent=`${auswZahl()} von ${auswBereich().length} auswendig`}
 function auswRunde(quote){ // nach jeder Runde: Takte mit Fehlern kommen zurück, nach einer sauberen Runde gehen neue
   const e=E().ausw;if(!e||e.auto===false||lauf.art==='vor')return'';const b=auswBereich(),nr=l=>l.map(i=>takte[i].n).join(', '),auf=e.weg.filter(i=>lauf.proTakt.has(i));
   if(auf.length){e.weg=e.weg.filter(i=>!auf.includes(i));verstecke();return` Takt ${nr(auf.sort((x,y)=>x-y))} ${auf.length===1?'ist':'sind'} wieder zu sehen.`}
   if(quote<95)return'';if(b.every(i=>e.weg.includes(i)))return' Das kannst du auswendig!';
   const neu=auswReihe().filter(i=>!e.weg.includes(i)).slice(0,auswSchritt());e.weg.push(...neu);verstecke();return` Jetzt ${neu.length===1?'verschwindet':'verschwinden'} Takt ${nr(neu.sort((x,y)=>x-y))}.`}
 $('aan').onchange=e=>{if(e.target.checked){auswSetze(auswSchritt())}else{E().ausw=null;verstecke();lagen();ebene();zeigeTasten();merkeStueck();auswText()}};
-$('amin').onclick=()=>auswSetze(E().ausw.weg.length-1);$('aplus').onclick=()=>auswSetze(E().ausw.weg.length+1);$('avor').onclick=e=>{const v=+e.target.dataset.v;if(v){E().ausw.weg=[];auswSetze(Math.max(1,Math.round(auswBereich().length*v)))}};
+$('amin').onclick=()=>auswSetze(auswZahl()-1);$('aplus').onclick=()=>auswSetze(auswZahl()+1);$('avor').onclick=e=>{const v=+e.target.dataset.v;if(v){const b=new Set(auswBereich());E().ausw.weg=E().ausw.weg.filter(i=>!b.has(i));auswSetze(Math.max(1,Math.round(auswBereich().length*v)))}};
 $('aauto').onchange=e=>{E().ausw.auto=e.target.checked;merkeStueck()};$('astart').onclick=()=>{leisteZu();if(E().modus==='vor')E().modus='warten';zeigeStand();stelleAuf(startQ());start()};
 $('mausw').onclick=()=>{menueZu();leisteAuf('ausw');E().ausw?auswText():auswSetze(auswSchritt())};$('apille').onclick=()=>{leisteAuf('ausw');auswText()};
 
@@ -1482,7 +1500,7 @@ function eigeneFarben(dunkel){
   for(const k of['pri','prit','prix','zeiger','akz','akzt','schl','r','l','rk','rkt','lk','lkt'])f?st.setProperty('--'+k,f[k]):st.removeProperty('--'+k);
   $('eigenz').hidden=!e;if(e)$('eigenz').querySelectorAll('input').forEach(i=>i.value=e[i.dataset.k]);$('weltname').textContent=WELT[S.welt][0];
 }
-function darstellung(){const dk=S.dunkel==='an'||(S.dunkel==='auto'&&nacht.matches);document.documentElement.dataset.farbe=S.welt;eigeneFarben(dk);document.querySelector('meta[name=theme-color]').content=dk?'#000000':'#f2f2f7';$('farbwelt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.welt));document.documentElement.toggleAttribute('data-dunkel',dk);zimmer();document.body.classList.toggle('voll',S.voll)}
+function darstellung(){const dk=S.dunkel==='an'||(S.dunkel==='auto'&&nacht.matches);document.documentElement.dataset.farbe=S.welt;eigeneFarben(dk);document.querySelector('meta[name=theme-color]').content=dk?'#000000':'#f2f2f7';$('farbwelt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.welt));document.documentElement.toggleAttribute('data-dunkel',dk);fallFarbe=null;zimmer();fallLos();document.body.classList.toggle('voll',S.voll)}
 darstellung();
 knopfwahl('klang','klang',()=>S.klang==='klavier'&&!ausgang()&&meldung('Noch kein Klavier verbunden. Bis dahin spielt dieses Gerät.'));
 /* Menüs klappen an ihrem Knopf auf, wie auf dem iPad üblich */
@@ -1493,12 +1511,13 @@ function menueZu(){if(!menueWo)return;$(menueWo).hidden=true;$('mdeck').hidden=t
 function mehrZeig(an){$('mmehrg').hidden=!an;$('mmehr').setAttribute('aria-expanded',an)}
 $('mmehr').onclick=()=>mehrZeig($('mmehrg').hidden);
 $('mdeck').onpointerdown=e=>{e.preventDefault();menueZu()};addEventListener('keydown',e=>{if(e.key==='Escape')menueZu()});
-$('bib').onclick=async()=>{const gr=gleicheGruppe(await alle(),stueck);$('mniv').hidden=gr.length<2;$('mnivs').innerHTML=gr.length<2?'':gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===stueck.id}">${esc(x.niveau)}</button>`).join('');$('mnivs').onclick=async e=>{const id=e.target.dataset.id;if(!id)return;menueZu();if(id===stueck.id)return;maleAus();stopp();await merkeStueck();await oeffne(await tx1(id))};$('minfo').hidden=$('mpruefen').hidden=$('mfrueh').hidden=istTechnik(stueck.id);menueAuf('mtitel',$('bib'))};$('bansicht').onclick=()=>menueAuf('mansicht',$('bansicht'));
+$('bib').onclick=async()=>{if(pr||!stueck)return;const gr=gleicheGruppe(await alle(),stueck);$('mniv').hidden=gr.length<2;$('mnivs').innerHTML=gr.length<2?'':gr.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id===stueck.id}">${esc(x.niveau)}</button>`).join('');$('mnivs').onclick=async e=>{const id=e.target.dataset.id;if(!id)return;menueZu();if(id===stueck.id)return;maleAus();stopp();await merkeStueck();await oeffne(await tx1(id))};$('minfo').hidden=$('mpruefen').hidden=$('mfrueh').hidden=istTechnik(stueck.id);menueAuf('mtitel',$('bib'))};$('bansicht').onclick=()=>menueAuf('mansicht',$('bansicht'));
 $('bueben').onclick=()=>{$('mwdhz').hidden=folge.length===takte.length&&folge.every((x,i)=>x===i);$('mwdh').checked=E().wdh!==false;$('mstelle').hidden=$('mweg').hidden=istTechnik(stueck.id);$('mwegt').textContent=stueck.weg?.von?`${stueck.weg.n} von ${stueck.weg.von}`:'';$('mauswt').textContent=E().ausw?'An':'';$('mgrifft').textContent=E().griff?'An':'';$('mpedalt').textContent=E().pedal?'An':'';$('mfingert').textContent=E().finger?'An':'';$('mtont').textContent=E().transp?tonName(stueck.tonP):'';mehrZeig(false);$('mmehrt').textContent=[E().pedal&&'Pedal',E().transp&&tonName(stueck.tonP)].filter(Boolean).join(', ');menueAuf('mueben',$('bueben'))};
 $('minfo').onclick=()=>{menueZu();stueckMenue(stueck,true)};$('smerken').onclick=()=>stelleMerken();
 /* Einstellungen: links die Bereiche, rechts der Inhalt. Auf dem Handy steht alles untereinander. */
 function einstBereich(v){$('enav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('dmehr').querySelectorAll('[data-e]').forEach(s=>s.classList.toggle('dran',s.dataset.e===v))}einstBereich('klavier');
 $('enav').onclick=e=>{const b=e.target.closest('button');if(b)einstBereich(b.dataset.v)};$('emidi').onclick=()=>{$('dmehr').close();$('midi').click()};
+$('stand').textContent=new Date(document.lastModified).toLocaleString('de-DE',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});$('neuladen').onclick=()=>location.reload(); // der Stand ist der Tag, an dem diese Fassung veröffentlicht wurde
 function einstAuf(v){siText();if(v)einstBereich(v);zeig($('dmehr'))}$('mehr2').onclick=()=>einstAuf();
 $('midi2').onclick=()=>$('midi').click();
 $('midi').onclick=()=>{zeigeMidi();if(!(midi&&echte(midi.inputs).length))midiAn(true)};
@@ -1545,11 +1564,12 @@ function uebeSchwierige(){
 /* ---------- Startseite ---------- */
 // „Komponist - Titel“ aus dem Dateinamen getrennt anzeigen, solange kein Komponist eingetragen ist
 const schild=o=>{const m=!o.komponist&&o.namen!==1&&!istTechnik(o.id)&&/^(.{3,40}?) [-–] (.+)$/.exec(o.titel);return m?{titel:m[2],komponist:m[1]}:{titel:o.titel,komponist:o.komponist||''}};
+const fest=t=>t.replace(/\b(Niveau|op\.|Nr\.|BWV|KV|WoO) (?=\d)/gi,'$1\u00a0'); // die Zahl rutscht nicht allein in die nächste Zeile
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let filter='alle',imHeim=true,suche='',tab='heute';
 // Niveaus: Jedes Niveau ist ein eigenes Stück mit eigenen Noten und eigenem Lernstand. Gleiche gruppe gehört zusammen, niveau gibt der Spieler vor.
 const nivT=n=>/^\d/.test(n)?'Niveau '+n:n,vTitel=o=>schild(o).titel+(o.niveau?` · ${nivT(o.niveau)}`:''),STUFE=['','Leicht','Mittel','Schwer'],
-  tEsc=t=>esc(t).replace(/([a-z]{1,3})-(Dur|Moll)\b/gi,'$1\u2011$2').replace(/\b(Nr|Op)\. (?=\d)/g,'$1.\u00a0'),
+  tEsc=t=>fest(esc(t)).replace(/([a-z]{1,3})-(Dur|Moll)\b/gi,'$1\u2011$2'),
   kKurz=k=>/ & |, /.test(k)?k.replace(/[^,&]+/g,n=>n.replace(/\S+\s+(?=\S)/g,'')):k, // mehrere Komponisten: nur die Nachnamen, damit es eine Zeile bleibt
   kopfz=(o,x,zeichen,knoepfe)=>`<b class="stn">${tEsc(x.titel)}</b><span class="stm">${esc(kKurz(x.komponist))||'&nbsp;'}</span><div class="stz"><span class="nvs">${esc(zeichen)}</span>${knoepfe}</div>`,marke=(o,ohne)=>{const s=STUFE[o.schwerFest||o.schwer]||'';return[ohne||!o.niveau?'':nivT(o.niveau),s===o.niveau?'':s].filter(Boolean).join(' · ')}, // „Niveau 1 · Leicht“, „Original · Mittel“, „Schwer“
   nachNiveau=(a,b)=>String(a.niveau).localeCompare(String(b.niveau),'de',{numeric:true}),gleicheGruppe=(l,o)=>o.gruppe?l.filter(x=>x.gruppe===o.gruppe).sort(nachNiveau):[o];
@@ -1610,7 +1630,7 @@ document.querySelectorAll('.rueckseg').forEach(x=>x.onclick=e=>{if(e.target.data
 let aStueck='';
 async function aufnahmenZeig(l){
   const frueh=l.flatMap(o=>{const x=probenVon(o).filter(x=>x.tage>=1)[0];return x?[{o,...x}]:[]}).sort((a,b)=>b.tage-a.tage).slice(0,8),tagK=d=>new Date(d).toLocaleDateString('de-DE',{day:'numeric',month:'short'}).replace(/ /g,'\u00a0');
-  const holen=async o=>{tonAn();if(stueck?.id!==o.id)try{await ladeStueck(o)}catch(e){meldung(e.message||'Die Datei ließ sich nicht öffnen.',6000);return false}return true};
+  const holen=async o=>{tonAn();const alt=stueck;if(stueck?.id!==o.id)try{await ladeMitHinweis(o)}catch(e){meldung(e.message||'Die Datei ließ sich nicht öffnen.',6000);if(alt)try{await ladeStueck(alt)}catch{}return false}return true};
   $('afrueh').hidden=!frueh.length;$('apaare').innerHTML='';
   for(const x of frueh){const k=document.createElement('button');k.className='apaar';k.innerHTML=`${kunstBild(x.o)}<div><b>${tEsc(rTitel(x.o))}</b><small>${x.n}<br>${tagK(x.p.a.d)} und ${tagK(x.p.z.d)}</small><em>${x.p.a.q} % und <strong>${x.p.z.q} %</strong> richtig</em></div>`;k.onclick=async()=>{if(await holen(x.o))fruehAuf(x.k)};$('apaare').append(k)}
   const mit=l.filter(o=>o.baender?.length);if(!mit.some(o=>o.id===aStueck))aStueck='';
@@ -1656,15 +1676,17 @@ function kunstSvg(o){
   if(k)for(let i=0;i<k.l.length;i+=3){const p=k.l[i+2],t=(p-lo)/Math.max(1,hi-lo),r=46+t*122,w=2*Math.PI*k.l[i]/50/k.e-Math.PI/2,e=w+Math.min(2*Math.PI*Math.max(k.l[i+1]/50*.8,k.e*.0022)/k.e,1.2),f=x=>x.toFixed(1),u=p<60,g=wie(k.l[i]/50/k.e,u);
     a.push(`<path d="M${f(200+r*Math.cos(w))} ${f(200+r*Math.sin(w))}A${f(r)} ${f(r)} 0 0 1 ${f(200+r*Math.cos(e))} ${f(200+r*Math.sin(e))}" stroke="${u?tief:hoch}" stroke-width="${f((3.2+5.5*(1-t))*(.52+.48*g))}" opacity="${((u?.62:.96)*(.5+.5*g)).toFixed(2)}"/>`)}
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800"><rect width="400" height="400" fill="${bg}"/><g fill="none" stroke-linecap="round">${a.join('')}</g></svg>`}
-const kunstBild=o=>`<img alt="" src="data:image/svg+xml,${encodeURIComponent(kunstSvg(o))}">`;
+const kunstLager=new Map(); // fertige Bilder, bis sich am Lernstand etwas ändert
+function kunstBild(o){const s=o.stand||{},k=[o.id,o.kf,o.anzahl,o.kunst?.e,o.kunst?.l.length,o.status==='kann'||JSON.stringify([s.b,s.l,s.r])].join('|');let b=kunstLager.get(k);
+  if(!b){if(kunstLager.size>200)kunstLager.clear();kunstLager.set(k,b=`<img alt="" src="data:image/svg+xml,${encodeURIComponent(kunstSvg(o))}">`)}return b}
 async function farbenVergeben(l){ // jedes Stück behält seine Farbe, neue bekommen die bisher seltenste
   const zahl=KUNST.map(()=>0),gr=new Map();for(const o of l)if(o.kf!=null&&!gr.has(o.gruppe||o.id)){gr.set(o.gruppe||o.id,o.kf);zahl[o.kf]++}
   for(const o of l)if(o.kf==null){const g=o.gruppe||o.id;let f=gr.get(g);if(f==null){f=KUNSTFEST.find(x=>x[0].test(o.titel))?.[1]??[6,7,8,9,5,2,3,4,0,1].reduce((a,b)=>zahl[b]<zahl[a]?b:a);gr.set(g,f);zahl[f]++}
     const x=stueck?.id===o.id?stueck:o;o.kf=x.kf=f;await sichere(x)}}
 const herzKnopf=an=>`<button class="herzk${an?' an':''}" aria-label="Lieblingsstück" aria-pressed="${!!an}"><svg class="herz" viewBox="0 0 100 96" aria-hidden="true"><use href="#i-herz"/></svg></button>`;
-async function herzUm(o,gr,b){const an=!gr.some(x=>x.herz);for(const y of gr){const x=stueck?.id===y.id?stueck:y;x.herz=y.herz=an;await sichere(x)}b.classList.toggle('an',an);b.setAttribute('aria-pressed',an);if(filter==='herz'&&tab==='stuecke')zeigeHeim()}
-async function zeigeZimmer(l,w){
-  await farbenVergeben(l);const st=new Date().getHours(),gruss=st<4?'Guten Abend':st<11?'Guten Morgen':st<17?'Guten Tag':'Guten Abend',s=schild(w),n=sitzen(w),wegAn=w.weg?.von&&w.weg.n<w.weg.von&&w.weg.n>0,halt=w.halt>0&&w.nummern?.[w.halt];
+async function herzUm(o,gr,b){const an=!gr.some(x=>x.herz);for(const y of gr){const x=stueck?.id===y.id?stueck:y;x.herz=y.herz=an;await sichere(x)}b.classList.toggle('an',an);b.setAttribute('aria-pressed',an);if(filter==='herz'&&tab==='stuecke')karten()}
+function zeigeZimmer(l,w){
+  const st=new Date().getHours(),gruss=st<4?'Guten Abend':st<11?'Guten Morgen':st<17?'Guten Tag':'Guten Abend',s=schild(w),n=sitzen(w),wegAn=w.weg?.von&&w.weg.n<w.weg.von&&w.weg.n>0,halt=w.halt>0&&w.nummern?.[w.halt];
   $('held').innerHTML=`<p class="datum">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p><h1>${gruss}${S.name?', '+esc(S.name):''}</h1>${S.name==null?'<button class="rein" id="nameneu">Wie heißt du?</button>':''}<p>${w.zuletzt||halt?`„${esc(s.titel)}“ steht noch auf dem Pult${halt?`, du warst bei Takt ${esc(halt)}`:''}.`:`„${esc(s.titel)}“ liegt auf dem Pult bereit.`}${wegAn?` Im Lernweg sind ${w.weg.n} von ${w.weg.von} Schritten geschafft.`:w.stand?.b?` ${n} von ${w.anzahl} Takten sitzen.`:''}</p>
     <div class="knoepfe">${wegAn?'<button id="lernweg" class="haupt">Lernweg fortsetzen</button><button id="weiterueben">Frei spielen</button>':`<button id="weiterueben" class="haupt">${w.zuletzt||halt?'Weiterspielen':'Loslegen'}</button>`}</div>`;
   $('wandbild').innerHTML=kunstBild(w);$('wandbild').setAttribute('aria-label',`${s.titel} öffnen`);
@@ -1681,16 +1703,20 @@ $('allestuecke').onclick=()=>{tab='stuecke';zeigeHeim();$('haupt').scrollTop=0};
 async function hauptStueck(l){
   for(const o of l)if(o.haupt==null){o.haupt=/^s\d/.test(o.id)?o.zuletzt||o.neu||0:(o.zuletzt||0)/1000;const x=stueck?.id===o.id?stueck:o;x.haupt=o.haupt;await sichere(x)}
   return l.reduce((a,b)=>b.haupt>a.haupt?b:a,l.find(o=>o.id===stueck?.id)||l[0])}
+let heimNr=0,heimTag='';const nachZeit=async()=>(await lieder()).sort((a,b)=>(b.zuletzt||b.neu||0)-(a.zuletzt||a.neu||0)),karten=async()=>zeigeKarten(await nachZeit());
 async function zeigeHeim(){
   stopp();stellenEnde();menueZu();schleifeZu();leisteZu();andockZu();taktungZu();imHeim=true;kursEnde();pedalAnz();$('heim').hidden=false;document.body.classList.remove('pruefen');planNr=null;planUhr();
-  const vorher=stueck;let neuGeladen=false;for(const o of await alle())if(!o.anzahl||Nam&&o.schwer==null&&!istTechnik(o.id)){try{await ladeStueck(o);o.bild&&await sichere(o);neuGeladen=true}catch{}}
-  if(neuGeladen&&vorher)await ladeStueck(vorher);
-  await monatsStand();const l=(await lieder()).sort((a,b)=>(b.zuletzt||b.neu||0)-(a.zuletzt||a.neu||0)),w=await hauptStueck(l);
+  const nr=++heimNr;heimTag=heute();
   document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
-  zimmer();$('haupt').classList.toggle('zuhause',tab==='heute');await zeigeZimmer(l,w);
-  blattText();daumenText();hoerText();zeigeStellen(l);zeigePlan(l,w);const eigene=l.filter(o=>!o.id.startsWith('beispiel')).length,seit=S.sicher?Math.floor((Date.now()-S.sicher)/864e5):null;
+  $('haupt').classList.toggle('zuhause',tab==='heute');zimmer(); // erst umschalten, dann füllen
+  const vorher=stueck;let gelesen=false;for(const o of await alle())if(!defekt.has(o.id)&&(!o.anzahl||Nam&&o.schwer==null&&!istTechnik(o.id))){gelesen=true;try{await ladeStueck(o);await sichere(o)}catch{defekt.add(o.id)}}
+  if(gelesen&&vorher)await ladeStueck(vorher);
+  await monatsStand();const l=await nachZeit(),w=await hauptStueck(l);await farbenVergeben(l);if(nr!==heimNr)return; // inzwischen wurde weitergeblättert
+  if(tab==='heute'){zeigeZimmer(l,w);zeigePlan(l,w);serieKarte()}else if(tab==='technik'){blattText();daumenText()}else if(tab==='gehoer')hoerText();else if(tab==='fortschritt')fortZeig(l);else if(tab==='aufnahmen')aufnahmenZeig(l);else if(tab==='stuecke')zeigeKarten(l);
+  zeigeStellen(l);const eigene=l.filter(o=>!o.id.startsWith('beispiel')).length,seit=S.sicher?Math.floor((Date.now()-S.sicher)/864e5):null;
   $('sihinweis').hidden=!eigene||(seit!=null&&seit<14);$('sialt').textContent=seit==null?'Es gibt noch keine Sicherung.':`Die letzte Sicherung ist ${seit} Tage alt.`;
-  serieKarte();if(tab==='fortschritt')await fortZeig(l);if(tab==='aufnahmen')await aufnahmenZeig(l);
+}
+function zeigeKarten(l){
   $('filter').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===filter));
   const namen=[...new Set(l.map(o=>o.ordner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));if(S.ordner&&!namen.includes(S.ordner))S.ordner='';
   $('ordner').hidden=!namen.length;$('ordner').innerHTML=['',...namen].map(n=>`<button data-v="${esc(n)}" aria-pressed="${S.ordner===n}">${n?`${esc(n)} (${l.filter(o=>o.ordner===n).length})`:'Alle Ordner'}</button>`).join('');
@@ -1704,16 +1730,17 @@ async function zeigeHeim(){
     k.querySelector('.deckel').onclick=()=>oeffne(o);k.querySelector('.herzk').onclick=e=>herzUm(o,gr,e.currentTarget);k.querySelector('.stz .symb').onclick=()=>stueckMenue(o);$('karten').append(k)}
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){if(tab==='gehoer'&&b.dataset.v!==tab){stille();hoer=null}tab=b.dataset.v;zeigeHeim();$('haupt').scrollTop=0}};
-$('filter').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v){filter=v;zeigeHeim()}};
-$('ordner').onclick=e=>{if(e.target.dataset.v!=null){S.ordner=e.target.dataset.v;merke();zeigeHeim()}};
-$('suche').oninput=e=>{suche=e.target.value;zeigeHeim()};$('sortierung').value=S.sortierung;$('sortierung').onchange=e=>{S.sortierung=e.target.value;merke();zeigeHeim()};
-$('zurueck').onclick=()=>{maleAus();if(stueck&&!istTechnik(stueck.id)&&takte.length){const i=takte.findLastIndex(t=>t.q<=aktQ+1e-3);stueck.halt=i>0&&i<takte.length-1?i:0}merkeStueck();zeigeHeim()};
+$('filter').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v){filter=v;karten()}};
+$('ordner').onclick=e=>{if(e.target.dataset.v!=null){S.ordner=e.target.dataset.v;merke();karten()}};
+$('suche').oninput=e=>{suche=e.target.value;karten()};$('sortierung').value=S.sortierung;$('sortierung').onchange=e=>{S.sortierung=e.target.value;merke();karten()};
+function merkeHalt(){if(stueck&&!imHeim&&!pr&&!stellen&&!istTechnik(stueck.id)&&takte.length){const i=takte.findLastIndex(t=>t.q<=aktQ+1e-3);stueck.halt=i>0&&i<takte.length-1?i:0}} // wo es beim nächsten Mal weitergeht
+$('zurueck').onclick=async()=>{maleAus();await pruefEnde();merkeHalt();merkeStueck();zeigeHeim()};
 function stueckMenue(o,ueben){
   const d=$('dstueck');$('sname').value=schild(o).titel;$('skomp').value=schild(o).komponist;$('sneuz').hidden=true;$('sneu').value='';
   lieder().then(l=>{const n=[...new Set(l.map(x=>x.ordner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));$('sordner').innerHTML='<option value="">kein Ordner</option>'+n.map(x=>`<option>${esc(x)}</option>`).join('')+'<option value="+">Neuer Ordner …</option>';$('sordner').value=o.ordner||''});
   $('sordner').onchange=e=>{$('sneuz').hidden=e.target.value!=='+';if(e.target.value==='+')$('sneu').focus()};$('sloeschen').textContent='Stück löschen';$('sloeschen').hidden=o.id.startsWith('beispiel');
-  $('staktung').hidden=!o.roh;$('staktung').onclick=async()=>{await fertig();if(await oeffne(o))taktungAuf()};$('stempo').value=o.grund||90;const status=()=>$('sstatus').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(o.status||'uebe')));status();
-  $('sstatus').onclick=e=>{if(e.target.dataset.v){o.status=e.target.dataset.v;status()}};
+  $('staktung').hidden=!o.roh;$('staktung').onclick=async()=>{await fertig();if(await oeffne(o))taktungAuf()};$('stempo').value=o.grund||90;let st=o.status||'uebe',sf=o.schwerFest;const status=()=>$('sstatus').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st));status();
+  $('sstatus').onclick=e=>{if(e.target.dataset.v){st=e.target.dataset.v;status()}};
   $('spruefen').onclick=async()=>{await fertig();if(await oeffne(o))pruefen()};
   $('ssichern').hidden=window.top!==window;$('ssichern').onclick=()=>gibDatei(new Blob([o.daten]),o.titel+(new Uint8Array(o.daten)[0]===0x50?'.mxl':'.musicxml'));
   const ab=$('sablauf'),abH=()=>{const t=ab.value.trim(),l=t&&Abl?.liesAblauf(t,o.taktNamen||[]),n=o.taktNamen?.length;
@@ -1721,19 +1748,31 @@ function stueckMenue(o,ueben){
   ab.value=o.ablauf||o.ablaufAuto||'';ab.oninput=abH;abH();ab.closest('.gruppe').hidden=!o.taktNamen;
   const fertig=async()=>{const weg=o.taktNamen&&Abl?.liesAblauf(ab.value,o.taktNamen);if(!weg&&ab.value.trim())meldung('Die Reihenfolge der Takte habe ich nicht verstanden, sie bleibt wie vorher.',6000);else if(o.taktNamen){const t=weg?Abl.schreibAblauf(weg,o.taktNamen):'',war=o.ablauf;if(t&&t!==o.ablaufAuto)o.ablauf=t;else delete o.ablauf;
       if(stueck?.id===o.id&&war!==o.ablauf){stopp();stueck.ablauf=o.ablauf;setzeFolge(stueck)}}
+    if(st!==(o.status||'uebe'))o.status=st;if(sf)o.schwerFest=sf;else delete o.schwerFest;
     o.titel=$('sname').value.trim()||o.titel;o.komponist=$('skomp').value.trim();o.ordner=$('sordner').value==='+'?$('sneu').value.trim():$('sordner').value;
     {const n=nivEin($('sniv').value),l=gleicheGruppe(await alle(),o).filter(x=>x.id!==o.id);if(!n){delete o.gruppe;delete o.niveau}else if(!l.some(x=>x.niveau===n))o.niveau=n;else meldung(`${nivT(n)} gibt es bei diesem Stück schon.`,5000);
       if(n)for(const y of l){const x=stueck?.id===y.id?stueck:y;Object.assign(x,{titel:o.titel,komponist:o.komponist,ordner:o.ordner});await sichere(x)}}
     const g=Math.round(+$('stempo').value);if(g>=20&&g<=300&&g!==o.grund){o.einst&&(o.einst.bpm=Math.round(o.einst.bpm*g/o.grund));o.grund=o.grundFest=g;if(stueck?.id===o.id)Object.assign(stueck,{grund:g,grundFest:g,einst:o.einst})}if(stueck?.id===o.id){Object.assign(stueck,{titel:o.titel,status:o.status,komponist:o.komponist,ordner:o.ordner,gruppe:o.gruppe,niveau:o.niveau,schwerFest:o.schwerFest});$('bibt').textContent=vTitel(o)}await sichere(o);d.close();if(ueben&&!imHeim)zeigeStand();else await zeigeHeim()};
   $('sfertig').onclick=fertig;let sicher=false;
-  $('sniv').value=o.niveau||'';const orig=()=>{const an=$('sniv').value.trim()==='Original';$('soriginal').setAttribute('aria-pressed',an);$('sniv').hidden=an},schwerZ=()=>{$('sschwer').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(o.schwerFest||o.schwer)));$('sschwerh').textContent=o.schwerFest&&!o.id.startsWith('frei-')?'Von dir festgelegt.':o.schwerFest?'':'Von der App aus den Noten geschätzt. Tippe auf eine andere Stufe, wenn es nicht passt.'};orig();schwerZ();
-  $('sniv').oninput=orig;$('soriginal').onclick=()=>{$('sniv').value=$('sniv').value.trim()==='Original'?'':'Original';orig()};$('sschwer').onclick=e=>{const v=+e.target.dataset.v;if(v){if(v===o.schwer)delete o.schwerFest;else o.schwerFest=v;schwerZ()}};$('snivneu').onclick=async()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');await fertig();niveauAuf(o)};
+  $('sniv').value=o.niveau||'';const orig=()=>{const an=$('sniv').value.trim()==='Original';$('soriginal').setAttribute('aria-pressed',an);$('sniv').hidden=an},schwerZ=()=>{$('sschwer').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(sf||o.schwer)));$('sschwerh').textContent=sf&&!o.id.startsWith('frei-')?'Von dir festgelegt.':sf?'':'Von der App aus den Noten geschätzt. Tippe auf eine andere Stufe, wenn es nicht passt.'};orig();schwerZ();
+  $('sniv').oninput=orig;$('soriginal').onclick=()=>{$('sniv').value=$('sniv').value.trim()==='Original'?'':'Original';orig()};$('sschwer').onclick=e=>{const v=+e.target.dataset.v;if(v){sf=v===o.schwer?undefined:v;schwerZ()}};$('snivneu').onclick=async()=>{if(auftrag)return meldung('Es wird gerade schon ein Stück eingelesen.');await fertig();niveauAuf(o)};
   if(o.gruppe)alle().then(l=>{if(gleicheGruppe(l,o).length>1&&!sicher)$('sloeschen').textContent=`${nivT(o.niveau)} löschen`});
   $('sloeschen').onclick=async()=>{if(!sicher){sicher=true;$('sloeschen').textContent='Wirklich löschen? Noch einmal tippen';return}
     await loesche(o.id);await loesche('bilder-'+o.id);await loesche('bilder-ton-'+o.id);d.close();if(stueck?.id===o.id){stueck=null;await ladeStueck((await lieder())[0])}zeigeHeim()};
   zeig(d);
 }
-async function oeffne(o,inStellen){if(!inStellen)stellenEnde();kursEnde();hoer=null;try{if(stueck?.id!==o.id)await ladeStueck(o);imHeim=false;$('heim').hidden=true;document.body.classList.remove('pruefen');planKnopf();stellenKnopf();neuSatz();zeigeStand();return true}catch(e){meldung(e.message||'Die Datei ließ sich nicht öffnen.',6000);return false}}
+const defekt=new Set(); // ließ sich nicht öffnen: nicht bei jedem Seitenwechsel neu versuchen
+const einBild=()=>new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,120)}); // Zeit, damit eine Änderung sichtbar wird
+let oeffnet=false;
+async function ladeMitHinweis(o){try{if(!(o.anzahl<40)){$('laedt').hidden=false;await einBild()}await ladeStueck(o)}finally{$('laedt').hidden=true}}
+async function oeffne(o,inStellen){
+  if(oeffnet||!o)return false;if(pr)await pruefEnde();oeffnet=true;if(!inStellen)stellenEnde();kursEnde();hoer=null;const alt=stueck;
+  try{if(stueck?.id!==o.id)await ladeMitHinweis(o);
+    imHeim=false;$('heim').hidden=true;document.body.classList.remove('pruefen');planKnopf();stellenKnopf();
+    if(satz.von===mei&&satz.b===$('blatt').clientWidth&&satz.n===proZeile()){stopp();zoomStand();lagen();letzteZeile=-1;stelleAuf(aktQ)}else neuSatz(); // schon richtig gesetzt: nicht noch einmal zeichnen
+    zeigeStand();return true}
+  catch(e){defekt.add(o.id);meldung(e.message||'Die Datei ließ sich nicht öffnen.',6000);if(alt&&alt.id!==o.id)try{await ladeStueck(alt)}catch{}return false}
+  finally{oeffnet=false}}
 
 /* ---------- Einlesen: PDF und Foto ---------- */
 let auftrag=null;
@@ -1898,7 +1937,7 @@ function zeigePlan(l,w){
   if(plan.v!==3){if(plan.p.some(x=>x.s)){plan.v=3;plan.p.splice(0,plan.p[0].art==='leiter'&&!plan.p[0].s?1:0,{art:'daumen',min:2,s:0});planMerke()}else bauePlan(l,w)}
   const na=x=>{if(x.art==='daumen')return[`Daumen-Schule, Stufe ${daumen().stufe}`,DAUMEN[daumen().stufe-1].t];if(x.art==='blatt')return[`Blattspiel, Stufe ${blatt().stufe}`,'Eine neue Zeile, direkt vom Blatt'];const o=l.find(o=>o.id===x.id),f=x.art==='stelle'?planStellen(l,x.id):[],eig=f.filter(s=>s.id===x.id).length;if(f.length&&!eig)return['Schwere Stellen',(f.length===1?'Eine Stelle':f.length+' Stellen')+' aus '+(new Set(f.map(s=>s.id)).size>1?'anderen Stücken':'„'+esc(vTitel(f[0].o))+'“')];return x.art==='leiter'?[`Tonleiter ${x.ton}`,'Aufwärmen, passend zu deinem Stück']:[esc(vTitel(o)),x.art==='stelle'?eig?(eig===1?'Eine schwere Stelle wartet':eig+' schwere Stellen warten')+(f.length>eig?`, danach ${f.length-eig} aus anderen Stücken`:''):(!o.weg?.von?'Lernweg: Abschnitt für Abschnitt':o.weg.text?'Lernweg: '+esc(o.weg.text):o.stand&&Object.values(o.stand).some(h=>Object.values(h).some(v=>v<.9))?'Schwierige Stelle, langsam und in Schleife':o.stand?'Vier Takte auffrischen, langsam und in Schleife':'Die ersten Takte, langsam und in Schleife'):x.kann?'Zum Wiederholen'+(o.zuletzt?', zuletzt '+vorTagen(o.zuletzt):', das kannst du schon'):'Einmal ganz durchspielen']};
   const n=plan.p.findIndex(x=>!planDa(x)),sum=plan.p.reduce((s,x)=>s+x.min,0);
-  $('plan').innerHTML=`<div class="kopfz"><h2>Heute, ${sum} Minuten</h2><button id="stagk"></button>${n<0?'':`<button class="haupt" data-i="${n}">${plan.p.some(x=>x.s)?'Weiter':'Starten'}</button>`}</div><div class="teile">`+plan.p.map((x,i)=>{const[a,b]=na(x),d=planDa(x);return`<button class="punkt" data-i="${i}"><span class="lauf" style="--q:${d?100:Math.min(100,x.s/x.min/.6)}%"></span><b>${a}</b><small>${b}</small><small>${d?'Geschafft':x.min+' Min.'}</small></button>`}).join('')+'</div>';
+  $('plan').innerHTML=`<div class="kopfz"><h2>Heute, ${sum} Minuten</h2><button id="stagk"></button>${n<0?'':`<button class="haupt" data-i="${n}">${plan.p.some(x=>x.s)?'Weiter':'Starten'}</button>`}</div><div class="teile">`+plan.p.map((x,i)=>{const[a,b]=na(x),d=planDa(x);return`<button class="punkt" data-i="${i}"><span class="lauf" style="--q:${d?100:Math.min(100,x.s/x.min/.6)}%"></span><b>${fest(a)}</b><small>${b}</small><small>${d?'Geschafft':x.min+' Min.'}</small></button>`}).join('')+'</div>';
 }
 $('plan').onclick=e=>{const b=e.target.closest('[data-i]');if(b)planLos(+b.dataset.i)};
 const planStellen=(l,id)=>{const f=faellige(l);return[...f.filter(s=>s.id===id),...f.filter(s=>s.id!==id)]}; // zuerst die Stellen aus dem aktuellen Stück
@@ -2021,7 +2060,7 @@ let pr=null; // {doc,zurueck,wahl,zweifel}
 async function pruefen(){leisteZu();
   schleifeZu();andockZu();taktungZu();
   if(new Uint8Array(stueck.daten)[0]===0x50)return meldung('Diese Datei lässt sich hier nicht bearbeiten.');
-  const s=await tx1('bilder-'+stueck.id);document.body.classList.add('pruefen');document.body.classList.remove('fallend');
+  const s=await tx1('bilder-'+stueck.id).catch(()=>null);document.body.classList.add('pruefen');document.body.classList.remove('fallend');
   $('original').innerHTML='';$('original').hidden=!s;(s?.seiten||[]).forEach((b,i)=>{const m=new Image();m.alt='Original, Seite '+(i+1);m.src=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));$('original').append(m)});
   const o=ordneXml(new TextDecoder().decode(stueck.daten));pr={doc:xmlLesen(o.text),zurueck:[],wahl:null};await prNeu();$('blatt').scrollTop=0;
   if(pr.zweifel.size)naechsterZweifel();
@@ -2040,7 +2079,7 @@ let zz=-1;
 function naechsterZweifel(){const l=[...pr.zweifel].sort((a,b)=>a-b);const i=l.find(x=>x>zz)??l[0];zz=i;const f=taktFlaeche(i);if(f)$('blatt').scrollTo({top:Math.max(0,f.t-30),behavior:'smooth'});originalZu(i)}
 function originalZu(i){const o=$('original'),t=takte[i]&&taktFlaeche(i);if(t)o.scrollTo({top:Math.max(0,o.scrollHeight*(t.t/$('noten').scrollHeight)-40),behavior:'smooth'})}
 function prTippe(ev){
-  const o=$('noten').getBoundingClientRect();let best=null,ab=26;
+  let best=null,ab=26;
   elemente.forEach((e,id)=>{const r=(e.querySelector('.notehead')||e).getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-ev.clientX,r.top+r.height/2-ev.clientY);if(d<ab){ab=d;best=id}});
   pr.wahl=best&&noten.some(n=>n.id===best)?best:null;prStand();if(pr.wahl){tonAn();const n=noten.find(n=>n.id===pr.wahl);klang(n.p,jetzt(),600);originalZu(n.takt)}
 }
@@ -2068,7 +2107,10 @@ function tonartWert(n,s){let q=0;const teil=n.closest('part');for(const k of tei
 $('werkzeug').onclick=e=>{const t=e.target.dataset.t;if(t)prTu(t)};
 $('wzurueck').onclick=async()=>{const t=pr.zurueck.pop();if(t){pr.doc=xmlLesen(t);pr.wahl=null;await prNeu()}};
 $('wzweifel').onclick=naechsterZweifel;
-$('wfertig').onclick=async()=>{stueck.zweifel=0;pr=null;zz=-1;document.body.classList.remove('pruefen');$('original').querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));$('original').innerHTML='';await sichere(stueck);ansicht();neuSatz()};
+async function pruefEnde(){ // auch wenn jemand mittendrin zurückgeht: Korrekturen bleiben, danach gelten wieder Fingersatz, Tonart und Griffe
+  if(!pr)return;pr=null;zz=-1;document.body.classList.remove('pruefen');$('original').querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));$('original').innerHTML='';ansicht();
+  const q=aktQ;try{await ladeStueck(stueck);stelleAuf(q)}catch(e){console.warn(e)}await sichere(stueck)}
+$('wfertig').onclick=()=>{stueck.zweifel=0;return pruefEnde()};
 
 /* ---------- Ebene über den Noten: Notennamen, Stift, Marker, Notizen ---------- */
 // Striche hängen an einem Takt: x als Anteil der Breite ab der ersten Note, y in Punkten bei Maßstab 100. So bleiben sie bei jeder Größe an ihrer Stelle.
@@ -2259,7 +2301,7 @@ function hoerText(){const o=ohr();if(o.tag!==heute()){o.tag=heute();o.heute=0}$(
 function hoerZeig(){const h=hoer,da=!!h;$('hstart').textContent=da?h.fertig?'Nächste Melodie':'Noch einmal hören':'Melodie anhören';$('hloesung').hidden=!da||h.fertig;$('hton').hidden=!da||h.fertig;
   $('hpunkte').innerHTML=da?h.m.noten.map((n,i)=>`<i class="${i<h.i?h.fehl[i]?'halb':'da':i===h.i&&!h.fertig?'dran':''}"></i>`).join(''):'';$('hsatz').hidden=!h?.fertig;
   $('hsagt').textContent=!da?'Die App spielt dir eine kurze Melodie vor. Du spielst sie auf dem Klavier nach, in jeder Oktave.':h.fertig?h.gezeigt?'So sieht die Melodie aus. Spiel sie ruhig noch einmal nach.':h.fehl.some(Boolean)?'Geschafft! So sieht die Melodie aus.':'Alles auf Anhieb richtig!':h.i?`Ton ${h.i+1} von ${h.m.noten.length}`:`${h.m.ton}. Der erste Ton ist ${h.erster}, er leuchtet auf der Klaviatur.`;hoerTasten()}
-function hoerTasten(){$('htasten').querySelectorAll('[data-p]').forEach(k=>{const p=+k.dataset.p,h=hoer,n=h&&!h.fertig&&h.m.noten[h.i],hilfe=n&&n.p===p&&(h.i===0||h.fehl[h.i]>=3),an=gedrueckt.get(p);k.className=an?'an '+an:hilfe?'r':''})}
+function hoerTasten(){if(!$('htasten').firstChild)klaviatur($('htasten'),60,83);$('htasten').querySelectorAll('[data-p]').forEach(k=>{const p=+k.dataset.p,h=hoer,n=h&&!h.fertig&&h.m.noten[h.i],hilfe=n&&n.p===p&&(h.i===0||h.fehl[h.i]>=3),an=gedrueckt.get(p);k.className=an?'an '+an:hilfe?'r':''})}
 async function hoerSpiel(){const h=hoer;if(!h)return;tonAn();stille();const s=60000/h.m.bpm;let t=jetzt()+120;h.laeuft=true;if(!h.gehoert){h.m.klang.forEach(p=>klang(p,t,s*1.6,.4));t+=s*2.200}h.gehoert=true;for(const n of h.m.noten){klang(n.p,t,n.d*s*.95,.6);t+=n.d*s}clearTimeout(h.uhr);h.uhr=setTimeout(()=>h.laeuft=false,t-jetzt()-s)}
 function hoerNeu(){if(!Ueb)return;const o=ohr();o.nr=(o.nr||0)+1;merke();const m=Ueb.hoerMelodie(o.stufe,heute()+'-'+o.nr+'-'+Math.random()),l=m.noten.map(n=>n.p),a=Math.min(...l),b=Math.max(...l);hoer={m,i:0,fehl:[],seit:jetzt(),erster:Ueb.tonNamen(m.noten[0].p%12,m.vz)};
   let v=a-a%12,z=b-b%12+12;if(z-v<24)v-=12;klaviatur($('htasten'),v,z);hoerZeig();hoerSpiel()}
@@ -2276,25 +2318,31 @@ $('gehoerk').addEventListener('click',e=>{const d=+e.target.closest('[data-b]')?
 $('htasten').addEventListener('pointerdown',e=>{const p=tasteBei(e);if(p==null)return;e.preventDefault();tonAn();finger.set(e.pointerId,p);klang(p,jetzt(),500,.6);druck(p)});
 
 /* ---------- Fallende Noten ---------- */
-const fc=$('fall').getContext('2d');let fallQ=0;
-function ansicht(){document.body.classList.toggle('fallend',S.ansicht==='fallend');for(const g of['ansicht','ansicht2'])$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ansicht))}
-for(const g of['ansicht','ansicht2'])$(g).onclick=e=>{const v=e.target.dataset.v;if(v){S.ansicht=v;merke();ansicht();if(v==='noten'){letzteZeile=-1;zeigerAuf(aktQ)}}};
+const fc=$('fall').getContext('2d');
+function ansicht(){document.body.classList.toggle('fallend',S.ansicht==='fallend');for(const g of['ansicht','ansicht2'])$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ansicht));tastenLage=null;fallLos()}
+for(const g of['ansicht','ansicht2'])$(g).onclick=e=>{const v=e.target.dataset.v;if(v){if(v==='fallend'){schleifeZu();leisteZu();taktungZu();andockZu()}S.ansicht=v;merke();ansicht();if(v==='noten'){letzteZeile=-1;zeigerAuf(aktQ)}}};
+function fallLos(){if(!fallAn&&S.ansicht==='fallend'&&!imHeim){fallAn=true;requestAnimationFrame(malFall)}}
 function malFall(){
-  requestAnimationFrame(malFall);if(!document.body.classList.contains('fallend')||imHeim||!stueck||!noten.length)return;
-  const c=$('fall'),b=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(b*r)||c.height!==Math.round(h*r)){c.width=Math.round(b*r);c.height=Math.round(h*r)}
+  if(!document.body.classList.contains('fallend')||imHeim||!stueck||!noten.length){fallAn=false;return}
+  const c=$('fall'),b=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(b*r)||c.height!==Math.round(h*r)){c.width=Math.round(b*r);c.height=Math.round(h*r);tastenLage=null}
   const weg=lauf?.r||route();let q=lauf?lauf.art!=='warten'?lauf.t0?laufV():lauf.von:lauf.schritte?.[lauf.i]?.v??lauf.von:zuV(weg,aktQ)??0;
-  fallQ=lauf&&lauf.art!=='warten'||Math.abs(fallQ-q)>6?q:fallQ+(q-fallQ)*.2;
-  const px=h/Math.max(4,Math.min(8,taktart[0]*4/taktart[1]*1.6));fc.setTransform(r,0,0,r,0,0);const st=getComputedStyle(document.documentElement),fb=k=>st.getPropertyValue(k).trim(),fz=fb('--zeiger'),fr=fb('--r'),fl=fb('--l'),fo=fb('--ok'),fx=fb('--bad'),li=fb('--line'),mu=fb('--mut');fc.fillStyle=fb('--papier');fc.fillRect(0,0,b,h);
-  const l0=$('tasten').getBoundingClientRect().left;
-  tasten.forEach((k,p)=>{if(p%12===0||p%12===5){fc.fillStyle=li;fc.fillRect(k.getBoundingClientRect().left-l0,0,1,h)}});
+  fallQ=lauf&&lauf.art!=='warten'||Math.abs(fallQ-q)>6||Math.abs(fallQ-q)<.004?q:fallQ+(q-fallQ)*.2;
+  if(!fallFarbe){const st=getComputedStyle(document.documentElement);fallFarbe=Object.fromEntries(['zeiger','r','l','ok','bad','line','mut','papier'].map(k=>[k,st.getPropertyValue('--'+k).trim()]));fallFarbe.schrift=document.documentElement.hasAttribute('data-dunkel')?'#161d33':'#fff'}
+  if(!tastenLage){if(!$('tasten').offsetWidth){fallAn=false;return} // Tasten gerade ausgeblendet, etwa beim Wählen einer Schleife
+    const l0=$('tasten').getBoundingClientRect().left;tastenLage=new Map([...tasten].map(([p,k])=>{const f=k.getBoundingClientRect();return[p,{l:f.left-l0,w:f.width}]}))}
+  const px=h/Math.max(4,Math.min(8,taktart[0]*4/taktart[1]*1.6)),F=fallFarbe;fc.setTransform(r,0,0,r,0,0);fc.fillStyle=F.papier;fc.fillRect(0,0,b,h);
+  fc.fillStyle=F.line;tastenLage.forEach((k,p)=>{if(p%12===0||p%12===5)fc.fillRect(k.l,0,1,h)});
   const hierK=lauf?lauf.k:vonV(weg,q).k,sicht=weg.map((x,k)=>({...x,k})).filter(x=>x.v+x.b-x.a>fallQ-8&&(x.v-fallQ)*px<h);
-  sicht.forEach(x=>{const t=takte[x.i],y=h-(x.v-fallQ)*px;if(y>0&&y<=h){fc.fillStyle=li;fc.fillRect(0,y,b,1);fc.fillStyle=mu;fc.font='14px system-ui';fc.textAlign='left';fc.fillText(t.n,6,y-5)}});
-  fc.textAlign='center';
-  for(const x0 of sicht)for(const n of noten){if(n.takt!==x0.i)continue;if(versteckt(n.takt)&&!n.da&&!n.weg)continue;const y=h-(x0.v+n.q-x0.a-fallQ)*px,spaeter=x0.k>hierK&&x0.nochmal,hh=Math.max(14,n.dauer*px-3);if(y<0||y-hh>h)continue;const k=tasten.get(n.p);if(!k)continue;
-    const f=k.getBoundingClientRect(),x=f.left-l0+1,w=f.width-2,m=meine(n);fc.globalAlpha=m?1:.25;fc.fillStyle=n.da&&!spaeter?fo:n.weg&&!spaeter?fx:n.hand==='l'?fl:n.hand==='r'?fr:mu;
-    fc.beginPath();fc.roundRect(x,y-hh,w,hh,Math.min(7,w/2));fc.fill();if(m&&w>16){fc.fillStyle=document.documentElement.hasAttribute('data-dunkel')?'#161d33':'#fff';fc.font='600 13px system-ui';fc.fillText(n.name,x+w/2,y-5)}}
-  fc.globalAlpha=1;fc.fillStyle=fz;fc.fillRect(0,h-2,b,2);
+  fc.font='14px system-ui';fc.textAlign='left';sicht.forEach(x=>{const y=h-(x.v-fallQ)*px;if(y>0&&y<=h){fc.fillStyle=F.line;fc.fillRect(0,y,b,1);fc.fillStyle=F.mut;fc.fillText(takte[x.i].n,6,y-5)}});
+  fc.textAlign='center';fc.font='600 13px system-ui';
+  for(const x0 of sicht){if(versteckt(x0.i)&&!imTakt[x0.i].some(n=>n.da||n.weg))continue;const aus=versteckt(x0.i);
+    for(const n of imTakt[x0.i]){if(aus&&!n.da&&!n.weg)continue;const y=h-(x0.v+n.q-x0.a-fallQ)*px,spaeter=x0.k>hierK&&x0.nochmal,hh=Math.max(14,n.dauer*px-3);if(y<0||y-hh>h)continue;const k=tastenLage.get(n.p);if(!k)continue;
+      const x=k.l+1,w=Math.max(1,k.w-2),m=meine(n);fc.globalAlpha=m?1:.25;fc.fillStyle=n.da&&!spaeter?F.ok:n.weg&&!spaeter?F.bad:n.hand==='l'?F.l:n.hand==='r'?F.r:F.mut;
+      fc.beginPath();fc.roundRect(x,y-hh,w,hh,Math.min(7,w/2));fc.fill();if(m&&w>16){fc.fillStyle=F.schrift;fc.fillText(n.name,x+w/2,y-5)}}}
+  fc.globalAlpha=1;fc.fillStyle=F.zeiger;fc.fillRect(0,h-2,b,2);
+  if(lauf||fallQ!==q)requestAnimationFrame(malFall);else fallAn=false; // steht alles still, ruht auch das Bild
 }
+new ResizeObserver(()=>{tastenLage=null;fallLos()}).observe($('tasten'));
 
 /* ---------- Aufnahme und Ergebnis ---------- */
 let band=[],letzteQuote=0;
@@ -2409,20 +2457,22 @@ function ergebnis(quote,schlimm,zusatz=''){
 }
 $('eraus').onclick=()=>{$('derg').close();$('zurueck').click()};$('eplan').onclick=()=>{$('derg').close();setTimeout(()=>$('planweiter').click(),60)};$('enochmal').onclick=()=>{$('derg').close();setTimeout(start,60)}; // erst nach dem Schließen, das alles still macht
 addEventListener('keydown',e=>{if(e.code==='Space'&&!imHeim&&!pr&&!document.querySelector('dialog[open]')&&!/INPUT|BUTTON/.test(e.target.tagName)){e.preventDefault();$('start').click()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopp();spPause()}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){stopp();spPause();stille();if(!imHeim&&!pr){merkeHalt();merkeStueck()}return} // das iPad beendet Apps im Hintergrund ohne Vorwarnung
+  midiStand();if(!(midi&&echte(midi.inputs).length))midiAn(true);if(imHeim&&heimTag&&heimTag!==heute()&&!document.querySelector('dialog[open]'))zeigeHeim()}); // neuer Tag, neuer Übeplan
 
 async function los_gehts(){
-  tk=new verovio.toolkit();await oeffneDB();try{Ueb=await import(new URL('lesen/ueben.js?6',location.href).href);Abl=await import(new URL('lesen/ablauf.js?1',location.href).href);Nam=await import(new URL('lesen/namen.js?1',location.href).href)}catch(e){console.warn(e)}
+  tk=new verovio.toolkit();await oeffneDB();try{navigator.storage?.persist?.()}catch{}try{Ueb=await import(new URL('lesen/ueben.js?6',location.href).href);Abl=await import(new URL('lesen/ablauf.js?1',location.href).href);Nam=await import(new URL('lesen/namen.js?1',location.href).href)}catch(e){console.warn(e)}
   for(const o of await alle())if(ohneStufe(o))await sichere(o);
   const da=new Set((await alle()).map(o=>o.id));
   for(const o of await alle())if(o.id==='beispiel-menuett'&&!o.komponist||o.id==='beispiel-freude'&&!o.komponist){o.titel=o.titel.replace(/ \((Petzold|Beethoven)\)$/,(_,k)=>{o.komponist=k;return''});if(o.komponist)await sichere(o)}
   for(const[id,titel,f,komponist]of BEISPIELE)if(!da.has(id))await sichere({id,titel,komponist,daten:new TextEncoder().encode(f()).buffer,neu:0});
   const neuBenannt=await raeumeAuf();
   let letztes;try{letztes=localStorage.getItem('kz-letztes')}catch{}
-  for(const o of await alle())if(!o.anzahl||!o.bild||(!o.kunst||Nam&&o.schwer==null)&&!istTechnik(o.id)){try{await ladeStueck(o);await sichere(o)}catch(e){console.warn(o.titel,e)}}
+  for(const o of await alle()){if(!o.anzahl||(!o.kunst||Nam&&o.schwer==null)&&!istTechnik(o.id))try{await ladeStueck(o);await sichere(o)}catch(e){defekt.add(o.id);console.warn(o.titel,e)}else if('bild'in o){delete o.bild;await sichere(o)}}
   const l=await lieder(),w=l.find(o=>o.id===letztes)||(await hauptStueck(l));
   try{await ladeStueck(w)}catch{await ladeStueck(l.find(o=>o.id==='beispiel-menuett'))}
-  ansicht();await zeigeHeim();malFall();nachAbsturz();
+  ansicht();await zeigeHeim();nachAbsturz();
   midiAn(true);window.bereit=true;if(neuBenannt)meldung(`${neuBenannt===1?'Ein Stück heißt':neuBenannt+' Stücke heißen'} jetzt einheitlich. Ändern kannst du das bei jedem Stück unter „⋯“.`,9000);
 }
 if(!window.verovio)$('heim').hidden=true,$('lade').textContent='Die Datei verovio.js fehlt. Sie muss im selben Ordner wie index.html liegen.';
